@@ -1,0 +1,40 @@
+@inherits ScreenBase
+@* The menu is a street-stall banner: "SEDIA:" and then everything on offer, hand-lettered in fluorescent paint. *@
+<section class="menu" style="background-image:url(@Asset("img/keyart.webp"))">
+  <div class="banner">
+    <i class="rope rope-a"></i><i class="rope rope-b"></i>
+    <div class="cloth">
+      <h1>Koboi Jaksel</h1>
+      <p class="motto">@T("Buka 24 jam. Tutup kalau setannya habis.", "Open 24 hours. Closing when we run out of ghosts.")</p>
+      <button class="lead" @onclick="Continue"><span>@T(Next.Number == 1 && G.P.Levels.Count == 0 ? "Mulai cerita" : "Lanjut cerita", Next.Number == 1 && G.P.Levels.Count == 0 ? "Start the story" : "Continue the story")</span><small>@Next.Number. @T(Next.Name)</small></button>
+      <p class="sedia">@T("Sedia:", "We serve:")</p>
+      <nav>
+        @foreach (var (view, id, en) in Items)
+        {
+          <button @onclick="() => G.Go(view)">@T(id, en)</button>
+        }
+      </nav>
+    </div>
+  </div>
+  <footer class="menu-foot">
+    <span class="who"><img src="@Asset($"img/{Hero.Id}.webp")" alt="" /><span><b>@Hero.Name</b>@T($"Level {G.P.Level}, {N(G.P.Coins)} koin", $"Level {G.P.Level}, {N(G.P.Coins)} coins")</span></span>
+    <span class="foot-links">
+      <button @onclick="Language">@(G.Lang == Core.Contracts.Language.En ? "Bahasa Indonesia" : "English")</button>
+      <button @onclick="Fullscreen">@T("Layar penuh", "Full screen")</button>
+      <button @onclick="() => G.Go(View.Credits)">@T("Kredit", "Credits")</button>
+      @if (G.Host.Exit is { } exit) { <button @onclick="exit">@T("Keluar", "Quit")</button> }
+    </span>
+  </footer>
+</section>
+@code {
+    private static readonly (View, string, string)[] Items =
+    [
+        (View.Map, "Peta cerita", "Story map"), (View.Modes, "Arcade", "Arcade"), (View.Coop, "Main bareng", "Co-op"), (View.Armory, "Senjata", "Weapons"), (View.Album, "Album", "Album"),
+        (View.Scores, "Papan skor", "High scores"), (View.Editor, "Bengkel level", "Level workshop"), (View.Cabinet, "Ding-dong", "Cabinet"), (View.Settings, "Pengaturan", "Settings"),
+    ];
+    private LevelDef Next => G.Content.Levels.FirstOrDefault(l => !G.P.Levels.ContainsKey(l.Id)) ?? G.Content.Levels[^1];
+    private CharacterDef Hero => G.Content.Character(G.P.Character);
+    private void Continue() { G.Focus = Next.Id; G.Go(View.Map); }
+    private async Task Language() { G.P.Settings.Language = G.Lang == Core.Contracts.Language.En ? Core.Contracts.Language.Id : Core.Contracts.Language.En; await G.SettingsChangedAsync(); }
+    private async Task Fullscreen() { if (G.Host.ToggleFullscreen is { } f) f(); else await G.Bridge.FullscreenAsync(); }
+}

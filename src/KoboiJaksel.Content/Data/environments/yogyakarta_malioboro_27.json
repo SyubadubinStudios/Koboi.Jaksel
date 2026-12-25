@@ -1,0 +1,90 @@
+{
+  "id": "yogyakarta_malioboro_27",
+  "layout": "street",
+  "sky": {
+    "top": "#14062e",
+    "horizon": "#4b1b8a",
+    "glow": "#54f0d8",
+    "sun": [
+      0.2,
+      0.7,
+      -0.5
+    ],
+    "sunColor": "#b79cff",
+    "sunPower": 1.4,
+    "ambient": 0.8,
+    "stars": true
+  },
+  "fog": {
+    "color": "#2c1258",
+    "near": 14,
+    "far": 120
+  },
+  "ground": {
+    "type": "stone",
+    "color": "#3a3040",
+    "accent": "#ffc163",
+    "wet": 0.6,
+    "width": 16
+  },
+  "weather": "glitch",
+  "cover": "crate_stack",
+  "scatter": [
+    {
+      "kit": "braga",
+      "every": 14,
+      "offset": 18,
+      "jitter": 0.6
+    },
+    {
+      "kit": "becak",
+      "every": 11,
+      "offset": 9.4,
+      "jitter": 0.6
+    },
+    {
+      "kit": "lantern_java",
+      "every": 10,
+      "offset": 8.4
+    },
+    {
+      "kit": "warung",
+      "every": 23,
+      "offset": 12.5
+    },
+    {
+      "kit": "gunungan",
+      "every": 38,
+      "offset": 12
+    },
+    {
+      "kit": "tree",
+      "every": 17,
+      "offset": 13.5
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "tugu_jogja",
+      "at": 0.95,
+      "offset": [
+        0,
+        0,
+        38
+      ],
+      "scale": 1.8
+    }
+  ],
+  "lamps": {
+    "color": "#ffc66b",
+    "every": 10,
+    "offset": 8.4,
+    "height": 3.4,
+    "power": 13
+  },
+  "grade": {
+    "tint": "#f4e6ff",
+    "contrast": 1.12,
+    "saturation": 1.12
+  }
+}

@@ -1,0 +1,246 @@
+{
+  "id": "jakarta_minimarket_03",
+  "number": 3,
+  "name": {
+    "id": "Minimarket Tengah Malam",
+    "en": "Midnight Minimarket"
+  },
+  "chapter": 1,
+  "brief": {
+    "id": "Lorong minimarket ini tidak ada ujungnya. Musik promonya mengulang satu lagu sejak tahun 2004.",
+    "en": "The aisles of this minimarket never end. The promo speaker has looped one song since 2004."
+  },
+  "environment": "jakarta_minimarket_03",
+  "railPath": "jakarta_minimarket_03",
+  "difficulty": "normal",
+  "music": "horror",
+  "horror": 0.6,
+  "collectible": {
+    "id": "struk_abadi",
+    "name": {
+      "id": "Struk Abadi",
+      "en": "Eternal Receipt"
+    },
+    "spawn": "roof_left",
+    "time": 30.8
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "minimarket"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "freezer_ghost",
+          "spawn": "ghost_left"
+        },
+        {
+          "type": "freezer_ghost",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "freezer_ghost",
+          "spawn": "right_mid",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 8.36,
+      "type": "scare",
+      "event": "apparition"
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "freezer_ghost",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "mascot",
+          "spawn": "roof_right"
+        },
+        {
+          "type": "possessed_atm",
+          "spawn": "left_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "freezer_ghost",
+          "spawn": "ghost_center",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "possessed_atm",
+          "spawn": "car_right"
+        },
+        {
+          "type": "freezer_ghost",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "freezer_ghost",
+          "spawn": "ghost_center",
+          "delay": 1.1
+        },
+        {
+          "type": "freezer_ghost",
+          "spawn": "ghost_right",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "car_left"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "gerobak_bakso",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 22.76,
+      "type": "environment_event",
+      "event": "blackout"
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "mascot",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "freezer_ghost",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "mascot",
+          "spawn": "roof_right",
+          "delay": 1.1
+        },
+        {
+          "type": "mascot",
+          "spawn": "car_left",
+          "delay": 2.2
+        },
+        {
+          "type": "freezer_ghost",
+          "spawn": "ghost_center",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "bonus",
+      "duration": 16,
+      "enemies": [
+        {
+          "type": "freezer_ghost",
+          "spawn": "ghost_right"
+        },
+        {
+          "type": "mascot",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "mascot",
+          "spawn": "roof_right",
+          "delay": 1.1
+        }
+      ],
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "ice_tea",
+          "spawn": "civ_right"
+        },
+        {
+          "type": "coin",
+          "spawn": "center_mid"
+        }
+      ],
+      "props": [
+        {
+          "type": "atm",
+          "spawn": "center_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "left_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "right_far"
+        }
+      ]
+    },
+    {
+      "time": 37.16,
+      "type": "scare",
+      "event": "whisper"
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "freezer_ghost",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "freezer_ghost",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "mascot",
+          "spawn": "car_right",
+          "delay": 1.1
+        },
+        {
+          "type": "mascot",
+          "spawn": "sidewalk_left",
+          "delay": 2.2
+        },
+        {
+          "type": "freezer_ghost",
+          "spawn": "ghost_center",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "boss",
+      "bossId": "mbak_kasir_404"
+    }
+  ]
+}

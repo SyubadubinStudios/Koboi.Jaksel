@@ -1,0 +1,118 @@
+{
+  "id": "betawi_pasar_malam_04",
+  "layout": "open",
+  "sky": {
+    "top": "#0c1034",
+    "horizon": "#5b2a55",
+    "glow": "#ffb03a",
+    "sun": [
+      0.3,
+      0.7,
+      -0.6
+    ],
+    "sunColor": "#b9a6ff",
+    "sunPower": 1,
+    "ambient": 0.8,
+    "stars": true,
+    "moon": true
+  },
+  "fog": {
+    "color": "#33204b",
+    "near": 16,
+    "far": 110
+  },
+  "ground": {
+    "type": "mud",
+    "color": "#4a3a35",
+    "accent": "#8a6a4a",
+    "wet": 0.6,
+    "width": 17
+  },
+  "shoulder": {
+    "color": "#2f3d2a",
+    "type": "grass"
+  },
+  "weather": "fireflies",
+  "cover": "crate_stack",
+  "scatter": [
+    {
+      "kit": "stall",
+      "every": 9,
+      "offset": 11,
+      "jitter": 0.8
+    },
+    {
+      "kit": "balloon_booth",
+      "every": 24,
+      "offset": 11.5,
+      "side": "right"
+    },
+    {
+      "kit": "lampion_pole",
+      "every": 10,
+      "offset": 8.6
+    },
+    {
+      "kit": "stall",
+      "every": 14,
+      "offset": 18,
+      "jitter": 2
+    },
+    {
+      "kit": "tree",
+      "every": 17,
+      "offset": 25,
+      "jitter": 5
+    },
+    {
+      "kit": "gerobak_bakso",
+      "every": 33,
+      "offset": 9.4,
+      "side": "left"
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "ferris_wheel",
+      "at": 0.45,
+      "offset": [
+        -24,
+        0,
+        34
+      ],
+      "scale": 1.5
+    },
+    {
+      "kit": "carousel",
+      "at": 0.96,
+      "offset": [
+        15,
+        0,
+        26
+      ],
+      "scale": 1.4
+    },
+    {
+      "kit": "ghost_house",
+      "at": 0.7,
+      "offset": [
+        19,
+        0,
+        22
+      ],
+      "scale": 1.2
+    }
+  ],
+  "lamps": {
+    "color": "#ffcf6b",
+    "every": 9,
+    "offset": 9,
+    "height": 4.4,
+    "power": 15
+  },
+  "grade": {
+    "tint": "#fff0dc",
+    "contrast": 1.1,
+    "saturation": 1.2
+  }
+}

@@ -1,0 +1,214 @@
+{
+  "id": "jakarta_mrt_28",
+  "number": 28,
+  "name": {
+    "id": "Jakarta Underground",
+    "en": "Jakarta Underground"
+  },
+  "chapter": 10,
+  "brief": {
+    "id": "Kereta terakhir berangkat ke stasiun yang belum dibangun. Peronnya dijaga sistem yang tidak menerima KTP.",
+    "en": "The last train leaves for a station that has not been built. Its platform is guarded by a system that rejects every ID."
+  },
+  "environment": "jakarta_mrt_28",
+  "railPath": "jakarta_mrt_28",
+  "difficulty": "expert",
+  "music": "industrial",
+  "horror": 0.2,
+  "collectible": {
+    "id": "kartu_harian",
+    "name": {
+      "id": "Kartu Harian",
+      "en": "Day Pass"
+    },
+    "spawn": "left_far",
+    "time": 30.8
+  },
+  "encounters": [
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "elite_robot",
+          "spawn": "left_far"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_center"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_left",
+          "delay": 1.1
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "sidewalk_right",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 8.36,
+      "type": "environment_event",
+      "event": "train_pass"
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "drone",
+          "spawn": "air_center"
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_right",
+          "delay": 1.1
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "car_left",
+          "delay": 2.2
+        },
+        {
+          "type": "drone",
+          "spawn": "air_left",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "elite_robot",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "hologram",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_center",
+          "delay": 1.1
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "car_right",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        },
+        {
+          "type": "crate",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 22.76,
+      "type": "environment_event",
+      "event": "blackout"
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "hologram",
+          "spawn": "car_left"
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "left_far"
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "car_right",
+          "delay": 1.1
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "roof_left",
+          "delay": 2.2
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "right_mid",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "duel",
+      "enemy": "kacau_agent",
+      "line": "duel"
+    },
+    {
+      "time": 37.16,
+      "type": "environment_event",
+      "event": "train_pass"
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "kacau_agent",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "kacau_agent",
+          "spawn": "car_left"
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "right_far",
+          "delay": 1.1
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "sidewalk_left",
+          "delay": 2.2
+        },
+        {
+          "type": "drone",
+          "spawn": "air_left",
+          "delay": 3.3
+        },
+        {
+          "type": "hologram",
+          "spawn": "roof_right",
+          "delay": 4.4
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "boss",
+      "bossId": "security_9000"
+    }
+  ]
+}

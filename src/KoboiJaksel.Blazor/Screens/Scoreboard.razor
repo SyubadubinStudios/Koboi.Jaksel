@@ -1,0 +1,33 @@
+@inherits ScreenBase
+<section class="screen">
+  <Header Title="@T("Papan skor", "High scores")">
+    @if (G.Online.Connected)
+    {
+      <div class="tabs" role="tablist"><button role="tab" class="@(_online ? null : "on")" @onclick="() => Switch(false)">@T("Perangkat ini", "This device")</button><button role="tab" class="@(_online ? "on" : null)" @onclick="() => Switch(true)">Online</button></div>
+    }
+  </Header>
+  <div class="board">
+    <label>@T("Papan", "Board")
+      <select value="@_board" @onchange="e => Load((string)e.Value!)">@foreach (var (id, name) in Boards) { <option value="@id">@name</option> }</select>
+    </label>
+    @if (_rows.Count == 0) { <p class="empty">@T("Belum ada skor. Main sekali, nama kamu langsung di puncak.", "No scores yet. One run puts your name on top.")</p> }
+    else
+    {
+      <table><thead><tr><th>#</th><th>@T("Nama", "Name")</th><th>@T("Karakter", "Character")</th><th>Rank</th><th>@T("Skor", "Score")</th></tr></thead>
+        <tbody>@for (var i = 0; i < _rows.Count; i++) { var r = _rows[i]; <tr><td>@(i + 1)</td><td>@r.Name</td><td>@G.Content.Character(r.Character).Name</td><td>@r.Rank</td><td>@N(r.Score)</td></tr> }</tbody></table>
+    }
+  </div>
+</section>
+@code {
+    private string _board = "boss_rush";
+    private bool _online;
+    private IReadOnlyList<ScoreEntry> _rows = [];
+    private IEnumerable<(string, string)> Boards =>
+    [
+        ($"daily:{DateTime.UtcNow:yyyy-MM-dd}", T("Glitch hari ini", "Today's glitch")), ("boss_rush", "Boss rush"), ("horror_night", T("Malam horor", "Horror night")), ("comedy_chaos", T("Kacau lucu", "Comedy chaos")), ("cabinet", "Ding-dong"),
+        .. G.Content.Levels.Select(l => ("arcade:" + l.Id, T("Kejar skor", "Score attack") + ": " + T(l.Name))), .. G.Content.Levels.Select(l => ("survival:" + l.Id, T("Bertahan hidup", "Survival") + ": " + T(l.Name))), .. G.Content.Challenges.Select(c => ("challenge:" + c.Id, T("Tantangan", "Challenge") + ": " + T(c.Name))),
+    ];
+    protected override Task OnInitializedAsync() => Load(G.SubmittedBoard ?? _board);
+    private async Task Load(string board) { _board = board; _rows = await G.TopAsync(board, 20, _online); }
+    private Task Switch(bool online) { _online = online; return Load(_board); }
+}

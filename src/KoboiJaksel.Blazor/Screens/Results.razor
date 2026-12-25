@@ -1,0 +1,75 @@
+@inherits ScreenBase
+@* The result is a shop receipt, printed line by line and stamped with the rank. *@
+<section class="results" style="background-image:url(@Asset($"img/chapter{Last.Level.Chapter}.webp"))">
+  <div class="paper">
+  <div class="receipt">
+    <header><h1>Koboi Jaksel</h1><p>@T(Last.Level.Name)</p><p>@DateTime.Now.ToString("dd.MM.yyyy HH:mm", System.Globalization.CultureInfo.InvariantCulture)</p></header>
+    <ul class="lines">
+      <li><span>@T("Akurasi", "Accuracy") @N(S.Accuracy)%</span><b>@N(R.Accuracy)</b></li>
+      <li><span>Combo @S.BestCombo</span><b>@N(R.Combo)</b></li>
+      <li><span>@T("Waktu", "Time") @Clock(S.Seconds)</span><b>@N(R.Time)</b></li>
+      <li><span>@T("Luka", "Damage taken") @N(S.DamageTaken)</span><b>@N(R.Damage)</b></li>
+      <li><span>@T("Warga selamat", "Civilians saved") @S.Rescued/@S.Civilians</span><b>@N(R.Rescue)</b></li>
+      @if (S.Continues > 0) { <li><span>@T($"Lanjut {S.Continues} kali", $"{S.Continues} continues")</span><b>@T("maks. A", "max A")</b></li> }
+      @if (Last.Wave > 0) { <li><span>@T("Gelombang", "Wave")</span><b>@Last.Wave</b></li> }
+      @if (Last.Players.Count > 1) { @for (var i = 0; i < Last.Players.Count; i++) { <li><span>@T("Pemain", "Player") @(i + 1)</span><b>@N(Last.Players[i].Points)</b></li> } }
+    </ul>
+    <p class="total"><span>@T("Skor", "Score")</span><b>@N(G.Stages.Sum(s => s.Score))</b></p>
+    @if (G.Rewards is { } w)
+    {
+      <ul class="lines">
+        @if (w.CoinsFound > 0) { <li><span>@T("Koin dipungut", "Coins found")</span><b>+@N(w.CoinsFound)</b></li> }
+        <li><span>@T("Koin dari skor", "Coins from score")</span><b>+@N(w.CoinsScore)</b></li>
+        @if (w.CoinsRank > 0) { <li><span>@T("Bonus rank", "Rank bonus")</span><b>+@N(w.CoinsRank)</b></li> }
+        @if (w.CoinsFirstClear > 0) { <li><span>@T("Pertama kali tamat", "First clear")</span><b>+@N(w.CoinsFirstClear)</b></li> }
+        <li><span>XP</span><b>+@N(w.Xp)</b></li>
+      </ul>
+      <p class="total"><span>@T("Koin Koboi", "Koboi coins")</span><b>+@N(w.Coins)</b></p>
+      @foreach (var news in News(w)) { <p class="news">@news</p> }
+    }
+    else { <p class="news">@T($"Tahap {G.Stages.Count} dari {G.Plan!.Stages.Count} selesai", $"Stage {G.Stages.Count} of {G.Plan!.Stages.Count} cleared")</p> }
+    <p class="thanks">@T("Barang yang sudah ditembak tidak dapat dikembalikan", "Goods already shot cannot be returned")</p>
+  </div>
+    @if (Last.Cleared) { <div class="stamp"><small>@(G.Plan!.Endless ? T("Bertahan", "Survived") : T("Lunas", "Paid"))</small><b>@R.Rank</b></div> }
+    else if (G.Plan!.Endless) { <div class="stamp"><small>@T("Gelombang", "Wave")</small><b>@Last.Wave</b></div> }
+  </div>
+  <nav class="next">
+    @if (G.InCoopMatch) { <button class="go" @onclick="() => G.Go(View.Coop)">@T("Kembali ke ruangan", "Back to the room")</button> }
+    else if (G.Rewards is null) { <button class="go" @onclick="G.NextStageAsync">@T("Tahap berikutnya", "Next stage")</button> }
+    else if (G.Rewards.UnlockedLevel is { } next || (G.Plan!.Mode == GameMode.Campaign && Following is { } n && (next = n) is not null)) { <button class="go" @onclick="() => Onward(next)">@T("Lanjut ke", "On to") @T(next.Name)</button> }
+    @if (G.Plan!.Mode == GameMode.Cabinet) { <button class="go" @onclick="() => G.Go(View.Cabinet)">@T("Tulis nama", "Enter your name")</button> }
+    else if (!G.InCoopMatch)
+    {
+      <button @onclick="G.RetryAsync">@T("Main lagi", "Play again")</button>
+      @if (G.SubmittedBoard is not null) { <button @onclick="() => G.Go(View.Scores)">@T("Papan skor", "High scores")</button> }
+      <button class="back" @onclick="() => G.Go(GameState.BackFrom(G.Plan.Mode))">@T("Selesai", "Done")</button>
+    }
+  </nav>
+</section>
+@code {
+    private StageResult Last => G.Stages[^1];
+    private MissionStats S => Last.Stats;
+    private RankReport R => Last.Report;
+    private LevelDef? Following => Last.Cleared && Last.Level.Number < G.Content.Levels.Count ? G.Content.Level(Last.Level.Number + 1) : null;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender) { if (firstRender) { await G.Bridge.MusicAsync("menu"); await Task.Delay(1500); await G.Bridge.SoundAsync("stamp"); await IdleAsync(); } }
+    /// <summary>An abandoned cabinet moves on by itself.</summary>
+    private async Task IdleAsync()
+    {
+        if (G.Plan!.Mode != GameMode.Cabinet) return;
+        var plan = G.Plan;
+        await Task.Delay(TimeSpan.FromSeconds(G.P.Settings.Operator.AttractAfterSeconds));
+        if (G.View == View.Results && ReferenceEquals(G.Plan, plan)) G.Go(View.Cabinet);
+    }
+    private void Onward(LevelDef next) { G.Focus = next.Id; G.Go(View.Map); }
+    private IEnumerable<string> News(Rewards w)
+    {
+        if (w.NewBest) yield return T("Rekor baru!", "New record!");
+        if (w.Medal > 0) yield return T($"Medali {w.Medal switch { 3 => "emas", 2 => "perak", _ => "perunggu" }}", $"{w.Medal switch { 3 => "Gold", 2 => "Silver", _ => "Bronze" }} medal");
+        if (w.LevelAfter > w.LevelBefore) yield return T($"Naik ke level pemain {w.LevelAfter}", $"Player level {w.LevelAfter} reached");
+        if (w.UnlockedCharacter is { } c) yield return T($"{c.Name} bergabung", $"{c.Name} joins you");
+        foreach (var f in w.UnlockedFinishes) yield return T($"Warna senjata baru: {T(f.Name)}", $"New weapon finish: {T(f.Name)}");
+        foreach (var id in w.NewCollectibles) yield return T("Suvenir: ", "Souvenir: ") + T(G.Content.Levels.First(l => l.Collectible?.Id == id).Collectible!.Name);
+        if (w.UnlockedSecret is { } s) yield return T($"Rute Rahasia Bab {s} terbuka", $"Chapter {s} Secret Route is open");
+    }
+}

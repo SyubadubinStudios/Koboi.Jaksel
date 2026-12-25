@@ -1,0 +1,177 @@
+{
+  "bakso": {
+    "speaker": "bapak_bakso",
+    "text": {
+      "id": "Baksonya belum dibayar!",
+      "en": "You haven't paid for those meatballs!"
+    }
+  },
+  "struk": {
+    "speaker": "kasir",
+    "text": {
+      "id": "Struknya mau dicetak, Kak? Lima meter.",
+      "en": "Would you like the receipt? It is five metres long."
+    }
+  },
+  "civilian_hit": {
+    "speaker": "jaka",
+    "text": {
+      "id": "Waduh, sori! Salah sambung!",
+      "en": "Whoa, sorry! Wrong number!"
+    }
+  },
+  "reload": {
+    "speaker": "jaka",
+    "text": {
+      "id": "Bentar bro, isi ulang dulu!",
+      "en": "Hold on bro, topping up!"
+    }
+  },
+  "logout": {
+    "speaker": "jaka",
+    "text": {
+      "id": "Waduh, auto logout!",
+      "en": "Yikes, instant logout!"
+    }
+  },
+  "healing": {
+    "speaker": "jaka",
+    "text": {
+      "id": "Ini healing apa suffering?",
+      "en": "Is this healing or suffering?"
+    }
+  },
+  "gg": {
+    "speaker": "jaka",
+    "text": {
+      "id": "GG, ez... eh, maksudnya alhamdulillah.",
+      "en": "GG, ez... I mean, thank goodness."
+    }
+  },
+  "bossfight": {
+    "speaker": "jaka",
+    "text": {
+      "id": "Bro, ini bukan red flag lagi. Ini udah boss fight!",
+      "en": "Bro, this isn't a red flag anymore. This is a boss fight!"
+    }
+  },
+  "telolet": {
+    "speaker": "jaka",
+    "text": {
+      "id": "Om, telolet om!",
+      "en": "Sir, honk the horn!"
+    }
+  },
+  "macet": {
+    "speaker": "citra",
+    "text": {
+      "id": "Macetnya udah lapor RT belum?",
+      "en": "Has anyone reported this traffic jam to the neighbourhood chief?"
+    }
+  },
+  "mall": {
+    "speaker": "citra",
+    "text": {
+      "id": "Diskon sembilan puluh sembilan persen? Fix jebakan.",
+      "en": "Ninety-nine percent off? Definitely a trap."
+    }
+  },
+  "minimarket": {
+    "speaker": "kasir",
+    "text": {
+      "id": "Selamat datang. Kembaliannya boleh nyawa?",
+      "en": "Welcome. May I give your change in souls?"
+    }
+  },
+  "horor": {
+    "speaker": "rara",
+    "text": {
+      "id": "Jangan menoleh. Dia suka kalau diperhatikan.",
+      "en": "Don't look back. It enjoys the attention."
+    }
+  },
+  "ondel": {
+    "speaker": "udin",
+    "text": {
+      "id": "Itu ondel-ondel, bukan? Kok nggak ada yang ngamen?",
+      "en": "Is that an ondel-ondel? Then why is nobody busking?"
+    }
+  },
+  "hutan": {
+    "speaker": "rara",
+    "text": {
+      "id": "Hutan ini bukan musuh kita. Yang di dalamnya, sebagian.",
+      "en": "The forest is not our enemy. Some of what is inside it is."
+    }
+  },
+  "orangutan": {
+    "speaker": "citra",
+    "text": {
+      "id": "Orangutannya jangan kena! Dia yang punya rumah.",
+      "en": "Don't hit the orangutans! This is their home."
+    }
+  },
+  "laut": {
+    "speaker": "udin",
+    "text": {
+      "id": "Abang nggak bisa renang. Baru bilang sekarang.",
+      "en": "I can't swim. Thought I'd mention it now."
+    }
+  },
+  "tambang": {
+    "speaker": "udin",
+    "text": {
+      "id": "Ini izin tambangnya siapa yang tanda tangan?",
+      "en": "Who signed off on this mining permit?"
+    }
+  },
+  "es": {
+    "speaker": "jaka",
+    "text": {
+      "id": "Akhirnya, AC alami.",
+      "en": "Finally, natural air conditioning."
+    }
+  },
+  "kantor": {
+    "speaker": "jaka",
+    "text": {
+      "id": "Bangun jam segini buat meeting? Ini baru horor.",
+      "en": "A meeting at this hour? Now that is horror."
+    }
+  },
+  "glitch": {
+    "speaker": "rara",
+    "text": {
+      "id": "Nusantara Glitch-nya makin dalam. Pegang topi.",
+      "en": "The Nusantara Glitch is getting deeper. Hold on to your hat."
+    }
+  },
+  "final": {
+    "speaker": "jaka",
+    "text": {
+      "id": "Oke, terakhir. Habis ini gue traktir seblak.",
+      "en": "Okay, last one. Seblak is on me after this."
+    }
+  },
+  "duel": {
+    "speaker": "jaka",
+    "text": {
+      "id": "Satu lawan satu. Jangan curi start.",
+      "en": "One on one. No false starts."
+    }
+  },
+  "branch": {
+    "speaker": "citra",
+    "text": {
+      "id": "Dua jalan. Tembak rambunya, pilih satu.",
+      "en": "Two roads. Shoot a sign and pick one."
+    }
+  },
+  "selfie": {
+    "speaker": "turis",
+    "text": {
+      "id": "Bentar, satu foto lagi!",
+      "en": "Wait, one more photo!"
+    }
+  }
+}

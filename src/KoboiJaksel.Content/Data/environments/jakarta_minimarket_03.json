@@ -1,0 +1,93 @@
+{
+  "id": "jakarta_minimarket_03",
+  "layout": "interior",
+  "sky": {
+    "top": "#0e1a2e",
+    "horizon": "#1f3a4c",
+    "glow": "#e4fff6",
+    "sun": [
+      0.1,
+      0.95,
+      0.1
+    ],
+    "sunColor": "#dffcff",
+    "sunPower": 1.2,
+    "ambient": 1
+  },
+  "fog": {
+    "color": "#16303c",
+    "near": 14,
+    "far": 200
+  },
+  "ground": {
+    "type": "tile",
+    "color": "#9fb0aa",
+    "accent": "#d8263c",
+    "wet": 0.5,
+    "width": 16
+  },
+  "room": {
+    "width": 19,
+    "height": 5.4,
+    "wall": "#e9f2ee",
+    "ceiling": "#dfe9e6",
+    "trim": "#d8263c"
+  },
+  "weather": "none",
+  "cover": "shelf",
+  "scatter": [
+    {
+      "kit": "shelf",
+      "every": 5.2,
+      "offset": 8.4,
+      "jitter": 0.15
+    },
+    {
+      "kit": "freezer",
+      "every": 11,
+      "offset": 9.1,
+      "side": "right"
+    },
+    {
+      "kit": "vending",
+      "every": 17,
+      "offset": 9,
+      "side": "left"
+    },
+    {
+      "kit": "crate_stack",
+      "every": 15,
+      "offset": 7.6,
+      "jitter": 0.4
+    },
+    {
+      "kit": "cashier",
+      "every": 60,
+      "offset": 8
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "cashier",
+      "at": 0.99,
+      "offset": [
+        0,
+        0,
+        21
+      ],
+      "scale": 1.6
+    }
+  ],
+  "lamps": {
+    "color": "#e6fffb",
+    "every": 8,
+    "offset": 4,
+    "height": 5,
+    "power": 9
+  },
+  "grade": {
+    "tint": "#e6fff6",
+    "contrast": 1.1,
+    "saturation": 1.02
+  }
+}

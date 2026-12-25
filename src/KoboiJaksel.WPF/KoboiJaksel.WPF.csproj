@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <!-- WebView2's WPF control needs the Windows SDK projections, which only a versioned target brings in. -->
+    <TargetFramework>net10.0-windows10.0.17763.0</TargetFramework>
+    <OutputType>WinExe</OutputType>
+    <UseWPF>true</UseWPF>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>KoboiJaksel</AssemblyName>
+    <RootNamespace>KoboiJaksel.WPF</RootNamespace>
+    <ApplicationIcon>../KoboiJaksel.Blazor/wwwroot/favicon.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);CA1515;CA1501</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../KoboiJaksel.Blazor/KoboiJaksel.Blazor.csproj" />
+    <ProjectReference Include="../KoboiJaksel.Persistence/KoboiJaksel.Persistence.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.WebView.Wpf" />
+  </ItemGroup>
+</Project>

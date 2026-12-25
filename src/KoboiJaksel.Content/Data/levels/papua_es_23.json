@@ -1,0 +1,237 @@
+{
+  "id": "papua_es_23",
+  "number": 23,
+  "name": {
+    "id": "Pegunungan Es",
+    "en": "The Ice Mountains"
+  },
+  "chapter": 8,
+  "brief": {
+    "id": "Salju abadi terakhir di khatulistiwa memutuskan untuk tidak mencair. Ia memutuskan untuk melawan.",
+    "en": "The last glacier on the equator has decided not to melt. It has decided to fight back."
+  },
+  "environment": "papua_es_23",
+  "railPath": "papua_es_23",
+  "difficulty": "expert",
+  "music": "orchestra",
+  "horror": 0,
+  "collectible": {
+    "id": "es_abadi",
+    "name": {
+      "id": "Es Abadi",
+      "en": "Everlasting Ice"
+    },
+    "spawn": "roof_left",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "es"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "ice_golem",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "ice_golem",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "ice_golem",
+          "spawn": "center_far",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "storm_spirit",
+          "spawn": "air_left"
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "right_far"
+        },
+        {
+          "type": "storm_spirit",
+          "spawn": "air_right",
+          "delay": 1.1
+        },
+        {
+          "type": "storm_spirit",
+          "spawn": "air_center",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "quake"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "expedition_robot",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "storm_spirit",
+          "spawn": "air_left"
+        },
+        {
+          "type": "ice_golem",
+          "spawn": "left_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "ice_golem",
+          "spawn": "center_mid",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "car_left"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        },
+        {
+          "type": "gerobak_bakso",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "storm_spirit",
+          "spawn": "air_right"
+        },
+        {
+          "type": "ice_golem",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "right_far",
+          "delay": 1.1
+        },
+        {
+          "type": "ice_golem",
+          "spawn": "car_left",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "duel",
+      "enemy": "ice_golem",
+      "line": "duel"
+    },
+    {
+      "time": 40.4,
+      "type": "bonus",
+      "duration": 16,
+      "enemies": [
+        {
+          "type": "storm_spirit",
+          "spawn": "air_center"
+        },
+        {
+          "type": "ice_golem",
+          "spawn": "car_left"
+        },
+        {
+          "type": "ice_golem",
+          "spawn": "right_mid",
+          "delay": 1.1
+        }
+      ],
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "ice_tea",
+          "spawn": "civ_right"
+        },
+        {
+          "type": "coin",
+          "spawn": "center_mid"
+        }
+      ],
+      "props": [
+        {
+          "type": "atm",
+          "spawn": "center_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "left_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "right_far"
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "ice_golem",
+          "spawn": "center_far"
+        },
+        {
+          "type": "storm_spirit",
+          "spawn": "air_right"
+        },
+        {
+          "type": "ice_golem",
+          "spawn": "left_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "storm_spirit",
+          "spawn": "air_left",
+          "delay": 2.2
+        },
+        {
+          "type": "ice_golem",
+          "spawn": "center_mid",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 54.8,
+      "type": "boss",
+      "bossId": "titan_es"
+    }
+  ]
+}

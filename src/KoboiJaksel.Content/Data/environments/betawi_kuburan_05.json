@@ -1,0 +1,110 @@
+{
+  "id": "betawi_kuburan_05",
+  "layout": "open",
+  "sky": {
+    "top": "#04090f",
+    "horizon": "#1d3b3c",
+    "glow": "#7fd6b0",
+    "sun": [
+      -0.3,
+      0.8,
+      -0.4
+    ],
+    "sunColor": "#9fd8ff",
+    "sunPower": 0.9,
+    "ambient": 0.5,
+    "stars": true,
+    "moon": true
+  },
+  "fog": {
+    "color": "#12282b",
+    "near": 7,
+    "far": 62
+  },
+  "ground": {
+    "type": "mud",
+    "color": "#26302a",
+    "accent": "#3d4a38",
+    "wet": 0.5,
+    "width": 15
+  },
+  "shoulder": {
+    "color": "#1c2a22",
+    "type": "grass"
+  },
+  "weather": "mist",
+  "cover": "gravestone",
+  "scatter": [
+    {
+      "kit": "gravestone",
+      "every": 3.4,
+      "offset": 9.4,
+      "jitter": 1.4,
+      "turn": 0.2
+    },
+    {
+      "kit": "gravestone",
+      "every": 4,
+      "offset": 14.5,
+      "jitter": 2.4,
+      "turn": 0.3
+    },
+    {
+      "kit": "tomb",
+      "every": 13,
+      "offset": 12,
+      "jitter": 1
+    },
+    {
+      "kit": "kamboja",
+      "every": 16,
+      "offset": 11.5,
+      "jitter": 2
+    },
+    {
+      "kit": "dead_tree",
+      "every": 14,
+      "offset": 21,
+      "jitter": 4
+    },
+    {
+      "kit": "iron_fence",
+      "every": 6,
+      "offset": 30
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "beringin",
+      "at": 0.6,
+      "offset": [
+        -15,
+        0,
+        24
+      ],
+      "scale": 1.5
+    },
+    {
+      "kit": "gapura",
+      "at": 0.06,
+      "offset": [
+        0,
+        0,
+        14
+      ],
+      "scale": 1.3
+    }
+  ],
+  "lamps": {
+    "color": "#9fffd0",
+    "every": 26,
+    "offset": 9,
+    "height": 2.4,
+    "power": 9
+  },
+  "grade": {
+    "tint": "#e0fff0",
+    "contrast": 1.14,
+    "saturation": 0.92
+  }
+}

@@ -1,0 +1,18 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- UI text goes through the game's own Text type, and async UI code must stay on the renderer's context. -->
+    <NoWarn>$(NoWarn);CA1303;CA2007;CA1848;CA1873;CA1716;CA1720;CA1724;CA1711</NoWarn>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <Company>Syubadubin Studios</Company>
+    <Authors>Ariana Mischa Fadhila; Raihanna Feyza Jasmine</Authors>
+    <Product>Koboi Jaksel</Product>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+</Project>

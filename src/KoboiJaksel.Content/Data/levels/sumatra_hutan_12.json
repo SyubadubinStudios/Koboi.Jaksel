@@ -1,0 +1,244 @@
+{
+  "id": "sumatra_hutan_12",
+  "number": 12,
+  "name": {
+    "id": "Hutan Harimau Gaib",
+    "en": "Forest of the Phantom Tiger"
+  },
+  "chapter": 4,
+  "brief": {
+    "id": "Jejak kakinya sebesar tampah. Penduduk menyebutnya Datuk, dan ia sedang mencari penebang liar.",
+    "en": "The paw prints are as wide as a rice tray. Locals call him Datuk, and he is hunting for illegal loggers."
+  },
+  "environment": "sumatra_hutan_12",
+  "railPath": "sumatra_hutan_12",
+  "difficulty": "hard",
+  "music": "jungle",
+  "horror": 0.5,
+  "collectible": {
+    "id": "taring_kayu",
+    "name": {
+      "id": "Taring Kayu",
+      "en": "Wooden Fang"
+    },
+    "spawn": "roof_right",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "hutan"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "shadow_tiger",
+          "spawn": "ground_right"
+        },
+        {
+          "type": "living_root",
+          "spawn": "car_right"
+        },
+        {
+          "type": "shadow_tiger",
+          "spawn": "left_mid",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "shadow_tiger",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "shadow_tiger",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "living_root",
+          "spawn": "car_left",
+          "delay": 1.1
+        },
+        {
+          "type": "living_root",
+          "spawn": "roof_left",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "statue_fall"
+    },
+    {
+      "time": 18.8,
+      "type": "branch",
+      "line": "branch",
+      "options": [
+        {
+          "id": "left",
+          "label": "left",
+          "rail": "sumatra_hutan_12_left"
+        },
+        {
+          "id": "right",
+          "label": "right",
+          "rail": "sumatra_hutan_12_right"
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "living_root",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "living_root",
+          "spawn": "car_left"
+        },
+        {
+          "type": "living_root",
+          "spawn": "roof_right",
+          "delay": 1.1
+        },
+        {
+          "type": "living_root",
+          "spawn": "sidewalk_left",
+          "delay": 2.2
+        }
+      ],
+      "branch": "left"
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "living_root",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "living_root",
+          "spawn": "left_far"
+        },
+        {
+          "type": "forest_spirit",
+          "spawn": "left_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "living_root",
+          "spawn": "roof_left",
+          "delay": 2.2
+        },
+        {
+          "type": "living_root",
+          "spawn": "center_far",
+          "delay": 3.3
+        }
+      ],
+      "branch": "right",
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "coffee",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "forest_spirit",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "living_root",
+          "spawn": "car_left"
+        },
+        {
+          "type": "forest_spirit",
+          "spawn": "ghost_left",
+          "delay": 1.1
+        },
+        {
+          "type": "living_root",
+          "spawn": "sidewalk_right",
+          "delay": 2.2
+        }
+      ],
+      "civilians": [
+        {
+          "type": "orangutan",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "orangutan",
+          "spawn": "civ_center"
+        }
+      ]
+    },
+    {
+      "time": 40.4,
+      "type": "duel",
+      "enemy": "living_root",
+      "line": "duel"
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "living_root",
+          "spawn": "roof_left"
+        },
+        {
+          "type": "living_root",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "forest_spirit",
+          "spawn": "right_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "living_root",
+          "spawn": "car_right",
+          "delay": 2.2
+        },
+        {
+          "type": "living_root",
+          "spawn": "sidewalk_right",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 54.8,
+      "type": "boss",
+      "bossId": "datuk_belang"
+    }
+  ]
+}

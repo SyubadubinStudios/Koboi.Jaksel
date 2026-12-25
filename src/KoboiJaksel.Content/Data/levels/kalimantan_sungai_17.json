@@ -1,0 +1,232 @@
+{
+  "id": "kalimantan_sungai_17",
+  "number": 17,
+  "name": {
+    "id": "Sungai Buaya",
+    "en": "Crocodile River"
+  },
+  "chapter": 6,
+  "brief": {
+    "id": "Perahu klotok kehabisan solar di tikungan yang salah. Batang kayu di depan baru saja berkedip.",
+    "en": "The riverboat ran out of diesel at the wrong bend. That floating log just blinked."
+  },
+  "environment": "kalimantan_sungai_17",
+  "railPath": "kalimantan_sungai_17",
+  "difficulty": "hard",
+  "music": "jungle",
+  "horror": 0.3,
+  "collectible": {
+    "id": "dayung_ukir",
+    "name": {
+      "id": "Dayung Ukir",
+      "en": "Carved Paddle"
+    },
+    "spawn": "right_far",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "mech_croc",
+          "spawn": "car_left"
+        },
+        {
+          "type": "swamp_monster",
+          "spawn": "ground_left"
+        },
+        {
+          "type": "swamp_monster",
+          "spawn": "center_mid",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "swamp_monster",
+          "spawn": "right_near"
+        },
+        {
+          "type": "swamp_monster",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_center",
+          "delay": 1.1
+        },
+        {
+          "type": "mech_croc",
+          "spawn": "left_mid",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "wave_surge"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "poacher_drone",
+          "spawn": "air_left"
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_right"
+        },
+        {
+          "type": "swamp_monster",
+          "spawn": "center_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "mech_croc",
+          "spawn": "right_mid",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        },
+        {
+          "type": "gerobak_bakso",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "swamp_monster",
+          "spawn": "ground_left"
+        },
+        {
+          "type": "mech_croc",
+          "spawn": "center_far"
+        },
+        {
+          "type": "swamp_monster",
+          "spawn": "ground_right",
+          "delay": 1.1
+        },
+        {
+          "type": "swamp_monster",
+          "spawn": "right_near",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "bonus",
+      "duration": 16,
+      "enemies": [
+        {
+          "type": "mech_croc",
+          "spawn": "car_left"
+        },
+        {
+          "type": "mech_croc",
+          "spawn": "car_right"
+        },
+        {
+          "type": "mech_croc",
+          "spawn": "center_mid",
+          "delay": 1.1
+        }
+      ],
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "ice_tea",
+          "spawn": "civ_right"
+        },
+        {
+          "type": "coin",
+          "spawn": "center_mid"
+        }
+      ],
+      "props": [
+        {
+          "type": "atm",
+          "spawn": "center_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "left_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "right_far"
+        }
+      ]
+    },
+    {
+      "time": 40.4,
+      "type": "duel",
+      "enemy": "mech_croc",
+      "line": "duel"
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "mech_croc",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "swamp_monster",
+          "spawn": "left_near"
+        },
+        {
+          "type": "swamp_monster",
+          "spawn": "right_near",
+          "delay": 1.1
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_right",
+          "delay": 2.2
+        },
+        {
+          "type": "mech_croc",
+          "spawn": "car_left",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 54.8,
+      "type": "boss",
+      "bossId": "buaya_besi"
+    }
+  ]
+}

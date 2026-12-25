@@ -1,0 +1,106 @@
+{
+  "id": "jawa_keraton_09",
+  "layout": "open",
+  "sky": {
+    "top": "#1a0f1c",
+    "horizon": "#5b3420",
+    "glow": "#ffc163",
+    "sun": [
+      0.2,
+      0.7,
+      -0.6
+    ],
+    "sunColor": "#ffcf8a",
+    "sunPower": 1.3,
+    "ambient": 0.7,
+    "stars": true,
+    "moon": true
+  },
+  "fog": {
+    "color": "#382218",
+    "near": 12,
+    "far": 80
+  },
+  "ground": {
+    "type": "stone",
+    "color": "#4a3a2e",
+    "accent": "#c79a4a",
+    "wet": 0.5,
+    "width": 17
+  },
+  "shoulder": {
+    "color": "#2c2a1c",
+    "type": "grass"
+  },
+  "weather": "embers",
+  "cover": "gamelan",
+  "scatter": [
+    {
+      "kit": "pillar_java",
+      "every": 7,
+      "offset": 9.2
+    },
+    {
+      "kit": "joglo",
+      "every": 32,
+      "offset": 21,
+      "jitter": 1
+    },
+    {
+      "kit": "lantern_java",
+      "every": 9,
+      "offset": 8.4
+    },
+    {
+      "kit": "gunungan",
+      "every": 27,
+      "offset": 12
+    },
+    {
+      "kit": "kamboja",
+      "every": 15,
+      "offset": 15,
+      "jitter": 2
+    },
+    {
+      "kit": "beringin",
+      "every": 44,
+      "offset": 30,
+      "jitter": 4
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "gunungan",
+      "at": 0.97,
+      "offset": [
+        0,
+        0,
+        32
+      ],
+      "scale": 4
+    },
+    {
+      "kit": "gapura",
+      "at": 0.07,
+      "offset": [
+        0,
+        0,
+        15
+      ],
+      "scale": 1.7
+    }
+  ],
+  "lamps": {
+    "color": "#ffb954",
+    "every": 9,
+    "offset": 8.4,
+    "height": 2.6,
+    "power": 12
+  },
+  "grade": {
+    "tint": "#ffeacb",
+    "contrast": 1.12,
+    "saturation": 1.12
+  }
+}

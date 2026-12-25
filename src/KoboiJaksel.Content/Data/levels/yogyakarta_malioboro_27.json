@@ -1,0 +1,275 @@
+{
+  "id": "yogyakarta_malioboro_27",
+  "number": 27,
+  "name": {
+    "id": "Yogyakarta Shadow Realm",
+    "en": "Yogyakarta Shadow Realm"
+  },
+  "chapter": 9,
+  "brief": {
+    "id": "Malioboro kehilangan bayangannya. Lebih tepatnya, bayangannya kehilangan Malioboro.",
+    "en": "Malioboro has lost its shadows. More precisely, the shadows have lost Malioboro."
+  },
+  "environment": "yogyakarta_malioboro_27",
+  "railPath": "yogyakarta_malioboro_27",
+  "difficulty": "expert",
+  "music": "gamelan",
+  "horror": 0.7,
+  "collectible": {
+    "id": "blangkon_mini",
+    "name": {
+      "id": "Blangkon Mini",
+      "en": "Mini Blangkon"
+    },
+    "spawn": "left_far",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "glitch"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "shadow",
+          "spawn": "ghost_left"
+        },
+        {
+          "type": "wayang",
+          "spawn": "ghost_right"
+        },
+        {
+          "type": "wayang",
+          "spawn": "left_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "wayang",
+          "spawn": "ghost_center",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 8.36,
+      "type": "scare",
+      "event": "apparition"
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "shadow",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "wayang",
+          "spawn": "ghost_left"
+        },
+        {
+          "type": "shadow",
+          "spawn": "ghost_right",
+          "delay": 1.1
+        },
+        {
+          "type": "keris_spirit",
+          "spawn": "air_right",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "keris_spirit",
+          "spawn": "air_center"
+        },
+        {
+          "type": "keris_spirit",
+          "spawn": "air_left"
+        },
+        {
+          "type": "keris_spirit",
+          "spawn": "air_right",
+          "delay": 1.1
+        },
+        {
+          "type": "wayang",
+          "spawn": "ghost_center",
+          "delay": 2.2
+        }
+      ],
+      "civilians": [
+        {
+          "type": "vendor",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "creator",
+          "spawn": "civ_right"
+        }
+      ],
+      "line": "selfie"
+    },
+    {
+      "time": 22.76,
+      "type": "environment_event",
+      "event": "blackout"
+    },
+    {
+      "time": 26,
+      "type": "branch",
+      "line": "branch",
+      "options": [
+        {
+          "id": "left",
+          "label": "left",
+          "rail": "yogyakarta_malioboro_27_left"
+        },
+        {
+          "id": "right",
+          "label": "right",
+          "rail": "yogyakarta_malioboro_27_right"
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "wayang",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "keris_spirit",
+          "spawn": "air_left",
+          "delay": 1.1
+        },
+        {
+          "type": "wayang",
+          "spawn": "ghost_left",
+          "delay": 2.2
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "left_mid",
+          "delay": 3.3
+        }
+      ],
+      "branch": "left"
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_left"
+        },
+        {
+          "type": "wayang",
+          "spawn": "ghost_right"
+        },
+        {
+          "type": "keris_spirit",
+          "spawn": "air_left",
+          "delay": 1.1
+        },
+        {
+          "type": "wayang",
+          "spawn": "ghost_center",
+          "delay": 2.2
+        },
+        {
+          "type": "keris_spirit",
+          "spawn": "air_right",
+          "delay": 3.3
+        },
+        {
+          "type": "wayang",
+          "spawn": "left_mid",
+          "delay": 4.4
+        }
+      ],
+      "branch": "right",
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "coffee",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 37.16,
+      "type": "scare",
+      "event": "mirror"
+    },
+    {
+      "time": 40.4,
+      "type": "duel",
+      "enemy": "wayang",
+      "line": "duel"
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "dimension_entity",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_right",
+          "delay": 1.1
+        },
+        {
+          "type": "shadow",
+          "spawn": "ghost_left",
+          "delay": 2.2
+        },
+        {
+          "type": "shadow",
+          "spawn": "ghost_center",
+          "delay": 3.3
+        },
+        {
+          "type": "keris_spirit",
+          "spawn": "air_center",
+          "delay": 4.4
+        }
+      ]
+    },
+    {
+      "time": 54.8,
+      "type": "boss",
+      "bossId": "raja_bayangan"
+    }
+  ]
+}

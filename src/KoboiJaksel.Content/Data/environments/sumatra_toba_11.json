@@ -1,0 +1,95 @@
+{
+  "id": "sumatra_toba_11",
+  "layout": "water",
+  "sky": {
+    "top": "#23305f",
+    "horizon": "#f08a4b",
+    "glow": "#ffd27a",
+    "sun": [
+      -0.6,
+      0.22,
+      -0.7
+    ],
+    "sunColor": "#ffb27a",
+    "sunPower": 2.4,
+    "ambient": 0.95
+  },
+  "fog": {
+    "color": "#b8705a",
+    "near": 24,
+    "far": 170
+  },
+  "ground": {
+    "type": "water",
+    "color": "#2b5a6a",
+    "accent": "#ffb37a",
+    "wet": 1,
+    "width": 16
+  },
+  "weather": "mist",
+  "cover": "boat",
+  "scatter": [
+    {
+      "kit": "boat",
+      "every": 22,
+      "offset": 11,
+      "jitter": 1.5,
+      "turn": 0.5
+    },
+    {
+      "kit": "rock",
+      "every": 13,
+      "offset": 15,
+      "jitter": 4,
+      "scale": [
+        0.8,
+        2.2
+      ]
+    },
+    {
+      "kit": "stilt_house",
+      "every": 40,
+      "offset": 22
+    },
+    {
+      "kit": "mangrove",
+      "every": 12,
+      "offset": 24,
+      "jitter": 5
+    },
+    {
+      "kit": "hill",
+      "every": 46,
+      "offset": 78,
+      "jitter": 16,
+      "scale": [
+        0.9,
+        1.7
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "rumah_bolon",
+      "at": 0.4,
+      "offset": [
+        -24,
+        0,
+        28
+      ],
+      "scale": 1.3
+    }
+  ],
+  "lamps": {
+    "color": "#ffcf8a",
+    "every": 26,
+    "offset": 10,
+    "height": 1.6,
+    "power": 9
+  },
+  "grade": {
+    "tint": "#fff0e0",
+    "contrast": 1.06,
+    "saturation": 1.12
+  }
+}

@@ -1,0 +1,102 @@
+{
+  "headshots_only": {
+    "name": {
+      "id": "Hanya kepala",
+      "en": "Headshots only"
+    },
+    "text": {
+      "id": "Tembakan selain kepala tidak melukai.",
+      "en": "Only head hits deal damage."
+    }
+  },
+  "no_reload": {
+    "name": {
+      "id": "Tanpa isi ulang",
+      "en": "No reload"
+    },
+    "text": {
+      "id": "Peluru tidak pernah habis.",
+      "en": "Your magazine never empties."
+    }
+  },
+  "one_hit": {
+    "name": {
+      "id": "Sekali kena",
+      "en": "One hit"
+    },
+    "text": {
+      "id": "Satu serangan langsung tumbang.",
+      "en": "A single hit takes you down."
+    }
+  },
+  "fast_enemies": {
+    "name": {
+      "id": "Musuh ngebut",
+      "en": "Fast enemies"
+    },
+    "text": {
+      "id": "Musuh membidik 35% lebih cepat.",
+      "en": "Enemies aim 35% faster."
+    }
+  },
+  "tiny_enemies": {
+    "name": {
+      "id": "Musuh mini",
+      "en": "Tiny enemies"
+    },
+    "text": {
+      "id": "Musuh menyusut.",
+      "en": "Enemies shrink."
+    }
+  },
+  "big_enemies": {
+    "name": {
+      "id": "Musuh jumbo",
+      "en": "Jumbo enemies"
+    },
+    "text": {
+      "id": "Musuh membesar.",
+      "en": "Enemies grow."
+    }
+  },
+  "explosive_enemies": {
+    "name": {
+      "id": "Musuh petasan",
+      "en": "Explosive enemies"
+    },
+    "text": {
+      "id": "Musuh meledak saat tumbang.",
+      "en": "Enemies explode when defeated."
+    }
+  },
+  "low_gravity": {
+    "name": {
+      "id": "Gravitasi rendah",
+      "en": "Low gravity"
+    },
+    "text": {
+      "id": "Benda melayang lebih tinggi.",
+      "en": "Everything floats higher."
+    }
+  },
+  "bullet_hell": {
+    "name": {
+      "id": "Hujan proyektil",
+      "en": "Projectile storm"
+    },
+    "text": {
+      "id": "Lemparan musuh berlipat ganda.",
+      "en": "Enemy throws are doubled."
+    }
+  },
+  "darkness": {
+    "name": {
+      "id": "Gelap",
+      "en": "Darkness"
+    },
+    "text": {
+      "id": "Hanya senter yang menyala.",
+      "en": "Only your flashlight works."
+    }
+  }
+}

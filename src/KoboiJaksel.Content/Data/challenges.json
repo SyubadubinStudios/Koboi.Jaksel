@@ -1,0 +1,422 @@
+[
+  {
+    "id": "tembak_kaleng",
+    "name": {
+      "id": "Tembak Kaleng",
+      "en": "Can Shootout"
+    },
+    "level": "betawi_pasar_malam_04",
+    "mutators": [
+      "tiny_enemies"
+    ],
+    "metric": "score",
+    "medals": [
+      15000,
+      30000,
+      50000
+    ]
+  },
+  {
+    "id": "kepala_dingin",
+    "name": {
+      "id": "Kepala Dingin",
+      "en": "Cool Head"
+    },
+    "level": "jakarta_sudirman_01",
+    "mutators": [
+      "headshots_only"
+    ],
+    "metric": "accuracy",
+    "medals": [
+      45,
+      60,
+      75
+    ]
+  },
+  {
+    "id": "tanpa_isi_ulang",
+    "name": {
+      "id": "Lupa Isi Ulang",
+      "en": "Never Reload"
+    },
+    "level": "jakarta_mall_02",
+    "mutators": [
+      "no_reload",
+      "fast_enemies"
+    ],
+    "metric": "score",
+    "medals": [
+      25000,
+      45000,
+      70000
+    ]
+  },
+  {
+    "id": "nyawa_tipis",
+    "name": {
+      "id": "Nyawa Tipis",
+      "en": "Paper Thin"
+    },
+    "level": "jakarta_minimarket_03",
+    "mutators": [
+      "one_hit"
+    ],
+    "metric": "time",
+    "medals": [
+      420,
+      330,
+      260
+    ]
+  },
+  {
+    "id": "gelap_gulita",
+    "name": {
+      "id": "Token Listrik Habis",
+      "en": "Out of Power Credit"
+    },
+    "level": "betawi_kuburan_05",
+    "mutators": [
+      "darkness"
+    ],
+    "metric": "score",
+    "medals": [
+      20000,
+      40000,
+      65000
+    ]
+  },
+  {
+    "id": "ondel_raksasa",
+    "name": {
+      "id": "Ondel Kebesaran",
+      "en": "Oversized Ondel"
+    },
+    "level": "betawi_festival_06",
+    "mutators": [
+      "big_enemies"
+    ],
+    "metric": "score",
+    "medals": [
+      25000,
+      45000,
+      70000
+    ]
+  },
+  {
+    "id": "tikus_kebut",
+    "name": {
+      "id": "Tikus Kebut-kebutan",
+      "en": "Rat Race"
+    },
+    "level": "jawa_pasar_07",
+    "mutators": [
+      "fast_enemies",
+      "tiny_enemies"
+    ],
+    "metric": "time",
+    "medals": [
+      400,
+      310,
+      250
+    ]
+  },
+  {
+    "id": "ulangan_dadakan",
+    "name": {
+      "id": "Ulangan Dadakan",
+      "en": "Pop Quiz"
+    },
+    "level": "jawa_sekolah_08",
+    "mutators": [
+      "fast_enemies"
+    ],
+    "metric": "accuracy",
+    "medals": [
+      50,
+      65,
+      80
+    ]
+  },
+  {
+    "id": "perang_petasan",
+    "name": {
+      "id": "Perang Petasan",
+      "en": "Firecracker War"
+    },
+    "level": "jawa_keraton_09",
+    "mutators": [
+      "explosive_enemies"
+    ],
+    "metric": "score",
+    "medals": [
+      30000,
+      55000,
+      85000
+    ]
+  },
+  {
+    "id": "tinggi_badan",
+    "name": {
+      "id": "Tinggi Badan",
+      "en": "Growth Spurt"
+    },
+    "level": "sumatra_kampung_10",
+    "mutators": [
+      "big_enemies",
+      "fast_enemies"
+    ],
+    "metric": "time",
+    "medals": [
+      430,
+      340,
+      270
+    ]
+  },
+  {
+    "id": "danau_melayang",
+    "name": {
+      "id": "Danau Melayang",
+      "en": "Floating Lake"
+    },
+    "level": "sumatra_toba_11",
+    "mutators": [
+      "low_gravity"
+    ],
+    "metric": "combo",
+    "medals": [
+      15,
+      30,
+      50
+    ]
+  },
+  {
+    "id": "auman_ganda",
+    "name": {
+      "id": "Auman Ganda",
+      "en": "Double Roar"
+    },
+    "level": "sumatra_hutan_12",
+    "mutators": [
+      "fast_enemies"
+    ],
+    "metric": "combo",
+    "medals": [
+      12,
+      25,
+      45
+    ]
+  },
+  {
+    "id": "badai_peluru",
+    "name": {
+      "id": "Badai Peluru",
+      "en": "Bullet Storm"
+    },
+    "level": "bali_kuta_13",
+    "mutators": [
+      "bullet_hell"
+    ],
+    "metric": "score",
+    "medals": [
+      30000,
+      55000,
+      80000
+    ]
+  },
+  {
+    "id": "malam_leak",
+    "name": {
+      "id": "Malam Leak",
+      "en": "Leak Night"
+    },
+    "level": "bali_desa_14",
+    "mutators": [
+      "darkness",
+      "bullet_hell"
+    ],
+    "metric": "score",
+    "medals": [
+      25000,
+      45000,
+      70000
+    ]
+  },
+  {
+    "id": "pura_ringan",
+    "name": {
+      "id": "Gravitasi Cuti",
+      "en": "Gravity on Leave"
+    },
+    "level": "bali_pura_15",
+    "mutators": [
+      "low_gravity",
+      "explosive_enemies"
+    ],
+    "metric": "score",
+    "medals": [
+      30000,
+      55000,
+      85000
+    ]
+  },
+  {
+    "id": "jaga_hutan",
+    "name": {
+      "id": "Jaga Hutan",
+      "en": "Forest Guard"
+    },
+    "level": "kalimantan_orangutan_16",
+    "mutators": [
+      "one_hit"
+    ],
+    "metric": "accuracy",
+    "medals": [
+      45,
+      60,
+      75
+    ]
+  },
+  {
+    "id": "buaya_kilat",
+    "name": {
+      "id": "Buaya Kilat",
+      "en": "Flash Crocodile"
+    },
+    "level": "kalimantan_sungai_17",
+    "mutators": [
+      "fast_enemies"
+    ],
+    "metric": "time",
+    "medals": [
+      420,
+      330,
+      260
+    ]
+  },
+  {
+    "id": "tambang_meledak",
+    "name": {
+      "id": "Lembur Tambang",
+      "en": "Mine Overtime"
+    },
+    "level": "kalimantan_tambang_18",
+    "mutators": [
+      "explosive_enemies",
+      "big_enemies"
+    ],
+    "metric": "score",
+    "medals": [
+      35000,
+      60000,
+      90000
+    ]
+  },
+  {
+    "id": "meriam_tua",
+    "name": {
+      "id": "Meriam Tua",
+      "en": "Old Cannon"
+    },
+    "level": "sulawesi_makassar_19",
+    "mutators": [
+      "bullet_hell",
+      "no_reload"
+    ],
+    "metric": "score",
+    "medals": [
+      35000,
+      60000,
+      95000
+    ]
+  },
+  {
+    "id": "dasar_laut",
+    "name": {
+      "id": "Tahan Napas",
+      "en": "Hold Your Breath"
+    },
+    "level": "sulawesi_bunaken_21",
+    "mutators": [
+      "low_gravity",
+      "headshots_only"
+    ],
+    "metric": "accuracy",
+    "medals": [
+      45,
+      60,
+      75
+    ]
+  },
+  {
+    "id": "beku_total",
+    "name": {
+      "id": "Beku Total",
+      "en": "Deep Freeze"
+    },
+    "level": "papua_es_23",
+    "mutators": [
+      "fast_enemies",
+      "one_hit"
+    ],
+    "metric": "time",
+    "medals": [
+      440,
+      350,
+      280
+    ]
+  },
+  {
+    "id": "angkot_ngebut",
+    "name": {
+      "id": "Kejar Setoran",
+      "en": "Meeting the Quota"
+    },
+    "level": "bandung_braga_25",
+    "mutators": [
+      "fast_enemies",
+      "explosive_enemies"
+    ],
+    "metric": "time",
+    "medals": [
+      430,
+      340,
+      270
+    ]
+  },
+  {
+    "id": "malioboro_hening",
+    "name": {
+      "id": "Malioboro Hening",
+      "en": "Silent Malioboro"
+    },
+    "level": "yogyakarta_malioboro_27",
+    "mutators": [
+      "headshots_only",
+      "darkness"
+    ],
+    "metric": "combo",
+    "medals": [
+      10,
+      22,
+      40
+    ]
+  },
+  {
+    "id": "lembur_terakhir",
+    "name": {
+      "id": "Lembur Terakhir",
+      "en": "Final Overtime"
+    },
+    "level": "jakarta_kacau_abadi_29",
+    "mutators": [
+      "one_hit",
+      "bullet_hell"
+    ],
+    "metric": "score",
+    "medals": [
+      30000,
+      60000,
+      100000
+    ]
+  }
+]

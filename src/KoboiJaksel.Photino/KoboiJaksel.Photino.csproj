@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>KoboiJaksel.Desktop</AssemblyName>
+    <RootNamespace>KoboiJaksel.Photino</RootNamespace>
+    <ApplicationIcon>../KoboiJaksel.Blazor/wwwroot/favicon.ico</ApplicationIcon>
+    <NoWarn>$(NoWarn);CA1515</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../KoboiJaksel.Blazor/KoboiJaksel.Blazor.csproj" />
+    <ProjectReference Include="../KoboiJaksel.Persistence/KoboiJaksel.Persistence.csproj" />
+    <PackageReference Include="Photino.Blazor" />
+    <!-- Photino opens this folder on disk at start-up, so it has to exist next to the executable. -->
+    <Content Update="wwwroot/index.html" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="../KoboiJaksel.Blazor/wwwroot/favicon.ico" Link="favicon.ico" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

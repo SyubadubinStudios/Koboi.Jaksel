@@ -1,0 +1,50 @@
+@inherits ScreenBase
+@* The canvas host stays mounted for the whole session; screens are drawn over it. *@
+<div class="kj" data-view="@G.View.ToString().ToLowerInvariant()">
+  <div class="stage" @ref="_stage"></div>
+  @if (G.Bridge.Failure is { } failure)
+  {
+    <div class="sheet"><div class="panel">
+      <h2>@T("Grafis tidak bisa dijalankan", "Graphics could not start")</h2>
+      <p>@T("Koboi Jaksel butuh WebGPU atau WebGL2. Perbarui browser atau driver kartu grafis, lalu buka lagi.", "Koboi Jaksel needs WebGPU or WebGL2. Update your browser or graphics driver, then open the game again.")</p>
+      <pre>@failure</pre>
+    </div></div>
+  }
+  else
+  {
+    switch (G.View)
+    {
+      case View.Boot: <Splash /> break;
+      case View.Menu: <MainMenu /> break;
+      case View.Map: <CampaignMap /> break;
+      case View.Modes: <Modes /> break;
+      case View.Coop: <CoopScreen /> break;
+      case View.Armory: <Armory /> break;
+      case View.Album: <Album /> break;
+      case View.Scores: <Scoreboard /> break;
+      case View.Settings: <SettingsScreen /> break;
+      case View.Calibration: <Calibration /> break;
+      case View.Credits: <Credits /> break;
+      case View.Editor: <LevelEditor /> break;
+      case View.Cabinet: <Cabinet /> break;
+      case View.Operator: <Operator /> break;
+      case View.Loading: <Splash /> break;
+      case View.Playing: <Hud /> break;
+      case View.Results: <Results /> break;
+    }
+  }
+</div>
+@code {
+    private ElementReference _stage;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (!firstRender) return;
+        await G.InitAsync();
+        await G.Bridge.BootAsync(_stage, G.P.Settings.Renderer);
+        if (!G.Bridge.Ready) { Refresh(); return; }
+        await G.Bridge.SetLanguageAsync(G.Lang, G.P.Settings.ReducedMotion);
+        await G.Bridge.MusicAsync("menu");
+        G.Go(View.Menu);
+    }
+}

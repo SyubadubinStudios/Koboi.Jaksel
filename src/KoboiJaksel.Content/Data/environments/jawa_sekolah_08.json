@@ -1,0 +1,79 @@
+{
+  "id": "jawa_sekolah_08",
+  "layout": "interior",
+  "sky": {
+    "top": "#060a16",
+    "horizon": "#22304a",
+    "glow": "#9ab8ff",
+    "sun": [
+      -0.6,
+      0.5,
+      0.1
+    ],
+    "sunColor": "#9ab8ff",
+    "sunPower": 1.2,
+    "ambient": 0.55,
+    "stars": true,
+    "moon": true
+  },
+  "fog": {
+    "color": "#141d30",
+    "near": 8,
+    "far": 56
+  },
+  "ground": {
+    "type": "tile",
+    "color": "#6f6a5c",
+    "accent": "#a88d54",
+    "wet": 0.35,
+    "width": 15
+  },
+  "room": {
+    "width": 18,
+    "height": 6,
+    "wall": "#8c927c",
+    "ceiling": "#6d705f",
+    "trim": "#4a5a4a"
+  },
+  "weather": "dust",
+  "cover": "school_desk",
+  "scatter": [
+    {
+      "kit": "locker",
+      "every": 6,
+      "offset": 8.5
+    },
+    {
+      "kit": "school_desk",
+      "every": 5,
+      "offset": 7.7,
+      "jitter": 0.3,
+      "turn": 0.3
+    },
+    {
+      "kit": "blackboard",
+      "every": 21,
+      "offset": 8.8,
+      "side": "left"
+    },
+    {
+      "kit": "bookshelf",
+      "every": 12,
+      "offset": 8.4,
+      "side": "right"
+    }
+  ],
+  "landmarks": [],
+  "lamps": {
+    "color": "#c9dcff",
+    "every": 13,
+    "offset": 3,
+    "height": 5.2,
+    "power": 7
+  },
+  "grade": {
+    "tint": "#dfe8ff",
+    "contrast": 1.16,
+    "saturation": 0.88
+  }
+}

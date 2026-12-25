@@ -1,0 +1,69 @@
+@inherits ScreenBase
+<section class="screen split">
+  <Header Title="@T("Warung senjata", "Weapon stall")" />
+  <div class="shelf" role="listbox" aria-label="@T("Senjata", "Weapons")">
+    @foreach (var w in G.Content.Weapons)
+    {
+      var owned = G.P.Weapons.Contains(w.Id);
+      <button role="option" aria-selected="@(w == _w ? "true" : "false")" class="good @(w == _w ? "on" : null) @(owned ? "owned" : null)" @onclick="() => Show(w)">
+        <b>@T(w.Name)</b><span>@(Array.IndexOf(G.P.Loadout, w.Id) is >= 0 and var i ? T($"Slot {i + 1}", $"Slot {i + 1}") : owned ? T("Punya", "Owned") : N(w.Price))</span>
+      </button>
+    }
+  </div>
+  <div class="window" aria-hidden="true"></div>
+  <div class="detail">
+    <h2>@T(_w.Name)</h2>
+    <p>@T(_w.Description)</p>
+    @if (!G.P.Weapons.Contains(_w.Id))
+    {
+      <button class="go" data-sound="buy" disabled="@(G.P.Coins < _w.Price)" @onclick="Buy">@T($"Beli {N(_w.Price)} koin", $"Buy for {N(_w.Price)} coins")</button>
+      @if (G.P.Coins < _w.Price) { <p class="note">@T($"Kurang {N(_w.Price - G.P.Coins)} koin lagi.", $"You need {N(_w.Price - G.P.Coins)} more coins.")</p> }
+    }
+    else
+    {
+      <div class="slots" role="group" aria-label="@T("Pasang di slot", "Equip in slot")">
+        @for (var i = 0; i < 3; i++) { var slot = i; <button class="@(G.P.Loadout[slot] == _w.Id ? "on" : null)" @onclick="() => Equip(slot)">@(slot + 1)<small>@T(G.Content.Weapon(G.P.Loadout[slot]).Name)</small></button> }
+      </div>
+    }
+    <ul class="upgrades">
+      @foreach (var s in Upgrades.All.Where(s => Upgrades.Applies(_w, s)))
+      {
+        var level = ProgressService.UpgradeLevel(G.P, _w.Id, s);
+        var cost = Upgrades.Cost(_w, level);
+        <li>
+          <span class="stat">@Name(s)<b>@Value(s)</b></span>
+          <span class="pips" aria-label="@($"{level}/{Upgrades.MaxLevel}")">@for (var i = 0; i < Upgrades.MaxLevel; i++) { <i class="@(i < level ? "on" : null)"></i> }</span>
+          <button data-sound="buy" disabled="@(!G.P.Weapons.Contains(_w.Id) || level >= Upgrades.MaxLevel || G.P.Coins < cost)" @onclick="() => Upgrade(s)">@(level >= Upgrades.MaxLevel ? T("Penuh", "Max") : "+ " + N(cost))</button>
+        </li>
+      }
+    </ul>
+    <h3>@T("Warna senjata", "Weapon finish")</h3>
+    <div class="finishes" role="radiogroup">
+      @foreach (var f in Finish.All)
+      {
+        <button role="radio" aria-checked="@(G.P.Finish == f.Id ? "true" : "false")" class="@(G.P.Finish == f.Id ? "on" : null)" style="--c:@f.Color" disabled="@(G.P.Level < f.Level)" title="@(G.P.Level < f.Level ? T($"Terbuka di level pemain {f.Level}", $"Unlocks at player level {f.Level}") : T(f.Name))" aria-label="@T(f.Name)" @onclick="() => Paint(f)"></button>
+      }
+    </div>
+  </div>
+</section>
+@code {
+    private WeaponDef _w = null!;
+    private WeaponDef Tuned => Upgrades.Apply(_w, G.P.Upgrades.GetValueOrDefault(_w.Id));
+
+    protected override void OnInitialized() { base.OnInitialized(); _w = G.Content.Weapon(G.P.Loadout[0]); }
+    protected override async Task OnAfterRenderAsync(bool firstRender) { if (firstRender) await Show(_w); }
+    protected override void Disposed() => _ = G.Bridge.HidePreviewAsync();
+
+    private Task Show(WeaponDef w) { _w = w; return G.Bridge.PreviewAsync("weapon", w.Model, "humanoid", 1); }
+    private async Task Buy() { if (ProgressService.Buy(G.P, _w)) await G.SaveAsync(); }
+    private async Task Equip(int slot) { if (ProgressService.Equip(G.P, _w.Id, slot)) await G.SaveAsync(); }
+    private async Task Upgrade(UpgradeStat s) { if (ProgressService.Upgrade(G.P, _w, s)) await G.SaveAsync(); }
+    private async Task Paint(Finish f) { G.P.Finish = f.Id; await G.SaveAsync(); }
+
+    private string Name(UpgradeStat s) => s switch { UpgradeStat.Damage => T("Daya rusak", "Damage"), UpgradeStat.Accuracy => T("Akurasi", "Accuracy"), UpgradeStat.FireRate => T("Kecepatan tembak", "Fire rate"), UpgradeStat.Reload => T("Isi ulang", "Reload"), UpgradeStat.Magazine => T("Magasin", "Magazine"), UpgradeStat.Crit => T("Peluang kritis", "Critical chance"), _ => T("Efek elemen", "Element effect") };
+    private string Value(UpgradeStat s) => s switch
+    {
+        UpgradeStat.Damage => N(Tuned.Damage) + (Tuned.Pellets > 1 ? $" x {Tuned.Pellets}" : ""), UpgradeStat.Accuracy => $"{N(100 - Tuned.Spread * 1000)}%", UpgradeStat.FireRate => $"{N(Tuned.FireRate, 1)}/{T("dtk", "s")}", UpgradeStat.Reload => $"{N(Tuned.Reload, 1)} {T("dtk", "s")}",
+        UpgradeStat.Magazine => N(Tuned.Magazine), UpgradeStat.Crit => $"{N(Tuned.Crit * 100)}%", _ => _w.Element switch { "fire" => T("Api", "Fire"), "shock" => T("Listrik", "Shock"), "spirit" => T("Roh", "Spirit"), "cryo" => T("Beku", "Cryo"), "blast" => T("Ledak", "Blast"), _ => T("Pedas", "Spicy") },
+    };
+}

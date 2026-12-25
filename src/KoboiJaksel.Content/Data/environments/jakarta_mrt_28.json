@@ -1,0 +1,84 @@
+{
+  "id": "jakarta_mrt_28",
+  "layout": "tunnel",
+  "sky": {
+    "top": "#0b1220",
+    "horizon": "#22384c",
+    "glow": "#64e0ff",
+    "sun": [
+      0.1,
+      0.95,
+      0.1
+    ],
+    "sunColor": "#d6f0ff",
+    "sunPower": 1.1,
+    "ambient": 0.85
+  },
+  "fog": {
+    "color": "#16283a",
+    "near": 14,
+    "far": 90
+  },
+  "ground": {
+    "type": "metal",
+    "color": "#5a6470",
+    "accent": "#ffd23a",
+    "wet": 0.6,
+    "width": 17
+  },
+  "room": {
+    "width": 20,
+    "height": 7,
+    "wall": "#8fa2b0",
+    "ceiling": "#5c6c78",
+    "trim": "#3fd0ff"
+  },
+  "weather": "none",
+  "cover": "turnstile",
+  "scatter": [
+    {
+      "kit": "mrt_train",
+      "every": 23,
+      "offset": 9.6,
+      "side": "right"
+    },
+    {
+      "kit": "pillar",
+      "every": 9,
+      "offset": 8.3,
+      "side": "left"
+    },
+    {
+      "kit": "turnstile",
+      "every": 30,
+      "offset": 8.4,
+      "side": "left"
+    },
+    {
+      "kit": "vending",
+      "every": 16,
+      "offset": 9.2,
+      "side": "left"
+    },
+    {
+      "kit": "holo_panel",
+      "every": 21,
+      "offset": 9.4,
+      "side": "left",
+      "y": 2.6
+    }
+  ],
+  "landmarks": [],
+  "lamps": {
+    "color": "#d6f4ff",
+    "every": 9,
+    "offset": 4,
+    "height": 6.4,
+    "power": 13
+  },
+  "grade": {
+    "tint": "#e6f6ff",
+    "contrast": 1.1,
+    "saturation": 1.04
+  }
+}

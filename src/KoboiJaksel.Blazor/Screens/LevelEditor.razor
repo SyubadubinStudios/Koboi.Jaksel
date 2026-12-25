@@ -1,0 +1,196 @@
+@inherits ScreenBase
+@inject ILevelStore Store
+@* Levels are data (design §13). This screen edits that data, checks it with the same validator as the tests, and plays it. *@
+<section class="screen editor">
+  <Header Title="@T("Bengkel level", "Level workshop")" />
+  @if (_level is null)
+  {
+    <div class="levels">
+      <p>@T("Mulai dari level yang sudah ada, lalu ubah sesukamu. Level aslinya tetap aman.", "Start from an existing level and change anything. The original stays untouched.")</p>
+      @if (_mine.Count > 0)
+      {
+        <h2 class="sub">@T("Buatanmu", "Yours")</h2>
+        <div class="cards">@foreach (var l in _mine) { <button @onclick="() => Open(l)"><b>@T(l.Name)</b><span>@T($"{l.Encounters.Length} kejadian", $"{l.Encounters.Length} encounters")</span></button> }</div>
+      }
+      <h2 class="sub">@T("Contoh dari cerita", "From the story")</h2>
+      <div class="cards">@foreach (var l in G.Content.Levels) { <button @onclick="() => Copy(l)"><b>@l.Number. @T(l.Name)</b><span>@T("Salin", "Copy")</span></button> }</div>
+      <label class="import">@T("Impor file JSON", "Import a JSON file") <InputFile OnChange="Import" accept=".json" /></label>
+      @if (_message.Length > 0) { <p class="error" role="alert">@_message</p> }
+    </div>
+  }
+  else
+  {
+    <div class="bench">
+      <div class="props">
+        <label>@T("Nama", "Name")<input value="@_level.Name.Id" @onchange="e => Set(_level with { Name = Both(e) })" /></label>
+        <label>@T("Rel kamera", "Camera rail")<select value="@_level.RailPath" @onchange="e => Set(_level with { RailPath = (string)e.Value! })">@foreach (var r in GameContent.RailIds) { <option>@r</option> }</select></label>
+        <label>@T("Lingkungan", "Environment")<select value="@_level.Environment" @onchange="e => Set(_level with { Environment = (string)e.Value! })">@foreach (var r in GameContent.EnvironmentIds) { <option>@r</option> }</select></label>
+        <label>@T("Musik", "Music")<select value="@_level.Music" @onchange="e => Set(_level with { Music = (string)e.Value! })">@foreach (var m in Music) { <option>@m</option> }</select></label>
+        <label>@T("Kadar horor", "Horror")<input type="range" min="0" max="1" step="0.1" value="@Css(_level.Horror)" @onchange="e => Set(_level with { Horror = Num(e) })" /></label>
+        <div class="row">
+          <button class="go" disabled="@(_issues.Count > 0)" @onclick="Play">@T("Coba main", "Play test")</button>
+          <button @onclick="Save">@T("Simpan", "Save")</button>
+          <button @onclick="Export">@T("Ekspor", "Export")</button>
+          <button @onclick="Delete">@(_sure ? T("Yakin hapus?", "Really delete?") : T("Hapus", "Delete"))</button>
+          <button @onclick="Close">@T("Tutup", "Close")</button>
+        </div>
+        @if (_message.Length > 0) { <p class="note" role="status">@_message</p> }
+        @if (_issues.Count > 0) { <ul class="issues">@foreach (var i in _issues) { <li><button @onclick="() => _at = Math.Max(0, i.Encounter)">@(i.Encounter >= 0 ? $"#{i.Encounter + 1}: " : "")@i.Message</button></li> }</ul> }
+      </div>
+      <div class="plan">
+        <div class="timeline" role="listbox" aria-label="@T("Garis waktu", "Timeline")">
+          @for (var n = 0; n < _level.Encounters.Length; n++)
+          {
+            var i = n; var e = _level.Encounters[i];
+            <button role="option" aria-selected="@(i == _at ? "true" : "false")" class="tick t-@e.Type @(i == _at ? "on" : null) @(_issues.Any(x => x.Encounter == i) ? "bad" : null)" style="left:@Css(Math.Clamp(100 * e.Time / Duration, 0, 100))%" title="@($"{Css(e.Time)} s, {e.Type}")" @onclick="() => _at = i">@(i + 1)</button>
+          }
+        </div>
+        <svg viewBox="-13 -19 26 21" class="arena" role="group" aria-label="@T("Denah arena", "Arena plan")">
+          <path d="M0 0 L-12 -18 M0 0 L12 -18" class="cone" />
+          <path d="M-0.7 0.8 L0 -0.6 L0.7 0.8 Z" class="you" />
+          @foreach (var s in G.Content.Spawns.Values)
+          {
+            var here = Placed(s.Id);
+            <g transform="translate(@Css(Plan[s.Id].X) @Css(Plan[s.Id].Y))" class="socket @(here.Count > 0 ? "used" : null) @(s.At[1] > 1.5 ? "air" : null)" tabindex="0" role="button" aria-label="@s.Id" @onclick="() => Place(s.Id)" @onkeydown="e => { if (e.Key == Enter) Place(s.Id); }">
+              <circle r="0.62" /><text y="0.24">@(here.Count > 0 ? here.Count.ToString(System.Globalization.CultureInfo.InvariantCulture) : "+")</text><title>@s.Id@(here.Count > 0 ? ": " + string.Join(", ", here) : "")</title>
+            </g>
+          }
+        </svg>
+        <p class="note">@T("Pilih isi di kanan, lalu klik titik pada denah untuk menaruhnya.", "Choose what to add on the right, then click a point on the plan.")</p>
+      </div>
+      <div class="form">
+        <div class="row"><select @bind="_newType" aria-label="@T("Jenis kejadian", "Encounter type")">@foreach (var t in LevelValidator.EncounterTypes) { <option value="@t">@TypeName(t)</option> }</select><button @onclick="Add">@T("Tambah", "Add")</button></div>
+        @if (Current is { } c)
+        {
+          <h3>@(_at + 1). @TypeName(c.Type)</h3>
+          <label>@T("Detik ke", "At second")<input type="number" min="0" max="@Css(Duration)" step="0.1" value="@Css(c.Time)" @onchange="e => Retime(Num(e))" /></label>
+          @if (c.Type is "enemy_wave" or "bonus" or "boss" or "scare")
+          {
+            <label>@T("Yang ditaruh", "Place")<select value="@Brush" @onchange="e => _brush = (string)e.Value!">
+              @if (c.Type == "enemy_wave") { <optgroup label="@T("Musuh", "Enemies")">@foreach (var x in G.Content.Enemies.Values) { <option value="e:@x.Id">@T(x.Name)</option> }</optgroup> }
+              <optgroup label="@T("Benda", "Props")">@foreach (var x in LevelValidator.Props) { <option value="p:@x">@x</option> }</optgroup>
+              <optgroup label="@T("Warga", "Civilians")">@foreach (var x in LevelValidator.Civilians) { <option value="c:@x">@x</option> }</optgroup>
+              <optgroup label="@T("Bonus", "Pickups")">@foreach (var x in LevelValidator.Pickups) { <option value="k:@x">@x</option> }</optgroup>
+            </select></label>
+          }
+          @if (c.Type == "enemy_wave") { <label>@T("Musuh aktif bersamaan", "Active at once")<input type="number" min="1" max="8" value="@(c.MaxActive ?? 3)" @onchange="e => Edit(c with { MaxActive = (int)Num(e) })" /></label> }
+          @if (c.Type == "boss") { <label>Boss<select value="@c.BossId" @onchange="e => Edit(c with { BossId = (string)e.Value! })">@foreach (var b in G.Content.Bosses.Values) { <option value="@b.Id">@T(b.Name)</option> }</select></label> }
+          @if (c.Type == "duel") { <label>@T("Lawan", "Opponent")<select value="@c.Enemy" @onchange="e => Edit(c with { Enemy = (string)e.Value! })">@foreach (var b in G.Content.Enemies.Values) { <option value="@b.Id">@T(b.Name)</option> }</select></label> }
+          @if (c.Type == "dialogue") { <label>@T("Dialog", "Line")<select value="@c.Line" @onchange="e => Edit(c with { Line = (string)e.Value! })">@foreach (var (k, v) in G.Content.Lines) { <option value="@k">@T(v.Text)</option> }</select></label> }
+          @if (c.Type is "environment_event" or "scare") { <label>@T("Kejadian", "Event")<select value="@c.Event" @onchange="e => Edit(c with { Event = (string)e.Value! })">@foreach (var b in c.Type == "scare" ? LevelValidator.Scares : LevelValidator.Events) { <option>@b</option> }</select></label> }
+          <ul class="placed">
+            @foreach (var (kind, index, s) in Items(c)) { <li><span>@Label(kind, s.Type)</span><small>@s.Spawn</small>@if (kind == 'e') { <input type="number" min="0" step="0.1" value="@Css(s.Delay ?? 0)" title="@T("Jeda (detik)", "Delay (seconds)")" @onchange="e => Delay(index, Num(e))" /> }<button aria-label="@T("Buang", "Remove")" @onclick="() => Remove(kind, index)">×</button></li> }
+          </ul>
+          <button @onclick="Drop">@T("Hapus kejadian ini", "Delete this encounter")</button>
+        }
+      </div>
+    </div>
+  }
+</section>
+@code {
+    private const string Enter = "Enter";
+    private static readonly string[] Music = ["jakarta", "dangdut", "gamelan", "betawi", "horror", "jungle", "bali", "sea", "industrial", "orchestra", "final"];
+    private static LevelDef? _draft;
+    private IReadOnlyList<LevelDef> _mine = [];
+    private IReadOnlyList<LevelIssue> _issues = [];
+    private LevelDef? _level;
+    private int _at;
+    private string _newType = "enemy_wave", _brush = "e:street_thug", _message = "";
+
+    /// <summary>What a click places. Only waves take enemies; elsewhere the choice falls back to a pickup.</summary>
+    private string Brush => _brush[0] == 'e' && Current?.Type != "enemy_wave" ? "k:" + LevelValidator.Pickups.First() : _brush;
+    private bool _sure;
+
+    private Dictionary<string, (double X, double Y)>? _plan;
+    /// <summary>Where each spawn point is drawn: its real place, nudged apart so every marker can be clicked.</summary>
+    private Dictionary<string, (double X, double Y)> Plan => _plan ??= Spread([.. G.Content.Spawns.Values]);
+    private static Dictionary<string, (double X, double Y)> Spread(SpawnSocket[] spawns)
+    {
+        const double Apart = 1.36;
+        var at = spawns.Select(s => (X: s.At[0], Y: -s.At[2])).ToArray();
+        for (var pass = 0; pass < 80; pass++)
+            for (var i = 0; i < at.Length; i++)
+                for (var j = i + 1; j < at.Length; j++)
+                {
+                    var (dx, dy) = (at[j].X - at[i].X, at[j].Y - at[i].Y);
+                    var d = Math.Sqrt(dx * dx + dy * dy);
+                    if (d >= Apart) continue;
+                    if (d < 0.01) (dx, dy, d) = (0, 1, 1);
+                    var push = (Apart - Math.Min(d, Apart)) / 2 / d;
+                    at[i] = (at[i].X - dx * push, at[i].Y - dy * push);
+                    at[j] = (at[j].X + dx * push, at[j].Y + dy * push);
+                }
+        return spawns.Select((s, i) => (s.Id, at[i])).ToDictionary(x => x.Id, x => x.Item2);
+    }
+
+    private EncounterDef? Current => _level is { } l && _at < l.Encounters.Length ? l.Encounters[_at] : null;
+    private double Duration => GameContent.RailIds.Contains(_level!.RailPath) ? G.Content.Rail(_level.RailPath).Duration : 60;
+
+    protected override async Task OnInitializedAsync()
+    {
+        _mine = await Store.AllAsync();
+        if (_draft is { } d) Open(d); // back from a play test
+    }
+
+    private void Open(LevelDef l) { (_at, _message, _sure) = (0, "", false); Set(l); }
+    private void Close() { (_level, _draft) = (null, null); _message = ""; }
+    private void Copy(LevelDef l) => Open(l with { Id = $"custom_{Guid.NewGuid().ToString("N")[..8]}", Name = new Text(l.Name.Id + " (salinan)", l.Name.En + " (copy)"), Collectible = null });
+    private void Set(LevelDef l) { _level = _draft = l; _issues = LevelValidator.Check(l, G.Content); }
+    private void SetAll(IEnumerable<EncounterDef> list) => Set(_level! with { Encounters = [.. list] });
+    private void Edit(EncounterDef e) => SetAll(_level!.Encounters.Select((x, i) => i == _at ? e : x));
+
+    private void Retime(double time)
+    {
+        var e = Current! with { Time = Math.Round(Math.Clamp(time, 0, Duration), 2) };
+        var list = _level!.Encounters.Where((_, i) => i != _at).Append(e).OrderBy(x => x.Time).ToArray();
+        _at = Array.IndexOf(list, e);
+        SetAll(list);
+    }
+    private void Add()
+    {
+        var time = Math.Min(Duration, (Current?.Time ?? 0) + 3);
+        var e = new EncounterDef
+        {
+            Type = _newType, Time = time, Enemies = _newType == "enemy_wave" ? [new SpawnEntry { Type = "street_thug", Spawn = "left_mid" }] : null, MaxActive = _newType == "enemy_wave" ? 3 : null, BossId = _newType == "boss" ? "raja_macet" : null,
+            Enemy = _newType == "duel" ? "street_thug" : null, Line = _newType == "dialogue" ? "macet" : null, Event = _newType == "environment_event" ? "lightning" : _newType == "scare" ? "apparition" : null, Duration = _newType == "bonus" ? 8 : null,
+            Options = _newType == "branch" ? [.. new[] { ("left", new Text("Kiri", "Left")), ("right", new Text("Kanan", "Right")) }.Select(o => new BranchOption { Id = o.Item1, Label = o.Item2, Rail = _level!.RailPath })] : null,
+        };
+        var list = _level!.Encounters.Append(e).OrderBy(x => x.Time).ToArray();
+        _at = Array.IndexOf(list, e);
+        SetAll(list);
+    }
+    private void Drop() { SetAll(_level!.Encounters.Where((_, i) => i != _at)); _at = Math.Max(0, _at - 1); }
+
+    private List<string> Placed(string spawn) => Current is { } c ? [.. Items(c).Where(i => i.Entry.Spawn == spawn).Select(i => Label(i.Kind, i.Entry.Type))] : [];
+    private static IEnumerable<(char Kind, int Index, SpawnEntry Entry)> Items(EncounterDef e) =>
+        new[] { ('e', e.Enemies), ('p', e.Props), ('c', e.Civilians), ('k', e.Pickups) }.SelectMany(g => (g.Item2 ?? []).Select((s, i) => (g.Item1, i, s)));
+    private string Label(char kind, string type) => kind == 'e' && G.Content.Enemies.TryGetValue(type, out var e) ? T(e.Name) : type;
+    private void Place(string spawn)
+    {
+        if (Current is not { } c || c.Type is not ("enemy_wave" or "bonus" or "boss" or "scare")) return;
+        var kind = Brush[0];
+        var s = new SpawnEntry { Type = Brush[2..], Spawn = spawn };
+        Edit(kind switch { 'e' => c with { Enemies = [.. c.Enemies ?? [], s] }, 'p' => c with { Props = [.. c.Props ?? [], s] }, 'c' => c with { Civilians = [.. c.Civilians ?? [], s] }, _ => c with { Pickups = [.. c.Pickups ?? [], s] } });
+    }
+    private void Remove(char kind, int index)
+    {
+        static SpawnEntry[]? Without(SpawnEntry[]? a, int i) => a!.Length == 1 ? null : [.. a.Where((_, n) => n != i)];
+        var c = Current!;
+        Edit(kind switch { 'e' => c with { Enemies = Without(c.Enemies, index) }, 'p' => c with { Props = Without(c.Props, index) }, 'c' => c with { Civilians = Without(c.Civilians, index) }, _ => c with { Pickups = Without(c.Pickups, index) } });
+    }
+    private void Delay(int index, double value) => Edit(Current! with { Enemies = [.. Current!.Enemies!.Select((s, i) => i == index ? s with { Delay = value > 0 ? value : null } : s)] });
+
+    private async Task Save() { await Store.SaveAsync(_level!); _mine = await Store.AllAsync(); _message = T("Tersimpan.", "Saved."); }
+    private async Task Delete() { if (!_sure) { _sure = true; return; } await Store.DeleteAsync(_level!.Id); _mine = await Store.AllAsync(); Close(); }
+    private Task Export() => G.Bridge.DownloadAsync(_level!.Id + ".json", GameJson.Write(_level, GameJson.Pretty));
+    private Task Play() => G.PlayAsync(RunPlanner.Custom(_level!));
+    private async Task Import(InputFileChangeEventArgs e)
+    {
+        try { using var r = new StreamReader(e.File.OpenReadStream(1_000_000)); Open(GameJson.Read<LevelDef>(await r.ReadToEndAsync())); }
+        catch (Exception x) when (x is System.Text.Json.JsonException or IOException) { _message = T($"File ini bukan level Koboi Jaksel yang valid: {x.Message}", $"This file is not a valid Koboi Jaksel level: {x.Message}"); }
+    }
+
+    private static Text Both(ChangeEventArgs e) => new((string)e.Value!, (string)e.Value!);
+    private static double Num(ChangeEventArgs e) => double.TryParse((string?)e.Value, System.Globalization.CultureInfo.InvariantCulture, out var v) ? v : 0;
+    private string TypeName(string t) => t switch { "enemy_wave" => T("Gelombang musuh", "Enemy wave"), "environment_event" => T("Bencana", "Set piece"), "boss" => "Boss", "duel" => T("Adu cepat", "Quick draw"), "scare" => T("Penampakan", "Scare"), "bonus" => "Bonus", "branch" => T("Persimpangan", "Branch"), _ => "Dialog" };
+}

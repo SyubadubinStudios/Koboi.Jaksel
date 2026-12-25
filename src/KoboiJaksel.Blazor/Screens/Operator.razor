@@ -1,0 +1,25 @@
+@inherits ScreenBase
+<section class="screen">
+  <Header Title="Operator" To="View.Cabinet" />
+  <div class="settings">
+    <fieldset><legend>@T("Koin dan kredit", "Coins and credits")</legend>
+      <label class="toggle"><input type="checkbox" checked="@Op.FreePlay" @onchange="e => Set(() => Op.FreePlay = (bool)e.Value!)" /><span>@T("Main gratis", "Free play")</span></label>
+      <label>@T("Koin per kredit", "Coins per credit")<input type="number" min="1" max="10" value="@Op.CoinsPerCredit" @onchange="e => Set(() => Op.CoinsPerCredit = Int(e, 1, 10))" /></label>
+      <label>@T("Hitung mundur lanjut (detik)", "Continue countdown (seconds)")<input type="number" min="3" max="30" value="@Op.ContinueSeconds" @onchange="e => Set(() => Op.ContinueSeconds = Int(e, 3, 30))" /></label>
+    </fieldset>
+    <fieldset><legend>@T("Permainan", "Game")</legend>
+      <label>@T("Tingkat kesulitan", "Difficulty")<select value="@Op.Difficulty" @onchange="e => Set(() => Op.Difficulty = Enum.Parse<DifficultyPreset>((string)e.Value!))"><option value="Santai">Santai</option><option value="Normal">Normal</option><option value="Jagoan">Jagoan</option><option value="Kiamat">Kiamat</option></select></label>
+      <label>@T("Kembali ke demo setelah (detik)", "Return to demo after (seconds)")<input type="number" min="10" max="120" value="@Op.AttractAfterSeconds" @onchange="e => Set(() => Op.AttractAfterSeconds = Int(e, 10, 120))" /></label>
+      <button @onclick="() => G.Go(View.Calibration)">@T("Kalibrasi light gun", "Calibrate light gun")</button>
+    </fieldset>
+    <fieldset><legend>@T("Tombol mesin", "Cabinet keys")</legend>
+      <table class="keys"><tbody><tr><th>5</th><td>@T("Koin", "Coin")</td></tr><tr><th>1 / 2</th><td>@T("Mulai 1 atau 2 pemain", "Start 1 or 2 players")</td></tr><tr><th>F2</th><td>@T("Layar operator", "Operator screen")</td></tr></tbody></table>
+    </fieldset>
+  </div>
+</section>
+@code {
+    private OperatorSettings Op => G.P.Settings.Operator;
+    protected override async Task OnInitializedAsync() { if (G.Session is not null) await G.QuitAsync(View.Operator); }
+    private async Task Set(Action change) { change(); await G.SaveAsync(); }
+    private static int Int(ChangeEventArgs e, int min, int max) => Math.Clamp(int.TryParse((string?)e.Value, out var v) ? v : min, min, max);
+}

@@ -1,0 +1,21 @@
+@inherits ScreenBase
+<section class="credits" @onclick="() => G.Go(View.Menu)">
+  <button class="back" @onclick="() => G.Go(View.Menu)">@T("Kembali", "Back")</button>
+  <div class="roll">
+    <h1>Koboi Jaksel</h1>
+    <p class="by">@T("Dibuat oleh", "Made by")</p>
+    <h2>Ariana Mischa Fadhila</h2>
+    <h2>Raihanna Feyza Jasmine</h2>
+    <p class="by">@T("dari", "of")</p>
+    <h2 class="studio">Syubadubin Studios</h2>
+    <h3>@T("Pemeran", "Starring")</h3>
+    @foreach (var c in G.Content.Characters) { <p><b>@c.Name</b> @T("sebagai", "as") @T(c.Alias)</p> }
+    <h3>@T("Para pembuat onar", "The troublemakers")</h3>
+    @foreach (var l in G.Content.Levels) { <p>@T(G.Content.BossOf(l).Name)</p> }
+    <h3>@T("Dibangun dengan", "Built with")</h3>
+    <p>.NET 10, Blazor, WPF, Photino</p><p>Three.js, TypeScript, WebGPU, WebGL2</p><p>Rapier Physics (Rust)</p><p>SignalR, SQLite</p><p>@T("Model dan animasi: Blender", "Models and animation: Blender")</p><p>@T("Lukisan: GPT Image lewat Rodin MCP", "Paintings: GPT Image via Rodin MCP")</p><p>@T("Huruf: Shrikhand, Overpass, Overpass Mono (SIL OFL)", "Typefaces: Shrikhand, Overpass, Overpass Mono (SIL OFL)")</p>
+    <h3>@T("Catatan", "A note")</h3>
+    <p>@T("Tokoh mitologi di game ini tampil sebagai karakter fantasi, dengan hormat pada budaya asalnya. Semua orangutan selamat.", "Mythological figures appear here as fantasy characters, with respect for the cultures they come from. Every orangutan made it home.")</p>
+    <h2 class="last">@T("Terima kasih sudah main. Pulangnya jangan lewat Sudirman.", "Thanks for playing. Avoid Sudirman on the way home.")</h2>
+  </div>
+</section>

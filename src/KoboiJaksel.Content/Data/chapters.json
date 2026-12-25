@@ -1,0 +1,72 @@
+[
+  {
+    "number": 1,
+    "name": {
+      "id": "Jakarta Chaos",
+      "en": "Jakarta Chaos"
+    }
+  },
+  {
+    "number": 2,
+    "name": {
+      "id": "Betawi Nightmare",
+      "en": "Betawi Nightmare"
+    }
+  },
+  {
+    "number": 3,
+    "name": {
+      "id": "Jawa Mistis",
+      "en": "Mystic Java"
+    }
+  },
+  {
+    "number": 4,
+    "name": {
+      "id": "Sumatra Supernatural",
+      "en": "Supernatural Sumatra"
+    }
+  },
+  {
+    "number": 5,
+    "name": {
+      "id": "Bali Dark Paradise",
+      "en": "Bali Dark Paradise"
+    }
+  },
+  {
+    "number": 6,
+    "name": {
+      "id": "Kalimantan Wild",
+      "en": "Wild Kalimantan"
+    }
+  },
+  {
+    "number": 7,
+    "name": {
+      "id": "Sulawesi Mystery",
+      "en": "Sulawesi Mystery"
+    }
+  },
+  {
+    "number": 8,
+    "name": {
+      "id": "Papua Wildlands",
+      "en": "Papua Wildlands"
+    }
+  },
+  {
+    "number": 9,
+    "name": {
+      "id": "Nusantara Apocalypse",
+      "en": "Nusantara Apocalypse"
+    }
+  },
+  {
+    "number": 10,
+    "name": {
+      "id": "Final Showdown",
+      "en": "Final Showdown"
+    }
+  }
+]

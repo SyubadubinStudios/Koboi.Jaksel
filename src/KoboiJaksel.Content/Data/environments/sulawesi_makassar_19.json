@@ -1,0 +1,91 @@
+{
+  "id": "sulawesi_makassar_19",
+  "layout": "street",
+  "sky": {
+    "top": "#0f1b2e",
+    "horizon": "#44607a",
+    "glow": "#a9e4ff",
+    "sun": [
+      -0.5,
+      0.6,
+      -0.4
+    ],
+    "sunColor": "#b9d9ff",
+    "sunPower": 1.4,
+    "ambient": 0.75
+  },
+  "fog": {
+    "color": "#334a60",
+    "near": 14,
+    "far": 110
+  },
+  "ground": {
+    "type": "stone",
+    "color": "#4a4c52",
+    "accent": "#8ab0c0",
+    "wet": 0.85,
+    "width": 17
+  },
+  "weather": "rain",
+  "cover": "crate_stack",
+  "scatter": [
+    {
+      "kit": "fort_wall",
+      "every": 10,
+      "offset": 14
+    },
+    {
+      "kit": "ruko",
+      "every": 13,
+      "offset": 24,
+      "jitter": 1
+    },
+    {
+      "kit": "crate_stack",
+      "every": 8,
+      "offset": 9.2,
+      "jitter": 0.7
+    },
+    {
+      "kit": "container",
+      "every": 25,
+      "offset": 11.5,
+      "side": "right"
+    },
+    {
+      "kit": "lampion_pole",
+      "every": 13,
+      "offset": 8.6
+    },
+    {
+      "kit": "phinisi",
+      "every": 58,
+      "offset": 42,
+      "side": "right"
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "phinisi",
+      "at": 0.95,
+      "offset": [
+        18,
+        0,
+        38
+      ],
+      "scale": 1.6
+    }
+  ],
+  "lamps": {
+    "color": "#ffd9a0",
+    "every": 13,
+    "offset": 8.6,
+    "height": 4.4,
+    "power": 14
+  },
+  "grade": {
+    "tint": "#e8f2ff",
+    "contrast": 1.1,
+    "saturation": 1.02
+  }
+}

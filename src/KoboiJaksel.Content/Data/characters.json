@@ -1,0 +1,146 @@
+[
+  {
+    "id": "jaka",
+    "name": "Jaka Satria",
+    "alias": {
+      "id": "Koboi",
+      "en": "The Cowboy"
+    },
+    "style": {
+      "id": "Dual-pistol streetwear Jaksel",
+      "en": "South Jakarta dual-pistol streetwear"
+    },
+    "special": "jaksel_mode",
+    "specialName": {
+      "id": "Jaksel Mode",
+      "en": "Jaksel Mode"
+    },
+    "specialText": {
+      "id": "Waktu melambat, tiap tembakan menyambar dua target tambahan.",
+      "en": "Time slows down and every shot hits two extra targets."
+    },
+    "maxHealth": 100,
+    "headshotBonus": 1.05,
+    "spiritBonus": 1,
+    "fearResist": 0.15,
+    "coverBonus": 1,
+    "loadout": [
+      "bang_jago",
+      "cabe_rawit",
+      "ketoprak_blaster"
+    ],
+    "unlock": 0,
+    "quote": {
+      "id": "Bro, ini bukan red flag lagi. Ini udah boss fight!",
+      "en": "Bro, this isn't a red flag anymore. This is a boss fight!"
+    }
+  },
+  {
+    "id": "citra",
+    "name": "Citra Maharani",
+    "alias": {
+      "id": "Cabe Rawit",
+      "en": "Bird's Eye"
+    },
+    "style": {
+      "id": "Presisi taktis",
+      "en": "Tactical precision"
+    },
+    "special": "cabe_rawit_barrage",
+    "specialName": {
+      "id": "Cabe Rawit Barrage",
+      "en": "Cabe Rawit Barrage"
+    },
+    "specialText": {
+      "id": "Rentetan otomatis ke kepala semua musuh terlihat.",
+      "en": "Automatic headshot barrage on everyone in sight."
+    },
+    "maxHealth": 90,
+    "headshotBonus": 1.3,
+    "spiritBonus": 1,
+    "fearResist": 0.2,
+    "coverBonus": 1,
+    "loadout": [
+      "santuy",
+      "kopi_susu_magnum",
+      "cabe_rawit"
+    ],
+    "unlock": 4,
+    "quote": {
+      "id": "Satu peluru, satu masalah selesai.",
+      "en": "One round, one problem solved."
+    }
+  },
+  {
+    "id": "udin",
+    "name": "Bang Udin",
+    "alias": {
+      "id": "Tameng Kampung",
+      "en": "The Neighbourhood Shield"
+    },
+    "style": {
+      "id": "Shotgun dan pertahanan",
+      "en": "Shotgun and defence"
+    },
+    "special": "jurus_anti_rusuh",
+    "specialName": {
+      "id": "Jurus Anti-Rusuh",
+      "en": "Riot Breaker"
+    },
+    "specialText": {
+      "id": "Gelombang nonletal: semua musuh pusing, perlindungan pulih.",
+      "en": "Non-lethal shockwave: stuns everyone and restores cover."
+    },
+    "maxHealth": 140,
+    "headshotBonus": 1,
+    "spiritBonus": 1,
+    "fearResist": 0.3,
+    "coverBonus": 1.7,
+    "loadout": [
+      "ketoprak_blaster",
+      "bang_jago",
+      "rendang_cannon"
+    ],
+    "unlock": 9,
+    "quote": {
+      "id": "Tenang, semua kebagian.",
+      "en": "Easy now, everybody gets a turn."
+    }
+  },
+  {
+    "id": "rara",
+    "name": "Nyi Rara",
+    "alias": {
+      "id": "Pemburu Gaib",
+      "en": "Spirit Hunter"
+    },
+    "style": {
+      "id": "Pemburu supernatural",
+      "en": "Supernatural hunter"
+    },
+    "special": "tujuh_penjuru",
+    "specialName": {
+      "id": "Peluru Tujuh Penjuru",
+      "en": "Seven Winds Rounds"
+    },
+    "specialText": {
+      "id": "Tujuh peluru roh mencari tujuh target. Rasa takut hilang.",
+      "en": "Seven spirit rounds seek seven targets. Fear resets."
+    },
+    "maxHealth": 95,
+    "headshotBonus": 1.05,
+    "spiritBonus": 1.45,
+    "fearResist": 0.75,
+    "coverBonus": 1,
+    "loadout": [
+      "keris_plasma",
+      "santuy",
+      "sate_lightning"
+    ],
+    "unlock": 14,
+    "quote": {
+      "id": "Yang gaib pun punya jam pulang.",
+      "en": "Even ghosts have a closing time."
+    }
+  }
+]

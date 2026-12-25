@@ -1,0 +1,168 @@
+@inherits ScreenBase
+<section class="hud @(Idle ? "hud-idle" : null) @(V.Health / Math.Max(1, V.MaxHealth) < 0.3 ? "low" : null)" style="--fear:@Css(V.Fear)">
+  <div class="score"><b>@N(Score.Score)</b>@if (Score.Combo.Count > 1) { <span>x@(N(Score.Combo.Multiplier, 2))</span> }</div>
+  <div class="trip" aria-hidden="true"><i style="width:@Css(V.Progress * 100)%"></i></div>
+  @if (_fps > 0) { <span class="fps">@_fps FPS, @N(_scale * 100)%, @G.Bridge.Backend</span> }
+
+  @if (V.Boss is { } b)
+  {
+    <div class="bossbar @(b.Open ? "open" : null)" role="meter" aria-label="@T(G.Content.Bosses[b.Id].Name)" aria-valuenow="@Css(Math.Round(b.Health * 100))" aria-valuemin="0" aria-valuemax="100">
+      <span>@T(G.Content.Bosses[b.Id].Name)</span><div><i style="width:@Css(b.Health * 100)%"></i></div>
+    </div>
+  }
+  @if (Score.Combo.Count >= 3)
+  {
+    <div class="combo tier-@Score.Combo.Tier"><b>@Score.Combo.Count</b><span>@ComboTracker.Tiers[Math.Max(0, Score.Combo.Tier)].Name</span><i style="transform:scaleX(@Css(Score.Combo.TimeLeft(V.Time)))"></i></div>
+  }
+  @if (_warning is { } w) { <div class="warning warn-@w.Id" @key="@($"warning-{_warningKey}")" style="animation-duration:@Css(Math.Max(0.5, w.Value ?? 1))s" role="alert"><b>@Warn(w.Id)</b><span>@Hint(w.Id)</span></div> }
+  @if (_title is { } t) { <div class="card" @key="@($"card-{_titleKey}")"><small>@t.Small</small><h2>@t.Big</h2><p>@t.Text</p></div> }
+  @if (_duel is not null) { <div class="duel duel-@_duel">@(_duel switch { "wait" => T("Tunggu...", "Wait..."), "draw" => T("Cabut!", "Draw!"), "won" => $"{_duelMs} ms", _ => T("Kalah cepat", "Too slow") })</div> }
+  <ul class="notes">@foreach (var n in _notes) { <li @key="n.Key" class="@n.Kind">@n.Text</li> }</ul>
+  @if (_line is { } line && G.P.Settings.Renderer.Subtitles) { <p class="subtitle" aria-live="polite"><b>@Speaker(line.Speaker)</b> @T(line.Text)</p> }
+
+  <div class="vitals">
+    <div class="bar health"><span>@N(V.Health)</span><div><i style="width:@Css(100 * V.Health / Math.Max(1, V.MaxHealth))%"></i></div></div>
+    <div class="bar cover @(V.InCover ? "on" : null)"><div><i style="width:@Css(V.Cover)%"></i></div></div>
+    @if (V.Fear > 0.05) { <div class="bar fear"><span>@T("Merinding", "Goosebumps")</span><div><i style="width:@Css(V.Fear * 100)%"></i></div></div> }
+  </div>
+  @for (var i = 0; i < V.Players.Length; i++)
+  {
+    if (G.InCoopMatch && i != Me) continue;
+    var p = V.Players[i];
+    <div class="gun gun-@(G.InCoopMatch ? 0 : i) @(p.Reloading ? "loading" : null) @(p.Ammo == 0 ? "empty" : null)">
+      <span>@T(G.Content.Weapon(p.Weapon).Name)</span><b>@p.Ammo<small>/@p.Magazine</small></b>
+      <div class="special @(p.Special >= 100 ? "full" : null) @(p.SpecialActive ? "active" : null)"><i style="width:@Css(p.Special)%"></i><span>@T(G.Content.Character(G.Session!.Config.Players[i].Character).SpecialName)@(p.Special >= 100 ? " (Q)" : null)</span></div>
+    </div>
+  }
+  <div class="touch" aria-hidden="true">
+    @foreach (var (name, label) in new[] { ("cover", T("Lindung", "Cover")), ("dodge", T("Hindar", "Dodge")), ("reload", T("Isi", "Reload")), ("special", T("Jurus", "Special")), ("next", T("Ganti", "Swap")) }) { <button tabindex="-1" @onpointerdown="() => G.Bridge.ActionAsync(name, true)" @onpointerup="() => G.Bridge.ActionAsync(name, false)" @onpointerleave="() => G.Bridge.ActionAsync(name, false)">@label</button> }
+    <button tabindex="-1" @onclick="() => G.PauseAsync(true)">@T("Jeda", "Pause")</button>
+  </div>
+
+  @if (G.Paused)
+  {
+    <div class="sheet"><div class="panel pause">
+      <h2>@T("Istirahat dulu", "Taking a break")</h2>
+      <button class="go back" @onclick="() => G.PauseAsync(false)">@T("Lanjut main", "Resume")</button>
+      <button @onclick="Restart">@T("Ulang dari awal", "Restart")</button>
+      <button @onclick="G.GiveUpAsync">@T("Akhiri misi", "End mission")</button>
+    </div></div>
+  }
+  else if (G.Session?.State == SessionState.Down)
+  {
+    <div class="sheet"><div class="panel down">
+      <h2>@T("Tumbang", "You're down")</h2>
+      @if (CanContinue)
+      {
+        <p class="count" role="timer">@_left</p>
+        <p>@(Cabinet && !Op.FreePlay ? T($"Sisa kredit {G.Coins / Op.CoinsPerCredit}. Tekan 5 untuk koin.", $"Credits left: {G.Coins / Op.CoinsPerCredit}. Press 5 to insert a coin.") : T("Lanjut dari sini membatasi rank di A.", "Continuing caps your rank at A."))</p>
+        <button class="go" disabled="@(!Paid)" @onclick="Continue">@T("Bangkit lagi", "Get back up")</button>
+      }
+      <button @onclick="End">@(G.Plan!.Endless ? T("Lihat hasil", "See results") : T("Sudahi", "Give up"))</button>
+    </div></div>
+  }
+</section>
+@code {
+    private sealed record Card(string Small, string Big, string Text);
+    private sealed record Note(int Key, string Kind, string Text);
+    private readonly List<Note> _notes = [];
+    private readonly System.Threading.CancellationTokenSource _gone = new();
+    private Vitals V => G.Session?.Vitals ?? new();
+    private ScoreKeeper Score => _score;
+    private ScoreKeeper _score = null!;
+    private GameEvent? _warning;
+    private Card? _title;
+    private LineDef? _line;
+    private string? _duel;
+    private int _duelMs, _fps, _left, _key, _warningKey, _titleKey, _lineKey, _duelKey;
+    private double _scale;
+
+    private bool Idle => G.Paused || G.Session?.State == SessionState.Down;
+    private int Me => G.InCoopMatch ? G.Coop.Mine?.Index ?? 0 : 0;
+    private OperatorSettings Op => G.P.Settings.Operator;
+    private bool Cabinet => G.Plan?.Mode == GameMode.Cabinet;
+    // Endless and one-hit runs are about how far you get, so they have no continues.
+    private bool CanContinue => !G.Plan!.Endless && !G.Session!.Config.Mutators.Contains("one_hit") && _left > 0;
+    private bool Paid => !Cabinet || Op.FreePlay || G.Coins >= Op.CoinsPerCredit;
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        _score = G.Session!.Score;
+        G.Frame += OnFrame;
+        G.Bridge.Fps += OnFps;
+    }
+    protected override void Disposed() { G.Frame -= OnFrame; G.Bridge.Fps -= OnFps; _gone.Cancel(); _gone.Dispose(); }
+
+    private void OnFps(int fps, double scale) => (_fps, _scale) = (fps, scale);
+
+    private void OnFrame(FrameBatch batch, IReadOnlyList<ScoreNote> notes)
+    {
+        foreach (var e in batch.Events) Show(e);
+        foreach (var n in notes) Tell(n);
+        Refresh();
+    }
+
+    private void Show(GameEvent e)
+    {
+        switch (e.Type)
+        {
+            case "ui_line" when e.Id is { } id && G.Content.Lines.TryGetValue(id, out var line): _line = line; _ = G.Bridge.VoiceAsync(id, line.Speaker, T(line.Text).Length); Later(3.6, ++_lineKey, () => _lineKey, () => _line = null); break;
+            case "ui_warning" when e.Id != "none": _warning = e; Later(e.Value ?? 1, ++_warningKey, () => _warningKey, () => _warning = null); break;
+            case "boss_start" when e.Id is { } id: { var b = G.Content.Bosses[id]; Title(new Card(T(b.Title), T(b.Name), $"\"{T(b.Intro)}\""), 3.4); break; }
+            case "ui_phase" when e.Id is { } id && (int)(e.Value ?? 0) is > 0 and var p: Title(new Card(T($"Fase {p + 1}", $"Phase {p + 1}"), T(G.Content.Bosses[id].Phases[p].Name), ""), 2.2); break;
+            case "ui_finisher": Title(new Card(T("Satu peluru terakhir", "One last bullet"), "Perfect Shot", T("Tembak semua tanda sebelum habis waktunya.", "Hit every mark before time runs out.")), 2.4); break;
+            case "boss_down" when e.Id is { } id: Title(new Card(e.Flag == true ? "Perfect Shot" : T("Selesai", "Down"), T(G.Content.Bosses[id].Name), $"\"{T(G.Content.Bosses[id].Defeat)}\""), 3); break;
+            case "ui_duel": _duel = e.Id; _duelMs = (int)(e.Value ?? 0); if (e.Id is "won" or "lost") Later(1.4, ++_duelKey, () => _duelKey, () => _duel = null); break;
+            case "ui_branch" when e.Flag == true: Title(new Card(T("Persimpangan", "Fork ahead"), T("Tembak rambu jalan", "Shoot a road sign"), ""), 2.6); break;
+            case "ui_special" when e.Id is { } kind: { var c = G.Content.Characters.First(c => c.Special == kind); Title(new Card(c.Name, T(c.SpecialName), ""), 1.5); break; }
+            case "player_down": _left = Cabinet ? Op.ContinueSeconds : 10; _ = CountDown(); break;
+        }
+    }
+
+    private void Tell(ScoreNote n)
+    {
+        var text = n.Kind switch
+        {
+            "combo" => ComboTracker.Tiers[n.Value].Name, "rescue" => T("Warga selamat +500", "Civilian saved +500"), "civilian_hit" => T("Kena warga −500", "Civilian hit −500"), "collectible" => T("Suvenir ditemukan", "Souvenir found"),
+            "steal" => T($"Kecopetan {-n.Value} koin", $"{-n.Value} coins stolen"), "wave" => T($"Gelombang {n.Value} lewat", $"Wave {n.Value} cleared"), "duel" => T($"Menang duel, {n.Value} ms", $"Duel won, {n.Value} ms"), _ => null,
+        };
+        if (n.Kind == "combo") _ = G.Bridge.SoundAsync($"combo_{n.Value + 1}");
+        if (n.Kind == "combo_break") _ = G.Bridge.SoundAsync("combo_break");
+        if (text is null || n.Kind == "combo") return;
+        var note = new Note(++_key, n.Kind, text);
+        _notes.Add(note);
+        if (_notes.Count > 4) _notes.RemoveAt(0);
+        Later(2.4, 0, () => 0, () => _notes.Remove(note));
+    }
+
+    private void Title(Card card, double seconds) { _title = card; Later(seconds, ++_titleKey, () => _titleKey, () => _title = null); }
+
+    /// <summary>Runs <paramref name="clear"/> unless something newer has replaced the message meanwhile.</summary>
+    private async void Later(double seconds, int key, Func<int> current, Action clear)
+    {
+        try { await Task.Delay(TimeSpan.FromSeconds(seconds), _gone.Token); } catch (OperationCanceledException) { return; }
+        if (key != current()) return;
+        clear();
+        Refresh();
+    }
+
+    private async Task CountDown()
+    {
+        while (_left > 0 && G.Session?.State == SessionState.Down)
+        {
+            Refresh();
+            try { await Task.Delay(1000, _gone.Token); } catch (OperationCanceledException) { return; }
+            if (G.Session?.State == SessionState.Down) { _left--; await G.Bridge.SoundAsync("hover"); }
+        }
+        Refresh();
+        if (Cabinet && _left == 0 && G.Session?.State == SessionState.Down) await G.GiveUpAsync();
+    }
+
+    private Task Continue() { if (Cabinet && !Op.FreePlay) G.Coins -= Op.CoinsPerCredit; return G.ContinueAsync(); }
+    private Task End() => G.GiveUpAsync();
+    private Task Restart() => G.RetryAsync();
+    private string Warn(string? id) => id switch { "dodge" => T("Menghindar!", "Dodge!"), "cover" => T("Berlindung!", "Take cover!"), _ => T("Tembak dulu!", "Shoot first!") };
+    private string Hint(string? id) => id switch { "dodge" => "Shift", "cover" => T("Spasi", "Space"), _ => T("Titik lemah", "Weak point") };
+    private string Speaker(string id) => id switch { "bapak_bakso" => T("Bapak Bakso", "Meatball Man"), "kasir" => T("Kasir", "Cashier"), "turis" => T("Turis", "Tourist"), _ => G.Content.Character(id).Name };
+}

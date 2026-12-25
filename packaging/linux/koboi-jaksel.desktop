@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Koboi Jaksel
+Comment=Light-gun shooter set in a very strange Indonesia
+Comment[id]=Tembak-tembakan arcade di Indonesia yang aneh banget
+Exec=koboi-jaksel
+Icon=koboi-jaksel
+Categories=Game;ActionGame;ArcadeGame;
+StartupWMClass=KoboiJaksel.Desktop
+Terminal=false

@@ -1,0 +1,262 @@
+{
+  "id": "jawa_pasar_07",
+  "number": 7,
+  "name": {
+    "id": "Pasar Becek",
+    "en": "The Soggy Market"
+  },
+  "chapter": 3,
+  "brief": {
+    "id": "Becek adalah hal biasa. Becek yang menagih uang keamanan adalah hal baru.",
+    "en": "Puddles are normal here. Puddles that demand protection money are new."
+  },
+  "environment": "jawa_pasar_07",
+  "railPath": "jawa_pasar_07",
+  "difficulty": "hard",
+  "music": "dangdut",
+  "horror": 0,
+  "collectible": {
+    "id": "sandal_kiri",
+    "name": {
+      "id": "Sandal Kiri",
+      "en": "The Left Sandal"
+    },
+    "spawn": "roof_left",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "mud_creature",
+          "spawn": "car_right"
+        },
+        {
+          "type": "mud_creature",
+          "spawn": "car_left"
+        },
+        {
+          "type": "mud_creature",
+          "spawn": "center_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "mud_creature",
+          "spawn": "right_mid",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "mud_creature",
+          "spawn": "car_right"
+        },
+        {
+          "type": "street_thug",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "mutant_rat",
+          "spawn": "ground_left",
+          "delay": 1.1
+        },
+        {
+          "type": "street_thug",
+          "spawn": "left_mid",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "car_left"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "gerobak_bakso",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "street_thug",
+          "spawn": "car_left"
+        },
+        {
+          "type": "mutant_rat",
+          "spawn": "center_near"
+        },
+        {
+          "type": "mutant_rat",
+          "spawn": "center_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "street_thug",
+          "spawn": "left_mid",
+          "delay": 2.2
+        }
+      ],
+      "civilians": [
+        {
+          "type": "vendor",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "creator",
+          "spawn": "civ_right"
+        }
+      ],
+      "line": "selfie"
+    },
+    {
+      "time": 22.76,
+      "type": "environment_event",
+      "event": "wave_surge"
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "mutant_rat",
+          "spawn": "ground_right"
+        },
+        {
+          "type": "mud_creature",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "mud_creature",
+          "spawn": "car_right",
+          "delay": 1.1
+        },
+        {
+          "type": "mutant_rat",
+          "spawn": "left_near",
+          "delay": 2.2
+        },
+        {
+          "type": "mutant_rat",
+          "spawn": "right_near",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "duel",
+      "enemy": "street_thug",
+      "line": "duel"
+    },
+    {
+      "time": 40.4,
+      "type": "bonus",
+      "duration": 16,
+      "enemies": [
+        {
+          "type": "mutant_rat",
+          "spawn": "ground_left"
+        },
+        {
+          "type": "mud_creature",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "mud_creature",
+          "spawn": "car_left",
+          "delay": 1.1
+        },
+        {
+          "type": "mud_creature",
+          "spawn": "center_far",
+          "delay": 2.2
+        }
+      ],
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "ice_tea",
+          "spawn": "civ_right"
+        },
+        {
+          "type": "coin",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "coffee",
+          "spawn": "air_left"
+        }
+      ],
+      "props": [
+        {
+          "type": "atm",
+          "spawn": "center_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "left_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "right_far"
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "mutant_rat",
+          "spawn": "right_near"
+        },
+        {
+          "type": "mutant_rat",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "mutant_rat",
+          "spawn": "ground_right",
+          "delay": 1.1
+        },
+        {
+          "type": "mutant_rat",
+          "spawn": "left_near",
+          "delay": 2.2
+        },
+        {
+          "type": "mutant_rat",
+          "spawn": "center_near",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 54.8,
+      "type": "boss",
+      "bossId": "juragan_becek"
+    }
+  ]
+}

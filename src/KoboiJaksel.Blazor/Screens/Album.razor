@@ -1,0 +1,49 @@
+@inherits ScreenBase
+<section class="screen split">
+  <Header Title="Album">
+    <div class="tabs" role="tablist">
+      @foreach (var (key, name) in new[] { ("boss", "Boss"), ("enemy", T("Musuh", "Enemies")), ("item", T("Suvenir", "Souvenirs")) }) { <button role="tab" aria-selected="@(_tab == key ? "true" : "false")" class="@(_tab == key ? "on" : null)" @onclick="() => Tab(key)">@name</button> }
+    </div>
+  </Header>
+  <div class="shelf">
+    @foreach (var e in _entries) { <button class="good @(e == _e ? "on" : null) @(e.Known ? "owned" : null)" @onclick="() => Show(e)"><b>@(e.Known ? T(e.Name) : e.Place)</b></button> }
+  </div>
+  <div class="window" aria-hidden="true"></div>
+  <div class="detail">
+    @if (_e is { } x)
+    {
+      <h2>@(x.Known ? T(x.Name) : T("Belum dikenal", "Unknown"))</h2>
+      @if (x.Known) { <p>@x.Text</p> } else { <p>@x.Hint</p> }
+    }
+    <p class="note">@T($"Terkumpul {_entries.Count(e => e.Known)} dari {_entries.Length}", $"{_entries.Count(e => e.Known)} of {_entries.Length} collected")</p>
+  </div>
+</section>
+@code {
+    private sealed record Entry(string Id, Text Name, bool Known, string Text, string Hint, string Place, string Model, string Rig, double Height);
+    private string _tab = "boss";
+    private Entry[] _entries = [];
+    private Entry? _e;
+
+    protected override void OnInitialized() { base.OnInitialized(); Fill(); }
+    protected override async Task OnAfterRenderAsync(bool firstRender) { if (firstRender && _e is { } e) await Show(e); }
+    protected override void Disposed() => _ = G.Bridge.HidePreviewAsync();
+    private Task Tab(string key) { _tab = key; Fill(); return _e is { } e ? Show(e) : Task.CompletedTask; }
+
+    private void Fill()
+    {
+        _entries = _tab switch
+        {
+            "boss" => [.. G.Content.Levels.Select(l => (l, b: G.Content.BossOf(l))).Select(x => new Entry(x.b.Id, x.b.Name, G.P.Defeated.Contains(x.b.Id), $"{T(x.b.Title)}. \"{T(x.b.Intro)}\"", T($"Tunggu di {T(x.l.Name)}.", $"Waiting at {T(x.l.Name)}."), "Level " + x.l.Number, x.b.Model, x.b.Rig, x.b.Height))],
+            "enemy" => [.. G.Content.Enemies.Values.OrderBy(e => T(e.Name), StringComparer.Ordinal).Select(e => new Entry(e.Id, e.Name, G.P.Defeated.Contains(e.Id), Tactics(e), T("Kalahkan sekali untuk mencatatnya.", "Defeat it once to record it."), T("Belum ketemu", "Not met yet"), e.Model, e.Rig, e.Height))],
+            _ => [.. G.Content.Levels.Where(l => l.Collectible is not null).Select(l => new Entry(l.Collectible!.Id, l.Collectible.Name, G.P.Collectibles.Contains(l.Collectible.Id), T($"Ditemukan di {T(l.Name)}.", $"Found in {T(l.Name)}."), T($"Tersembunyi di {T(l.Name)}. Tembak bendanya untuk mengambil.", $"Hidden in {T(l.Name)}. Shoot it to pick it up."), "Level " + l.Number, "collectible", "humanoid", 1))],
+        };
+        _e = _entries.FirstOrDefault(e => e.Known) ?? _entries.FirstOrDefault();
+    }
+    private string Tactics(EnemyDef e) => e.Archetype switch
+    {
+        "rusher" => T("Lari lurus ke arahmu. Tembak kakinya supaya berhenti.", "Runs straight at you. Shoot the legs to stop it."), "sniper" => T("Membidik lama, sakitnya parah. Prioritaskan.", "Aims slowly and hits hard. Take it first."), "tank" => T("Badannya tebal. Kepala adalah jawaban.", "Thick body. The head is the answer."),
+        "flanker" => T("Muncul dari samping dan suka pindah posisi.", "Appears from the side and keeps moving."), "summoner" => T("Memanggil teman. Ganggu saat ia mengangkat tangan.", "Calls friends. Interrupt it while its arms are raised."), "teleporter" => T("Berpindah tempat setelah ditembak.", "Blinks away after being shot."),
+        "flyer" => T("Terbang dan bergoyang. Bidik sedikit di depannya.", "Flies and sways. Aim slightly ahead."), "trickster" => T("Suka mencuri koin. Kejar sebelum kabur.", "Steals coins. Get it before it escapes."), _ => T("Berlindung lalu menembak. Tunggu kepalanya muncul.", "Takes cover, then fires. Wait for the head."),
+    };
+    private Task Show(Entry e) { _e = e; return G.Bridge.PreviewAsync(_tab, e.Model, e.Rig, e.Height, !e.Known); }
+}

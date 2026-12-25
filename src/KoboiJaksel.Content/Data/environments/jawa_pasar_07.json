@@ -1,0 +1,91 @@
+{
+  "id": "jawa_pasar_07",
+  "layout": "street",
+  "sky": {
+    "top": "#4b5a63",
+    "horizon": "#a9b4a8",
+    "glow": "#e6e2c8",
+    "sun": [
+      0.3,
+      0.8,
+      -0.4
+    ],
+    "sunColor": "#dfe6e0",
+    "sunPower": 1.7,
+    "ambient": 1.05
+  },
+  "fog": {
+    "color": "#8b9a92",
+    "near": 14,
+    "far": 100
+  },
+  "ground": {
+    "type": "mud",
+    "color": "#4a4238",
+    "accent": "#6d6250",
+    "wet": 0.95,
+    "width": 15
+  },
+  "weather": "rain",
+  "cover": "crate_stack",
+  "scatter": [
+    {
+      "kit": "stall",
+      "every": 6.4,
+      "offset": 9.6,
+      "jitter": 0.5
+    },
+    {
+      "kit": "stall",
+      "every": 8,
+      "offset": 15.5,
+      "jitter": 1
+    },
+    {
+      "kit": "warung",
+      "every": 17,
+      "offset": 13
+    },
+    {
+      "kit": "crate_stack",
+      "every": 7,
+      "offset": 8.2,
+      "jitter": 0.5
+    },
+    {
+      "kit": "becak",
+      "every": 26,
+      "offset": 8.8
+    },
+    {
+      "kit": "banana",
+      "every": 13,
+      "offset": 21,
+      "jitter": 3
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "gapura",
+      "at": 0.05,
+      "offset": [
+        0,
+        0,
+        16
+      ],
+      "scale": 1.4
+    }
+  ],
+  "lamps": {
+    "color": "#ffe9b0",
+    "every": 14,
+    "offset": 8,
+    "height": 3.8,
+    "power": 9
+  },
+  "grade": {
+    "tint": "#f2f4e4",
+    "contrast": 1.08,
+    "saturation": 1.06
+  }
+}

@@ -1,0 +1,258 @@
+{
+  "id": "jawa_keraton_09",
+  "number": 9,
+  "name": {
+    "id": "Keraton Bayangan",
+    "en": "The Shadow Palace"
+  },
+  "chapter": 3,
+  "brief": {
+    "id": "Pagelaran wayang dimulai tanpa dalang. Bayangannya turun dari kelir dan berjalan di antara penonton.",
+    "en": "The shadow play began without a puppeteer. The shadows stepped off the screen and walked among the audience."
+  },
+  "environment": "jawa_keraton_09",
+  "railPath": "jawa_keraton_09",
+  "difficulty": "hard",
+  "music": "gamelan",
+  "horror": 0.5,
+  "collectible": {
+    "id": "kunci_keraton",
+    "name": {
+      "id": "Kunci Keraton",
+      "en": "Palace Key"
+    },
+    "spawn": "right_far",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "keris_spirit",
+          "spawn": "air_center"
+        },
+        {
+          "type": "keris_spirit",
+          "spawn": "air_left"
+        },
+        {
+          "type": "keris_spirit",
+          "spawn": "air_right",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "keris_spirit",
+          "spawn": "air_center"
+        },
+        {
+          "type": "wayang",
+          "spawn": "ghost_right"
+        },
+        {
+          "type": "wayang",
+          "spawn": "left_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "wayang",
+          "spawn": "ghost_left",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "scare",
+      "event": "apparition"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "wayang",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "shadow",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "keris_spirit",
+          "spawn": "air_left",
+          "delay": 1.1
+        },
+        {
+          "type": "shadow",
+          "spawn": "ghost_right",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "gerobak_bakso",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 22.76,
+      "type": "environment_event",
+      "event": "glitch"
+    },
+    {
+      "time": 26,
+      "type": "branch",
+      "line": "branch",
+      "options": [
+        {
+          "id": "left",
+          "label": "left",
+          "rail": "jawa_keraton_09_left"
+        },
+        {
+          "id": "right",
+          "label": "right",
+          "rail": "jawa_keraton_09_right"
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "shadow",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "wayang",
+          "spawn": "ghost_right"
+        },
+        {
+          "type": "shadow",
+          "spawn": "ghost_center",
+          "delay": 1.1
+        },
+        {
+          "type": "keris_spirit",
+          "spawn": "air_center",
+          "delay": 2.2
+        },
+        {
+          "type": "wayang",
+          "spawn": "right_mid",
+          "delay": 3.3
+        }
+      ],
+      "branch": "left"
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "keris_spirit",
+          "spawn": "air_left"
+        },
+        {
+          "type": "keris_spirit",
+          "spawn": "air_right"
+        },
+        {
+          "type": "keris_spirit",
+          "spawn": "air_center",
+          "delay": 1.1
+        },
+        {
+          "type": "wayang",
+          "spawn": "ghost_left",
+          "delay": 2.2
+        },
+        {
+          "type": "wayang",
+          "spawn": "right_mid",
+          "delay": 3.3
+        },
+        {
+          "type": "wayang",
+          "spawn": "ghost_center",
+          "delay": 4.4
+        }
+      ],
+      "branch": "right",
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "coffee",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 40.4,
+      "type": "duel",
+      "enemy": "wayang",
+      "line": "duel"
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "keris_spirit",
+          "spawn": "air_right"
+        },
+        {
+          "type": "wayang",
+          "spawn": "ghost_left"
+        },
+        {
+          "type": "shadow",
+          "spawn": "right_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "keris_spirit",
+          "spawn": "air_center",
+          "delay": 2.2
+        },
+        {
+          "type": "wayang",
+          "spawn": "ghost_right",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 54.8,
+      "type": "boss",
+      "bossId": "raja_wayang_hitam"
+    }
+  ]
+}

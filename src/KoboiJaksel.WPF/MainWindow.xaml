@@ -1,0 +1,11 @@
+<Window x:Class="KoboiJaksel.WPF.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:web="clr-namespace:Microsoft.AspNetCore.Components.WebView.Wpf;assembly=Microsoft.AspNetCore.Components.WebView.Wpf"
+        xmlns:ui="clr-namespace:KoboiJaksel.Blazor;assembly=KoboiJaksel.Blazor"
+        Title="Koboi Jaksel" Width="1280" Height="760" MinWidth="960" MinHeight="600" Background="#14143A" WindowStartupLocation="CenterScreen">
+  <web:BlazorWebView x:Name="Web" HostPage="wwwroot/index.html">
+    <web:BlazorWebView.RootComponents>
+      <web:RootComponent Selector="#app" ComponentType="{x:Type ui:KoboiApp}" />
+    </web:BlazorWebView.RootComponents>
+  </web:BlazorWebView>
+</Window>

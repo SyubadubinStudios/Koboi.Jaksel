@@ -1,0 +1,262 @@
+{
+  "id": "sulawesi_toraja_20",
+  "number": 20,
+  "name": {
+    "id": "Pegunungan Toraja",
+    "en": "Toraja Highlands"
+  },
+  "chapter": 7,
+  "brief": {
+    "id": "Kabut turun setiap pukul empat, tepat waktu seperti karyawan teladan. Hari ini ia membawa teman.",
+    "en": "The mist comes down at four o’clock, as punctual as a model employee. Today it brought friends."
+  },
+  "environment": "sulawesi_toraja_20",
+  "railPath": "sulawesi_toraja_20",
+  "difficulty": "expert",
+  "music": "jungle",
+  "horror": 0.4,
+  "collectible": {
+    "id": "ukiran_kerbau",
+    "name": {
+      "id": "Ukiran Kerbau",
+      "en": "Buffalo Carving"
+    },
+    "spawn": "right_far",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "living_fog",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "living_fog",
+          "spawn": "ghost_right"
+        },
+        {
+          "type": "wood_statue",
+          "spawn": "sidewalk_right",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 8.36,
+      "type": "scare",
+      "event": "whisper"
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "living_fog",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "wood_statue",
+          "spawn": "car_left"
+        },
+        {
+          "type": "wood_statue",
+          "spawn": "right_far",
+          "delay": 1.1
+        },
+        {
+          "type": "living_fog",
+          "spawn": "ghost_left",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "quake"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "wood_statue",
+          "spawn": "left_far"
+        },
+        {
+          "type": "wood_statue",
+          "spawn": "car_right"
+        },
+        {
+          "type": "living_fog",
+          "spawn": "ghost_right",
+          "delay": 1.1
+        },
+        {
+          "type": "wood_statue",
+          "spawn": "left_mid",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "branch",
+      "line": "branch",
+      "options": [
+        {
+          "id": "left",
+          "label": "left",
+          "rail": "sulawesi_toraja_20_left"
+        },
+        {
+          "id": "right",
+          "label": "right",
+          "rail": "sulawesi_toraja_20_right"
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "bonus",
+      "duration": 16,
+      "enemies": [
+        {
+          "type": "living_fog",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "living_fog",
+          "spawn": "ghost_left"
+        },
+        {
+          "type": "wood_statue",
+          "spawn": "car_right",
+          "delay": 1.1
+        }
+      ],
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "ice_tea",
+          "spawn": "civ_right"
+        },
+        {
+          "type": "coin",
+          "spawn": "center_mid"
+        }
+      ],
+      "props": [
+        {
+          "type": "atm",
+          "spawn": "center_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "left_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "right_far"
+        }
+      ]
+    },
+    {
+      "time": 40.4,
+      "type": "duel",
+      "enemy": "wood_statue",
+      "line": "duel"
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "forest_spirit",
+          "spawn": "ghost_left"
+        },
+        {
+          "type": "wood_statue",
+          "spawn": "right_far"
+        },
+        {
+          "type": "wood_statue",
+          "spawn": "sidewalk_left",
+          "delay": 1.1
+        },
+        {
+          "type": "wood_statue",
+          "spawn": "left_far",
+          "delay": 2.2
+        },
+        {
+          "type": "wood_statue",
+          "spawn": "center_far",
+          "delay": 3.3
+        }
+      ],
+      "branch": "left"
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "wood_statue",
+          "spawn": "roof_right"
+        },
+        {
+          "type": "living_fog",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "wood_statue",
+          "spawn": "center_far",
+          "delay": 1.1
+        },
+        {
+          "type": "wood_statue",
+          "spawn": "right_mid",
+          "delay": 2.2
+        },
+        {
+          "type": "wood_statue",
+          "spawn": "right_far",
+          "delay": 3.3
+        },
+        {
+          "type": "wood_statue",
+          "spawn": "roof_left",
+          "delay": 4.4
+        }
+      ],
+      "branch": "right",
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "coffee",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 54.8,
+      "type": "boss",
+      "bossId": "penjaga_lembah_kabut"
+    }
+  ]
+}

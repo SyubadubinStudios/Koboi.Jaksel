@@ -1,0 +1,283 @@
+{
+  "id": "papua_hutan_22",
+  "number": 22,
+  "name": {
+    "id": "Hutan Kabut Papua",
+    "en": "Papua Mist Forest"
+  },
+  "chapter": 8,
+  "brief": {
+    "id": "Pohon-pohon di sini berpindah semalam. Robot pemburu menanam sesuatu yang bukan benih.",
+    "en": "The trees here moved overnight. The hunter robots planted something, and it was not a seed."
+  },
+  "environment": "papua_hutan_22",
+  "railPath": "papua_hutan_22",
+  "difficulty": "expert",
+  "music": "jungle",
+  "horror": 0.3,
+  "collectible": {
+    "id": "bulu_cendrawasih",
+    "name": {
+      "id": "Bulu Cendrawasih",
+      "en": "Bird-of-Paradise Feather"
+    },
+    "spawn": "roof_right",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "hutan"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "plant_monster",
+          "spawn": "car_right"
+        },
+        {
+          "type": "hunter_robot",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "hunter_robot",
+          "spawn": "left_mid",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "plant_monster",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "plant_monster",
+          "spawn": "center_far"
+        },
+        {
+          "type": "living_root",
+          "spawn": "left_far",
+          "delay": 1.1
+        },
+        {
+          "type": "living_root",
+          "spawn": "right_far",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "statue_fall"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "living_root",
+          "spawn": "roof_left"
+        },
+        {
+          "type": "living_root",
+          "spawn": "right_far"
+        },
+        {
+          "type": "plant_monster",
+          "spawn": "car_right",
+          "delay": 1.1
+        },
+        {
+          "type": "plant_monster",
+          "spawn": "car_left",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "car_left"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "crate",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "branch",
+      "line": "branch",
+      "options": [
+        {
+          "id": "left",
+          "label": "left",
+          "rail": "papua_hutan_22_left"
+        },
+        {
+          "id": "right",
+          "label": "right",
+          "rail": "papua_hutan_22_right"
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "plant_monster",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "plant_monster",
+          "spawn": "right_far"
+        },
+        {
+          "type": "plant_monster",
+          "spawn": "right_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "hunter_robot",
+          "spawn": "car_right",
+          "delay": 2.2
+        }
+      ],
+      "branch": "left"
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "hunter_robot",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "living_root",
+          "spawn": "car_left"
+        },
+        {
+          "type": "hunter_robot",
+          "spawn": "sidewalk_left",
+          "delay": 1.1
+        },
+        {
+          "type": "plant_monster",
+          "spawn": "right_far",
+          "delay": 2.2
+        },
+        {
+          "type": "plant_monster",
+          "spawn": "car_right",
+          "delay": 3.3
+        }
+      ],
+      "branch": "right",
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "coffee",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "hunter_robot",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "hunter_robot",
+          "spawn": "roof_left"
+        },
+        {
+          "type": "plant_monster",
+          "spawn": "car_left",
+          "delay": 1.1
+        },
+        {
+          "type": "hunter_robot",
+          "spawn": "left_mid",
+          "delay": 2.2
+        }
+      ],
+      "civilians": [
+        {
+          "type": "orangutan",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "orangutan",
+          "spawn": "civ_center"
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "duel",
+      "enemy": "hunter_robot",
+      "line": "duel"
+    },
+    {
+      "time": 54.8,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "hunter_robot",
+          "spawn": "car_left"
+        },
+        {
+          "type": "hunter_robot",
+          "spawn": "car_right"
+        },
+        {
+          "type": "plant_monster",
+          "spawn": "right_far",
+          "delay": 1.1
+        },
+        {
+          "type": "living_root",
+          "spawn": "roof_left",
+          "delay": 2.2
+        },
+        {
+          "type": "plant_monster",
+          "spawn": "sidewalk_left",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 62,
+      "type": "boss",
+      "bossId": "raja_akar"
+    }
+  ]
+}

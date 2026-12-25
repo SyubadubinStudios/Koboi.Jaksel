@@ -1,0 +1,58 @@
+@inherits ScreenBase
+<section class="screen">
+  <Header Title="@T("Pengaturan", "Settings")" />
+  <div class="settings">
+    <fieldset><legend>@T("Pemain", "Player")</legend>
+      <label>@T("Nama di papan skor", "Name on the scoreboard")<input maxlength="16" value="@G.P.Name" @onchange="e => Set(() => G.P.Name = Clean((string)e.Value!))" /></label>
+      <label>@T("Bahasa", "Language")<select value="@G.Lang" @onchange="e => Set(() => S.Language = Enum.Parse<Language>((string)e.Value!))"><option value="Id">Bahasa Indonesia</option><option value="En">English</option></select></label>
+      <label>@T("Tingkat kesulitan", "Difficulty")<select value="@S.Difficulty" @onchange="e => Set(() => S.Difficulty = Enum.Parse<DifficultyPreset>((string)e.Value!))"><option value="Santai">Santai</option><option value="Normal">Normal</option><option value="Jagoan">Jagoan</option><option value="Kiamat">Kiamat</option></select></label>
+      @Toggle(T("Sesuaikan kesulitan dengan permainanku", "Adapt difficulty to how I play"), S.DynamicDifficulty, v => S.DynamicDifficulty = v, T("Mati otomatis di mode berperingkat.", "Always off in ranked modes."))
+    </fieldset>
+    <fieldset><legend>@T("Grafis", "Graphics")</legend>
+      <label>@T("Kualitas", "Quality")<select value="@R.Quality" @onchange="e => Render(R with { Quality = (string)e.Value! })"><option value="low">Low</option><option value="medium">Medium</option><option value="high">High</option><option value="ultra">Ultra</option><option value="competitive">Competitive</option></select><small>@T("Berlaku mulai misi berikutnya.", "Applies from the next mission.")</small></label>
+      @Toggle(T("Turunkan resolusi saat berat", "Lower resolution under load"), R.DynamicResolution, v => R = R with { DynamicResolution = v })
+      @Toggle(T("Pakai WebGL2", "Use WebGL2"), R.ForceWebGL, v => R = R with { ForceWebGL = v }, T($"Sekarang {G.Bridge.Backend}. Perubahan berlaku setelah game dibuka ulang.", $"Now {G.Bridge.Backend}. Takes effect after restarting the game."))
+      @Toggle(T("Tampilkan FPS", "Show FPS"), R.ShowFps, v => R = R with { ShowFps = v })
+    </fieldset>
+    <fieldset><legend>@T("Suara", "Sound")</legend>
+      @Slider(T("Volume utama", "Master volume"), R.Master, 0, 1, v => R with { Master = v })
+      @Slider(T("Musik", "Music"), R.Music, 0, 1, v => R with { Music = v })
+      @Slider(T("Efek", "Effects"), R.Sfx, 0, 1, v => R with { Sfx = v })
+      @Slider(T("Suara karakter", "Voices"), R.Voice, 0, 1, v => R with { Voice = v })
+      @Toggle(T("Teks dialog", "Subtitles"), R.Subtitles, v => R = R with { Subtitles = v })
+    </fieldset>
+    <fieldset><legend>@T("Kontrol", "Controls")</legend>
+      <label>@T("Bidikan", "Crosshair")<select value="@R.Crosshair" @onchange="e => Render(R with { Crosshair = (string)e.Value! })"><option value="classic">@T("Klasik", "Classic")</option><option value="dot">@T("Titik", "Dot")</option><option value="cross">@T("Silang", "Cross")</option><option value="target">@T("Sasaran", "Target")</option></select></label>
+      @Slider(T("Kepekaan gamepad", "Gamepad sensitivity"), R.Sensitivity, 0.4, 2, v => R with { Sensitivity = v })
+      @Slider(T("Bantuan bidik gamepad", "Gamepad aim assist"), R.AimAssist, 0, 1, v => R with { AimAssist = v })
+      <button @onclick="() => G.Go(View.Calibration)">@T("Kalibrasi light gun", "Calibrate light gun")</button>
+      <table class="keys"><tbody>
+        @foreach (var (what, key, pad) in Keys) { <tr><th>@what</th><td>@key</td><td>@pad</td></tr> }
+      </tbody></table>
+    </fieldset>
+    <fieldset><legend>@T("Kenyamanan", "Comfort")</legend>
+      @Slider(T("Guncangan kamera", "Camera shake"), R.Shake, 0, 1, v => R with { Shake = v })
+      @Toggle(T("Kilatan layar", "Screen flashes"), R.Flashes, v => R = R with { Flashes = v })
+      @Toggle(T("Kurangi animasi menu", "Reduce menu motion"), S.ReducedMotion, v => S.ReducedMotion = v)
+    </fieldset>
+    <fieldset><legend>Online</legend>
+      <label>@T("Alamat server", "Server address")<input placeholder="https://" value="@S.ServerUrl" @onchange="Server" /><small>@(G.Online.Connected ? T("Tersambung.", "Connected.") : T("Tidak tersambung. Skor tetap disimpan di perangkat ini.", "Not connected. Scores are still kept on this device."))</small></label>
+    </fieldset>
+  </div>
+</section>
+@code {
+    private GameSettings S => G.P.Settings;
+    private RendererSettings R { get => S.Renderer; set => S.Renderer = value; }
+    private (string, string, string)[] Keys =>
+    [
+        (T("Bidik", "Aim"), "Mouse", T("Stik kanan", "Right stick")), (T("Tembak", "Shoot"), T("Klik kiri", "Left click"), "RT"), (T("Isi ulang", "Reload"), T("Klik kanan / R", "Right click / R"), "X"), (T("Berlindung", "Cover"), T("Spasi", "Space"), "LT"),
+        (T("Menghindar", "Dodge"), "Shift", "B"), (T("Jurus", "Special"), "Q", "RB"), (T("Ganti senjata", "Switch weapon"), "Scroll / 1 2 3", "D-pad"), (T("Jeda", "Pause"), "Esc", "Start"),
+    ];
+    private Task Set(Action change) { change(); return G.SettingsChangedAsync(); }
+    private Task Render(RendererSettings r) => Set(() => R = r);
+    private async Task Server(ChangeEventArgs e) { S.ServerUrl = ((string)e.Value!).Trim(); await G.Online.ConnectAsync(S.ServerUrl); await G.SaveAsync(); }
+    private static string Clean(string s) => s.Trim() is { Length: > 0 } t ? t : "KOBOI";
+
+    private RenderFragment Toggle(string label, bool on, Action<bool> set, string? note = null) => @<label class="toggle"><input type="checkbox" checked="@on" @onchange="e => Set(() => set((bool)e.Value!))" /><span>@label</span>@if (note is not null) { <small>@note</small> }</label>;
+    private RenderFragment Slider(string label, double value, double min, double max, Func<double, RendererSettings> set) => @<label class="slider"><span>@label <b>@N(value * 100)%</b></span><input type="range" min="@Css(min)" max="@Css(max)" step="0.05" value="@Css(value)" @onchange="e => Render(set(double.Parse((string)e.Value!, System.Globalization.CultureInfo.InvariantCulture)))" /></label>;
+}

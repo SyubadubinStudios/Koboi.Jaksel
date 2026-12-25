@@ -1,0 +1,103 @@
+{
+  "id": "kalimantan_tambang_18",
+  "layout": "open",
+  "sky": {
+    "top": "#7a5a3a",
+    "horizon": "#e0a85e",
+    "glow": "#ffe0a0",
+    "sun": [
+      0.6,
+      0.4,
+      -0.5
+    ],
+    "sunColor": "#ffd09a",
+    "sunPower": 2.4,
+    "ambient": 0.95
+  },
+  "fog": {
+    "color": "#c4935a",
+    "near": 16,
+    "far": 110
+  },
+  "ground": {
+    "type": "mud",
+    "color": "#8a6242",
+    "accent": "#c48f58",
+    "wet": 0.15,
+    "width": 18
+  },
+  "shoulder": {
+    "color": "#7a5436",
+    "type": "sand"
+  },
+  "weather": "dust",
+  "cover": "ore_pile",
+  "scatter": [
+    {
+      "kit": "ore_pile",
+      "every": 10,
+      "offset": 12.5,
+      "jitter": 2,
+      "scale": [
+        0.8,
+        1.8
+      ]
+    },
+    {
+      "kit": "mine_truck",
+      "every": 27,
+      "offset": 14
+    },
+    {
+      "kit": "drill_rig",
+      "every": 36,
+      "offset": 20
+    },
+    {
+      "kit": "conveyor",
+      "every": 30,
+      "offset": 17,
+      "side": "right"
+    },
+    {
+      "kit": "container",
+      "every": 21,
+      "offset": 13,
+      "side": "left"
+    },
+    {
+      "kit": "hill",
+      "every": 42,
+      "offset": 62,
+      "jitter": 12,
+      "scale": [
+        0.7,
+        1.3
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "drill_rig",
+      "at": 0.95,
+      "offset": [
+        -19,
+        0,
+        32
+      ],
+      "scale": 1.9
+    }
+  ],
+  "lamps": {
+    "color": "#ffcb6b",
+    "every": 18,
+    "offset": 9.5,
+    "height": 5,
+    "power": 14
+  },
+  "grade": {
+    "tint": "#fff0d8",
+    "contrast": 1.1,
+    "saturation": 1.06
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "id": "bali_desa_14",
+  "layout": "open",
+  "sky": {
+    "top": "#0c0a24",
+    "horizon": "#4a2350",
+    "glow": "#ff7a2a",
+    "sun": [
+      0.2,
+      0.6,
+      -0.7
+    ],
+    "sunColor": "#ff9a6a",
+    "sunPower": 1.0,
+    "ambient": 0.8,
+    "stars": true
+  },
+  "fog": {
+    "color": "#2a1a3c",
+    "near": 12,
+    "far": 95
+  },
+  "ground": {
+    "type": "stone",
+    "color": "#3b2e2c",
+    "accent": "#8a5a3a",
+    "wet": 0.4,
+    "width": 15
+  },
+  "shoulder": {
+    "color": "#2a2f1e",
+    "type": "grass"
+  },
+  "weather": "embers",
+  "cover": "bali_statue",
+  "scatter": [
+    {
+      "kit": "bali_wall",
+      "every": 8,
+      "offset": 11
+    },
+    {
+      "kit": "penjor",
+      "every": 12,
+      "offset": 8.8
+    },
+    {
+      "kit": "bali_statue",
+      "every": 10,
+      "offset": 9.6
+    },
+    {
+      "kit": "meru",
+      "every": 38,
+      "offset": 22,
+      "jitter": 2
+    },
+    {
+      "kit": "torch",
+      "every": 8,
+      "offset": 8.2
+    },
+    {
+      "kit": "kamboja",
+      "every": 13,
+      "offset": 17,
+      "jitter": 3
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "candi_bentar",
+      "at": 0.08,
+      "offset": [
+        0,
+        0,
+        15
+      ],
+      "scale": 1.5
+    },
+    {
+      "kit": "meru",
+      "at": 0.95,
+      "offset": [
+        -13,
+        0,
+        28
+      ],
+      "scale": 1.6
+    }
+  ],
+  "lamps": {
+    "color": "#ff8a3c",
+    "every": 8,
+    "offset": 8.2,
+    "height": 2.3,
+    "power": 13
+  },
+  "grade": {
+    "tint": "#fff0e6",
+    "contrast": 1.14,
+    "saturation": 1.12
+  }
+}

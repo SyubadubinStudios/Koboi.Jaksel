@@ -1,0 +1,299 @@
+{
+  "id": "kalimantan_orangutan_16",
+  "number": 16,
+  "name": {
+    "id": "Hutan Orangutan",
+    "en": "Orangutan Forest"
+  },
+  "chapter": 6,
+  "brief": {
+    "id": "Drone pemburu mengepung kawasan suaka. Penghuni aslinya butuh jalan keluar, dan kamu pagarnya.",
+    "en": "Poacher drones have surrounded the sanctuary. The residents need a way out, and you are the fence."
+  },
+  "environment": "kalimantan_orangutan_16",
+  "railPath": "kalimantan_orangutan_16",
+  "difficulty": "hard",
+  "music": "jungle",
+  "horror": 0,
+  "collectible": {
+    "id": "bibit_ulin",
+    "name": {
+      "id": "Bibit Ulin",
+      "en": "Ironwood Sapling"
+    },
+    "spawn": "left_far",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "orangutan"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "living_root",
+          "spawn": "car_left"
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_left"
+        },
+        {
+          "type": "living_root",
+          "spawn": "sidewalk_left",
+          "delay": 1.1
+        }
+      ],
+      "civilians": [
+        {
+          "type": "orangutan",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "orangutan",
+          "spawn": "civ_center"
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "living_root",
+          "spawn": "car_left"
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_left"
+        },
+        {
+          "type": "living_root",
+          "spawn": "sidewalk_left",
+          "delay": 1.1
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_right",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "poacher_drone",
+          "spawn": "air_left"
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_right"
+        },
+        {
+          "type": "living_root",
+          "spawn": "right_far",
+          "delay": 1.1
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_center",
+          "delay": 2.2
+        }
+      ],
+      "civilians": [
+        {
+          "type": "orangutan",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "orangutan",
+          "spawn": "civ_center"
+        }
+      ]
+    },
+    {
+      "time": 22.76,
+      "type": "environment_event",
+      "event": "statue_fall"
+    },
+    {
+      "time": 26,
+      "type": "branch",
+      "line": "branch",
+      "options": [
+        {
+          "id": "left",
+          "label": "left",
+          "rail": "kalimantan_orangutan_16_left"
+        },
+        {
+          "id": "right",
+          "label": "right",
+          "rail": "kalimantan_orangutan_16_right"
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "hunter_robot",
+          "spawn": "left_far"
+        },
+        {
+          "type": "hunter_robot",
+          "spawn": "car_left"
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_left",
+          "delay": 1.1
+        },
+        {
+          "type": "hunter_robot",
+          "spawn": "car_right",
+          "delay": 2.2
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_right",
+          "delay": 3.3
+        }
+      ],
+      "branch": "left"
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "poacher_drone",
+          "spawn": "air_right"
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_center"
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_left",
+          "delay": 1.1
+        },
+        {
+          "type": "hunter_robot",
+          "spawn": "car_left",
+          "delay": 2.2
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_left",
+          "delay": 3.3
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_center",
+          "delay": 4.4
+        }
+      ],
+      "branch": "right",
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "coffee",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "poacher_drone",
+          "spawn": "air_center"
+        },
+        {
+          "type": "hunter_robot",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_left",
+          "delay": 1.1
+        },
+        {
+          "type": "living_root",
+          "spawn": "roof_right",
+          "delay": 2.2
+        }
+      ],
+      "civilians": [
+        {
+          "type": "orangutan",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "orangutan",
+          "spawn": "civ_center"
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "duel",
+      "enemy": "poacher_drone",
+      "line": "duel"
+    },
+    {
+      "time": 54.8,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "poacher_drone",
+          "spawn": "air_center"
+        },
+        {
+          "type": "hunter_robot",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_right",
+          "delay": 1.1
+        },
+        {
+          "type": "living_root",
+          "spawn": "left_far",
+          "delay": 2.2
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_left",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 62,
+      "type": "boss",
+      "bossId": "mecha_orangutan"
+    }
+  ]
+}

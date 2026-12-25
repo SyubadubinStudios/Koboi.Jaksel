@@ -1,0 +1,69 @@
+# Koboi Jaksel
+
+*[Bahasa Indonesia](README.id.md)*
+
+A first-person, on-rails light-gun shooter set in an Indonesia where traffic jams have kings and haunted minimarkets still print receipts. Action, comedy, horror and Nusantara mythology, in 30 levels.
+
+**Made by Ariana Mischa Fadhila and Raihanna Feyza Jasmine of Syubadubin Studios.**
+
+![Main menu](docs/img/menu.jpg)
+
+| | |
+|---|---|
+| ![Sudirman, boss fight](docs/img/level01.jpg) | ![Haunted night fair](docs/img/level04.jpg) |
+| ![Shadow palace](docs/img/level09.jpg) | ![Bunaken sea](docs/img/level21.jpg) |
+| ![Story map](docs/img/map.jpg) | ![Results receipt](docs/img/receipt.jpg) |
+
+## What is in the game
+
+- **Story**: 10 chapters, 30 levels, 30 bosses with three phases and a *Perfect Shot* finisher, hidden souvenirs, and a secret route per chapter.
+- **Arcade**: score attack, boss rush, endless survival, horror night, comedy chaos, a daily glitch run and 24 challenges with medals.
+- **Together**: two players on one screen, or 2 to 4 online with a room code.
+- **Cabinet mode**: demo play, coins and credits, continue countdown, name entry, operator screen and light-gun calibration.
+- **Progress**: 4 characters, 12 weapons, 7 upgrade tracks, weapon finishes, an album of everything you have met.
+- **Level workshop**: build a level in the game, play it at once, export it as JSON.
+- Indonesian and English throughout.
+
+## Run it
+
+You need the [.NET 10 SDK](https://dotnet.microsoft.com/download) and [Node.js 22.12 or newer](https://nodejs.org). The first build installs the renderer's npm packages by itself.
+
+```bash
+# Browser version plus the online server, at http://localhost:5080
+dotnet run --project src/KoboiJaksel.Server
+
+# Desktop, Windows, macOS and Linux
+dotnet run --project src/KoboiJaksel.Photino
+
+# Desktop, Windows only
+dotnet run --project src/KoboiJaksel.WPF
+```
+
+WebGPU is used when the browser or WebView offers it, WebGL2 otherwise. Linux needs `libwebkit2gtk-4.1`; Windows needs the WebView2 runtime, which Windows 11 includes.
+
+## Controls
+
+| | Mouse and keyboard | Gamepad |
+|---|---|---|
+| Aim, shoot | Mouse, left click | Right stick, RT |
+| Reload | Right click or R | X |
+| Take cover | Space | LT |
+| Dodge | Shift | B |
+| Special move | Q | RB |
+| Switch weapon | Scroll or 1 2 3 | D-pad |
+| Pause | Esc | Start |
+
+Sinden and Gun4IR light guns work as a mouse. Calibrate them under Settings.
+
+## Documentation
+
+| | English | Bahasa Indonesia |
+|---|---|---|
+| How to play | [player-guide.md](docs/en/player-guide.md) | [panduan-pemain.md](docs/id/panduan-pemain.md) |
+| Development and architecture | [development.md](docs/en/development.md) | [pengembangan.md](docs/id/pengembangan.md) |
+| Level format and workshop | [level-format.md](docs/en/level-format.md) | [format-level.md](docs/id/format-level.md) |
+| Running a server | [server.md](docs/en/server.md) | [server.md](docs/id/server.md) |
+| Models, images and sound | [assets.md](docs/en/assets.md) | [aset.md](docs/id/aset.md) |
+| Cultural review | [culture-review.md](docs/en/culture-review.md) | [tinjauan-budaya.md](docs/id/tinjauan-budaya.md) |
+
+Roadmap: [PLAN.md](PLAN.md). Current state and what has been tested: [Progress.md](Progress.md). Original design: [solution-design.md](solution-design.md). Third-party licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

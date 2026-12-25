@@ -1,0 +1,340 @@
+{
+  "id": "betawi_pasar_malam_04",
+  "number": 4,
+  "name": {
+    "id": "Pasar Malam Berhantu",
+    "en": "Haunted Night Fair"
+  },
+  "chapter": 2,
+  "brief": {
+    "id": "Pasar malam ini tutup tahun 1998. Malam ini lampunya menyala, dan komidi putarnya sudah penuh penumpang.",
+    "en": "This night fair closed in 1998. Tonight the lights are on, and the carousel is already full."
+  },
+  "environment": "betawi_pasar_malam_04",
+  "railPath": "betawi_pasar_malam_04",
+  "difficulty": "hard",
+  "music": "dangdut",
+  "horror": 0.5,
+  "collectible": {
+    "id": "boneka_ondel",
+    "name": {
+      "id": "Boneka Ondel-Ondel",
+      "en": "Ondel-Ondel Doll"
+    },
+    "spawn": "right_far",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "horor"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "haunted_doll",
+          "spawn": "right_near"
+        },
+        {
+          "type": "clown",
+          "spawn": "center_far"
+        },
+        {
+          "type": "clown",
+          "spawn": "right_far",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "bonus",
+      "duration": 16,
+      "enemies": [
+        {
+          "type": "clown",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "clown",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "clown",
+          "spawn": "center_far",
+          "delay": 1.1
+        },
+        {
+          "type": "clown",
+          "spawn": "roof_right",
+          "delay": 2.2
+        }
+      ],
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "ice_tea",
+          "spawn": "civ_right"
+        },
+        {
+          "type": "coin",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "coffee",
+          "spawn": "air_left"
+        }
+      ],
+      "props": [
+        {
+          "type": "atm",
+          "spawn": "center_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "left_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "right_far"
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "scare",
+      "event": "apparition"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "clown",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "haunted_doll",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "haunted_doll",
+          "spawn": "ghost_left",
+          "delay": 1.1
+        },
+        {
+          "type": "clown",
+          "spawn": "roof_left",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        },
+        {
+          "type": "crate",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 22.76,
+      "type": "environment_event",
+      "event": "ferris_wheel"
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "pocong",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "pocong",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "clown",
+          "spawn": "car_right",
+          "delay": 1.1
+        },
+        {
+          "type": "pocong",
+          "spawn": "sidewalk_left",
+          "delay": 2.2
+        },
+        {
+          "type": "pocong",
+          "spawn": "left_near",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "branch",
+      "line": "branch",
+      "options": [
+        {
+          "id": "left",
+          "label": "left",
+          "rail": "betawi_pasar_malam_04_left"
+        },
+        {
+          "id": "right",
+          "label": "right",
+          "rail": "betawi_pasar_malam_04_right"
+        }
+      ]
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "haunted_doll",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "haunted_doll",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "clown",
+          "spawn": "sidewalk_left",
+          "delay": 1.1
+        },
+        {
+          "type": "clown",
+          "spawn": "car_left",
+          "delay": 2.2
+        }
+      ],
+      "civilians": [
+        {
+          "type": "vendor",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "creator",
+          "spawn": "civ_right"
+        }
+      ],
+      "branch": "left"
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "clown",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "pocong",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "haunted_doll",
+          "spawn": "ghost_right",
+          "delay": 1.1
+        },
+        {
+          "type": "clown",
+          "spawn": "left_mid",
+          "delay": 2.2
+        },
+        {
+          "type": "pocong",
+          "spawn": "ground_right",
+          "delay": 3.3
+        }
+      ],
+      "civilians": [
+        {
+          "type": "vendor",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "creator",
+          "spawn": "civ_right"
+        }
+      ],
+      "branch": "right",
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "coffee",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "duel",
+      "enemy": "clown",
+      "line": "duel"
+    },
+    {
+      "time": 51.56,
+      "type": "scare",
+      "event": "mirror"
+    },
+    {
+      "time": 54.8,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "clown",
+          "spawn": "car_left"
+        },
+        {
+          "type": "haunted_doll",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "haunted_doll",
+          "spawn": "center_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "haunted_doll",
+          "spawn": "ghost_left",
+          "delay": 2.2
+        },
+        {
+          "type": "haunted_doll",
+          "spawn": "ghost_center",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 62,
+      "type": "boss",
+      "bossId": "raja_komidi_putar"
+    }
+  ]
+}

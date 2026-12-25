@@ -1,0 +1,129 @@
+{
+  "id": "jakarta_sudirman_01",
+  "layout": "street",
+  "sky": {
+    "top": "#070b24",
+    "horizon": "#3b2a63",
+    "glow": "#ff7a3c",
+    "sun": [
+      -0.4,
+      0.7,
+      -0.5
+    ],
+    "sunColor": "#8ea6ff",
+    "sunPower": 1.1,
+    "ambient": 0.75
+  },
+  "fog": {
+    "color": "#241f45",
+    "near": 14,
+    "far": 120
+  },
+  "ground": {
+    "type": "asphalt",
+    "color": "#23242e",
+    "accent": "#f3d34a",
+    "wet": 0.95,
+    "width": 17
+  },
+  "weather": "rain",
+  "cover": "car",
+  "scatter": [
+    {
+      "kit": "tower_a",
+      "every": 26,
+      "offset": 30,
+      "jitter": 6,
+      "scale": [
+        0.9,
+        1.5
+      ]
+    },
+    {
+      "kit": "tower_b",
+      "every": 34,
+      "offset": 46,
+      "jitter": 9,
+      "scale": [
+        1,
+        1.7
+      ]
+    },
+    {
+      "kit": "ruko",
+      "every": 13,
+      "offset": 17,
+      "jitter": 1
+    },
+    {
+      "kit": "car",
+      "every": 8.5,
+      "offset": 9.6,
+      "jitter": 0.8,
+      "turn": 0.06
+    },
+    {
+      "kit": "bus_tj",
+      "every": 62,
+      "offset": 12.6,
+      "side": "right"
+    },
+    {
+      "kit": "angkot",
+      "every": 31,
+      "offset": 10,
+      "side": "left"
+    },
+    {
+      "kit": "billboard",
+      "every": 48,
+      "offset": 14
+    },
+    {
+      "kit": "barrier",
+      "every": 7,
+      "offset": 8.1,
+      "side": "left"
+    },
+    {
+      "kit": "tree",
+      "every": 19,
+      "offset": 13
+    },
+    {
+      "kit": "traffic_light",
+      "every": 72,
+      "offset": 8.6
+    },
+    {
+      "kit": "jpo",
+      "every": 118,
+      "offset": 0,
+      "side": "left"
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "monas",
+      "at": 0.98,
+      "offset": [
+        26,
+        0,
+        60
+      ],
+      "scale": 1.4
+    }
+  ],
+  "lamps": {
+    "color": "#ffb15e",
+    "every": 18,
+    "offset": 9,
+    "height": 7,
+    "power": 26
+  },
+  "grade": {
+    "tint": "#ffe9e0",
+    "contrast": 1.08,
+    "saturation": 1.14
+  }
+}

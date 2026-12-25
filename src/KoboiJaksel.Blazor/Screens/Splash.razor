@@ -1,0 +1,33 @@
+@inherits ScreenBase
+<section class="splash" style="@(Level is { } l ? $"background-image:url({Asset($"img/chapter{l.Chapter}.webp")})" : null)" aria-busy="true">
+  <div class="splash-card">
+    @if (Level is { } level)
+    {
+      <p class="chapter">@T($"Bab {level.Chapter}", $"Chapter {level.Chapter}"), @T(G.Content.Chapters[level.Chapter - 1].Name)</p>
+      <h1>@T(level.Name)</h1>
+      <p class="brief">@T(level.Brief)</p>
+      @if (Stage.Mutators.Length > 0) { <p class="tags">@foreach (var m in Stage.Mutators) { <span>@T(G.Content.Mutators[m].Name)</span> }</p> }
+    }
+    else { <h1 class="logo">Koboi<br />Jaksel</h1> }
+    <progress max="1" value="@Css(G.Loading)">@Css(G.Loading)</progress>
+    <p class="tip">@_tip</p>
+  </div>
+</section>
+@code {
+    private string _tip = "";
+    private Stage Stage => G.Plan!.Stages[G.Session!.StageIndex];
+    private LevelDef? Level => G is { View: View.Loading, Session: { } s } ? s.Config.Level : null;
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        (string, string)[] tips =
+        [
+            ("Tembak senjatanya, bukan orangnya: musuh yang dilucuti langsung menyerah.", "Shoot the weapon, not the person: a disarmed enemy gives up."), ("Gas melon meledak. Tunggu musuhnya kumpul dulu.", "Melon gas canisters explode. Wait for a crowd."),
+            ("Bus telolet membuat semua musuh joget. Tembak klaksonnya.", "Shoot the telolet bus and every enemy starts dancing."), ("Lingkaran yang menyempit berarti musuh mau menembak. Duluan, dong.", "A shrinking ring means an enemy is about to fire. Be first."),
+            ("Kena tembak memotong combo jadi separuh. Warga sipil menghapus semuanya.", "Getting hit halves your combo. Hitting a civilian wipes it."), ("Boss paling rentan saat cahayanya menyala putih.", "Bosses are most vulnerable while they glow white."),
+            ("Tiga suvenir dalam satu bab membuka Rute Rahasia.", "Three souvenirs in a chapter open its Secret Route."), ("Meter Merinding naik saat ditakuti. Tembakan ke kepala menenangkan.", "Your Goosebumps meter rises when scared. Headshots calm you down."),
+        ];
+        var (id, en) = tips[Random.Shared.Next(tips.Length)];
+        _tip = T(id, en);
+    }
+}

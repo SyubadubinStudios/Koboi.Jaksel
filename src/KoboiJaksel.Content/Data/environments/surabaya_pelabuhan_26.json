@@ -1,0 +1,102 @@
+{
+  "id": "surabaya_pelabuhan_26",
+  "layout": "street",
+  "sky": {
+    "top": "#0b0d1f",
+    "horizon": "#7a2f1e",
+    "glow": "#ff8a30",
+    "sun": [
+      -0.3,
+      0.5,
+      -0.7
+    ],
+    "sunColor": "#ffa070",
+    "sunPower": 1.4,
+    "ambient": 0.7
+  },
+  "fog": {
+    "color": "#40202a",
+    "near": 14,
+    "far": 115
+  },
+  "ground": {
+    "type": "asphalt",
+    "color": "#2e2c32",
+    "accent": "#ff9a3c",
+    "wet": 0.6,
+    "width": 18
+  },
+  "weather": "embers",
+  "cover": "crate_stack",
+  "scatter": [
+    {
+      "kit": "container",
+      "every": 8,
+      "offset": 13,
+      "jitter": 0.8
+    },
+    {
+      "kit": "container",
+      "every": 9,
+      "offset": 19,
+      "jitter": 1,
+      "y": 2.6
+    },
+    {
+      "kit": "crane",
+      "every": 46,
+      "offset": 29,
+      "jitter": 2
+    },
+    {
+      "kit": "truck",
+      "every": 26,
+      "offset": 11.5
+    },
+    {
+      "kit": "crate_stack",
+      "every": 11,
+      "offset": 9.4,
+      "jitter": 0.6
+    },
+    {
+      "kit": "barrier",
+      "every": 9,
+      "offset": 8.6
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "suro_boyo",
+      "at": 0.08,
+      "offset": [
+        11,
+        0,
+        24
+      ],
+      "scale": 1.8
+    },
+    {
+      "kit": "crane",
+      "at": 0.96,
+      "offset": [
+        -22,
+        0,
+        36
+      ],
+      "scale": 1.5
+    }
+  ],
+  "lamps": {
+    "color": "#ffa24a",
+    "every": 17,
+    "offset": 9.4,
+    "height": 8,
+    "power": 24
+  },
+  "grade": {
+    "tint": "#ffe6d6",
+    "contrast": 1.12,
+    "saturation": 1.12
+  }
+}

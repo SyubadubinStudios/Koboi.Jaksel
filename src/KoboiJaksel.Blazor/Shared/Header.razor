@@ -1,0 +1,16 @@
+@inherits ScreenBase
+<header class="strip">
+  <button class="back" @onclick="Leave" aria-label="@T("Kembali", "Back")">@T("Kembali", "Back")</button>
+  <h1>@Title</h1>
+  <div class="strip-end">
+    @ChildContent
+    <span class="purse" title="Koin Koboi"><b>@N(G.P.Coins)</b> @T("koin", "coins")</span>
+  </div>
+</header>
+@code {
+    [Parameter, EditorRequired] public string Title { get; set; } = "";
+    [Parameter] public View To { get; set; } = View.Menu;
+    [Parameter] public EventCallback OnLeave { get; set; }
+    [Parameter] public RenderFragment? ChildContent { get; set; }
+    private async Task Leave() { if (OnLeave.HasDelegate) await OnLeave.InvokeAsync(); else G.Go(To); }
+}

@@ -1,0 +1,324 @@
+{
+  "id": "jakarta_sudirman_01",
+  "number": 1,
+  "name": {
+    "id": "Macet Total Sudirman",
+    "en": "Sudirman Standstill"
+  },
+  "chapter": 1,
+  "brief": {
+    "id": "Jam pulang kantor sudah berlangsung sebelas jam. Mobil-mobil di Sudirman mulai bergerak sendiri, dan bukan ke depan.",
+    "en": "Rush hour has lasted eleven hours. The cars on Sudirman have started moving on their own, and not forwards."
+  },
+  "environment": "jakarta_sudirman_01",
+  "railPath": "jakarta_sudirman_01",
+  "difficulty": "normal",
+  "music": "jakarta",
+  "horror": 0,
+  "collectible": {
+    "id": "miniatur_angkot",
+    "name": {
+      "id": "Miniatur Angkot",
+      "en": "Toy Angkot"
+    },
+    "spawn": "roof_left",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "macet"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 2,
+      "enemies": [
+        {
+          "type": "street_thug",
+          "spawn": "car_left"
+        },
+        {
+          "type": "street_thug",
+          "spawn": "car_right",
+          "delay": 1.6
+        },
+        {
+          "type": "clown",
+          "spawn": "sidewalk_right",
+          "delay": 3.4
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "clown",
+          "spawn": "car_left"
+        },
+        {
+          "type": "clown",
+          "spawn": "right_far"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_left",
+          "delay": 1.1
+        },
+        {
+          "type": "street_thug",
+          "spawn": "right_mid",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "car_left"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        },
+        {
+          "type": "gerobak_bakso",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "bus_crash"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "drone",
+          "spawn": "air_right"
+        },
+        {
+          "type": "clown",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "clown",
+          "spawn": "car_left",
+          "delay": 1.1
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "right_near",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "telolet_bus",
+          "spawn": "center_far"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        }
+      ],
+      "line": "telolet"
+    },
+    {
+      "time": 26,
+      "type": "duel",
+      "enemy": "street_thug",
+      "line": "duel"
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "rogue_motor",
+          "spawn": "left_near"
+        },
+        {
+          "type": "street_thug",
+          "spawn": "roof_left"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_center",
+          "delay": 1.1
+        },
+        {
+          "type": "clown",
+          "spawn": "roof_right",
+          "delay": 2.2
+        }
+      ],
+      "civilians": [
+        {
+          "type": "vendor",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "tourist",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 40.4,
+      "type": "branch",
+      "line": "branch",
+      "options": [
+        {
+          "id": "left",
+          "label": "left",
+          "rail": "jakarta_sudirman_01_left"
+        },
+        {
+          "id": "right",
+          "label": "right",
+          "rail": "jakarta_sudirman_01_right"
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "street_thug",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "street_thug",
+          "spawn": "sidewalk_right",
+          "delay": 1.1
+        },
+        {
+          "type": "clown",
+          "spawn": "roof_right",
+          "delay": 2.2
+        },
+        {
+          "type": "street_thug",
+          "spawn": "car_right",
+          "delay": 3.3
+        }
+      ],
+      "branch": "left"
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "street_thug",
+          "spawn": "left_far"
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_right",
+          "delay": 1.1
+        },
+        {
+          "type": "street_thug",
+          "spawn": "right_mid",
+          "delay": 2.2
+        },
+        {
+          "type": "street_thug",
+          "spawn": "car_left",
+          "delay": 3.3
+        },
+        {
+          "type": "street_thug",
+          "spawn": "car_right",
+          "delay": 4.4
+        }
+      ],
+      "branch": "right",
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "coffee",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 51.56,
+      "type": "environment_event",
+      "event": "lightning"
+    },
+    {
+      "time": 54.8,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "street_thug",
+          "spawn": "right_far"
+        },
+        {
+          "type": "street_thug",
+          "spawn": "left_far"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_left",
+          "delay": 1.1
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "center_mid",
+          "delay": 2.2
+        },
+        {
+          "type": "street_thug",
+          "spawn": "car_left",
+          "delay": 3.3
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "gerobak_bakso",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 62,
+      "type": "boss",
+      "bossId": "raja_macet"
+    }
+  ]
+}

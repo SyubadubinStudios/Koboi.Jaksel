@@ -1,0 +1,308 @@
+{
+  "id": "sulawesi_makassar_19",
+  "number": 19,
+  "name": {
+    "id": "Kota Tua Makassar",
+    "en": "Old Town Makassar"
+  },
+  "chapter": 7,
+  "brief": {
+    "id": "Kapal tanpa awak merapat bergantian. Muatannya awak kapal.",
+    "en": "Ships without crews keep docking one after another. Their cargo is the crew."
+  },
+  "environment": "sulawesi_makassar_19",
+  "railPath": "sulawesi_makassar_19",
+  "difficulty": "expert",
+  "music": "sea",
+  "horror": 0.3,
+  "collectible": {
+    "id": "kompas_retak",
+    "name": {
+      "id": "Kompas Retak",
+      "en": "Cracked Compass"
+    },
+    "spawn": "left_far",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "laut"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "ghost_pirate",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "car_left"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "car_right",
+          "delay": 1.1
+        },
+        {
+          "type": "port_robot",
+          "spawn": "right_far",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "port_robot",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "right_far"
+        },
+        {
+          "type": "ghost_pirate",
+          "spawn": "car_right",
+          "delay": 1.1
+        },
+        {
+          "type": "ghost_pirate",
+          "spawn": "center_far",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        },
+        {
+          "type": "gerobak_bakso",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "lightning"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "ghost_pirate",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "ghost_pirate",
+          "spawn": "right_far"
+        },
+        {
+          "type": "ghost_pirate",
+          "spawn": "car_right",
+          "delay": 1.1
+        },
+        {
+          "type": "port_robot",
+          "spawn": "left_mid",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "drone",
+          "spawn": "air_right"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "ghost_pirate",
+          "spawn": "roof_left",
+          "delay": 1.1
+        },
+        {
+          "type": "ghost_pirate",
+          "spawn": "sidewalk_left",
+          "delay": 2.2
+        }
+      ],
+      "civilians": [
+        {
+          "type": "vendor",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "creator",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "branch",
+      "line": "branch",
+      "options": [
+        {
+          "id": "left",
+          "label": "left",
+          "rail": "sulawesi_makassar_19_left"
+        },
+        {
+          "id": "right",
+          "label": "right",
+          "rail": "sulawesi_makassar_19_right"
+        }
+      ]
+    },
+    {
+      "time": 37.16,
+      "type": "environment_event",
+      "event": "container_drop"
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "port_robot",
+          "spawn": "roof_left"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_center"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "car_left",
+          "delay": 1.1
+        },
+        {
+          "type": "ghost_pirate",
+          "spawn": "roof_right",
+          "delay": 2.2
+        },
+        {
+          "type": "port_robot",
+          "spawn": "left_mid",
+          "delay": 3.3
+        }
+      ],
+      "branch": "left"
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "port_robot",
+          "spawn": "center_far"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_left"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "right_far",
+          "delay": 1.1
+        },
+        {
+          "type": "port_robot",
+          "spawn": "sidewalk_left",
+          "delay": 2.2
+        },
+        {
+          "type": "ghost_pirate",
+          "spawn": "roof_left",
+          "delay": 3.3
+        },
+        {
+          "type": "ghost_pirate",
+          "spawn": "roof_right",
+          "delay": 4.4
+        }
+      ],
+      "branch": "right",
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "coffee",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "duel",
+      "enemy": "ghost_pirate",
+      "line": "duel"
+    },
+    {
+      "time": 54.8,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "port_robot",
+          "spawn": "left_far"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "sidewalk_right",
+          "delay": 1.1
+        },
+        {
+          "type": "port_robot",
+          "spawn": "right_far",
+          "delay": 2.2
+        },
+        {
+          "type": "drone",
+          "spawn": "air_right",
+          "delay": 3.3
+        },
+        {
+          "type": "port_robot",
+          "spawn": "car_right",
+          "delay": 4.4
+        }
+      ]
+    },
+    {
+      "time": 62,
+      "type": "boss",
+      "bossId": "kapten_ombak_hitam"
+    }
+  ]
+}

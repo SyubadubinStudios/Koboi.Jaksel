@@ -1,0 +1,40 @@
+@inherits ScreenBase
+@* The player shoots four targets; the renderer turns the reported points into a perspective correction. *@
+<section class="calibration" @onpointerdown="Shot">
+  <div class="calib-text">
+    <h1>@T("Kalibrasi light gun", "Light gun calibration")</h1>
+    @if (_done) { <p>@T("Selesai. Tembak titik mana pun untuk mencoba, lalu simpan.", "Done. Shoot anywhere to test it, then save.")</p> }
+    else { <p>@T($"Berdiri di posisi main, lalu tembak sasaran yang menyala ({_points.Count / 2 + 1} dari 4).", $"Stand where you play, then shoot the lit target ({_points.Count / 2 + 1} of 4).")</p> }
+    <p class="note">@T("Sinden dan Gun4IR bekerja sebagai mouse. Atur dulu perangkatnya lewat aplikasi bawaan.", "Sinden and Gun4IR act as a mouse. Set the device up with its own software first.")</p>
+    @if (_error) { <p class="error" role="alert">@T("Titik-titiknya terlalu berdekatan. Ulangi dari sasaran pertama.", "Those points were too close together. Start again from the first target.")</p> }
+    <div class="row" @onpointerdown:stopPropagation="true">
+      @if (_done) { <button class="go" @onclick="Save">@T("Simpan", "Save")</button> }
+      <button @onclick="Reset">@T("Hapus kalibrasi", "Clear calibration")</button>
+      <button class="back" @onclick="() => G.Go(View.Settings)">@T("Kembali", "Back")</button>
+    </div>
+  </div>
+  @for (var i = 0; i < 4; i++) { <i class="target @(i == _points.Count / 2 && !_done ? "lit" : i < _points.Count / 2 ? "hit" : null)" style="left:@Css(Targets[i].X * 100)%;top:@Css(Targets[i].Y * 100)%"></i> }
+  @if (_mark is { } m) { <i class="mark" style="left:@Css(m.X * 100)%;top:@Css(m.Y * 100)%"></i> }
+</section>
+@code {
+    private static readonly (double X, double Y)[] Targets = [(0.1, 0.1), (0.9, 0.1), (0.9, 0.9), (0.1, 0.9)];
+    private readonly List<double> _points = [];
+    private double[]? _matrix;
+    private (double X, double Y)? _mark;
+    private bool _done, _error;
+
+    private async Task Shot(PointerEventArgs e)
+    {
+        var size = await G.Bridge.ViewportAsync();
+        double x = e.ClientX / size[0], y = e.ClientY / size[1];
+        if (_done) { var m = _matrix!; var w = m[6] * x + m[7] * y + 1; _mark = ((m[0] * x + m[1] * y + m[2]) / w, (m[3] * x + m[4] * y + m[5]) / w); return; }
+        _error = false;
+        _points.Add(x); _points.Add(y);
+        await G.Bridge.SoundAsync("mark");
+        if (_points.Count < 8) return;
+        _matrix = await G.Bridge.HomographyAsync([.. _points]);
+        if (_matrix is null) { _points.Clear(); _error = true; } else _done = true;
+    }
+    private async Task Save() { G.P.Settings.Renderer = G.P.Settings.Renderer with { Calibration = _matrix }; await G.SettingsChangedAsync(); G.Go(View.Settings); }
+    private async Task Reset() { G.P.Settings.Renderer = G.P.Settings.Renderer with { Calibration = null }; (_done, _matrix, _mark) = (false, null, null); _points.Clear(); await G.SettingsChangedAsync(); }
+}

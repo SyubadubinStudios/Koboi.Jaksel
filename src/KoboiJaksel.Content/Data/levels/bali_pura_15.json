@@ -1,0 +1,253 @@
+{
+  "id": "bali_pura_15",
+  "number": 15,
+  "name": {
+    "id": "Pura Dimensi Lain",
+    "en": "Temple of Another Dimension"
+  },
+  "chapter": 5,
+  "brief": {
+    "id": "Ini bukan pura yang sesungguhnya. Ini salinan yang dibuat Glitch, dan salinannya mulai menulis aturannya sendiri.",
+    "en": "This is not the real temple. It is a copy made by the Glitch, and the copy has begun writing its own rules."
+  },
+  "environment": "bali_pura_15",
+  "railPath": "bali_pura_15",
+  "difficulty": "hard",
+  "music": "bali",
+  "horror": 0.4,
+  "collectible": {
+    "id": "genta_kecil",
+    "name": {
+      "id": "Genta Kecil",
+      "en": "Small Temple Bell"
+    },
+    "spawn": "left_far",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "glitch"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "stone_golem",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "stone_golem",
+          "spawn": "car_left",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 8.36,
+      "type": "environment_event",
+      "event": "glitch"
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_right"
+        },
+        {
+          "type": "stone_golem",
+          "spawn": "car_right",
+          "delay": 1.1
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "right_mid",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "mask_spirit",
+          "spawn": "air_left"
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "stone_golem",
+          "spawn": "car_right",
+          "delay": 1.1
+        },
+        {
+          "type": "mask_spirit",
+          "spawn": "air_center",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "car_left"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        },
+        {
+          "type": "gerobak_bakso",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "branch",
+      "line": "branch",
+      "options": [
+        {
+          "id": "left",
+          "label": "left",
+          "rail": "bali_pura_15_left"
+        },
+        {
+          "id": "right",
+          "label": "right",
+          "rail": "bali_pura_15_right"
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_right"
+        },
+        {
+          "type": "stone_golem",
+          "spawn": "car_right"
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_left",
+          "delay": 1.1
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "right_mid",
+          "delay": 2.2
+        }
+      ],
+      "branch": "left"
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "stone_golem",
+          "spawn": "center_far"
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "right_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "stone_golem",
+          "spawn": "left_mid",
+          "delay": 2.2
+        },
+        {
+          "type": "mask_spirit",
+          "spawn": "air_right",
+          "delay": 3.3
+        }
+      ],
+      "branch": "right",
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "coffee",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 37.16,
+      "type": "environment_event",
+      "event": "statue_fall"
+    },
+    {
+      "time": 40.4,
+      "type": "duel",
+      "enemy": "stone_golem",
+      "line": "duel"
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "stone_golem",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "mask_spirit",
+          "spawn": "air_center"
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_right",
+          "delay": 1.1
+        },
+        {
+          "type": "stone_golem",
+          "spawn": "left_mid",
+          "delay": 2.2
+        },
+        {
+          "type": "stone_golem",
+          "spawn": "car_left",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 54.8,
+      "type": "boss",
+      "bossId": "gerbang_seribu_bayangan"
+    }
+  ]
+}

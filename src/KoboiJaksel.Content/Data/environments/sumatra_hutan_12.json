@@ -1,0 +1,103 @@
+{
+  "id": "sumatra_hutan_12",
+  "layout": "open",
+  "sky": {
+    "top": "#123b34",
+    "horizon": "#6fae74",
+    "glow": "#e8ffb0",
+    "sun": [
+      0.35,
+      0.8,
+      -0.3
+    ],
+    "sunColor": "#eaffb8",
+    "sunPower": 2.2,
+    "ambient": 0.9
+  },
+  "fog": {
+    "color": "#3f7a5c",
+    "near": 12,
+    "far": 95
+  },
+  "ground": {
+    "type": "grass",
+    "color": "#33502f",
+    "accent": "#6a5a38",
+    "wet": 0.35,
+    "width": 15
+  },
+  "shoulder": {
+    "color": "#2a4a2c",
+    "type": "grass"
+  },
+  "weather": "leaves",
+  "cover": "rock",
+  "scatter": [
+    {
+      "kit": "jungle_tree",
+      "every": 6,
+      "offset": 15,
+      "jitter": 3,
+      "scale": [
+        1,
+        1.8
+      ]
+    },
+    {
+      "kit": "jungle_tree",
+      "every": 7,
+      "offset": 27,
+      "jitter": 6,
+      "scale": [
+        1.2,
+        2.2
+      ]
+    },
+    {
+      "kit": "fern",
+      "every": 2.6,
+      "offset": 9.6,
+      "jitter": 1.8
+    },
+    {
+      "kit": "mossy_rock",
+      "every": 11,
+      "offset": 11,
+      "jitter": 2,
+      "scale": [
+        0.7,
+        1.8
+      ]
+    },
+    {
+      "kit": "mushroom",
+      "every": 8,
+      "offset": 9,
+      "jitter": 1
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "beringin",
+      "at": 0.9,
+      "offset": [
+        -14,
+        0,
+        28
+      ],
+      "scale": 1.8
+    }
+  ],
+  "lamps": {
+    "color": "#d4ff9a",
+    "every": 24,
+    "offset": 9,
+    "height": 1.4,
+    "power": 6
+  },
+  "grade": {
+    "tint": "#f0ffdc",
+    "contrast": 1.1,
+    "saturation": 1.1
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "kalimantan_orangutan_16",
+  "layout": "open",
+  "sky": {
+    "top": "#123b34",
+    "horizon": "#6fae74",
+    "glow": "#e8ffb0",
+    "sun": [
+      0.35,
+      0.8,
+      -0.3
+    ],
+    "sunColor": "#eaffb8",
+    "sunPower": 2.2,
+    "ambient": 0.9
+  },
+  "fog": {
+    "color": "#3f7a5c",
+    "near": 12,
+    "far": 95
+  },
+  "ground": {
+    "type": "grass",
+    "color": "#3a5a30",
+    "accent": "#6a5a3c",
+    "wet": 0.5,
+    "width": 16
+  },
+  "shoulder": {
+    "color": "#2f5230",
+    "type": "grass"
+  },
+  "weather": "leaves",
+  "cover": "log_pile",
+  "scatter": [
+    {
+      "kit": "jungle_tree",
+      "every": 5.5,
+      "offset": 14.5,
+      "jitter": 3,
+      "scale": [
+        1.2,
+        2.1
+      ]
+    },
+    {
+      "kit": "jungle_tree",
+      "every": 7,
+      "offset": 26,
+      "jitter": 6,
+      "scale": [
+        1.4,
+        2.6
+      ]
+    },
+    {
+      "kit": "fern",
+      "every": 2.6,
+      "offset": 9.8,
+      "jitter": 1.8
+    },
+    {
+      "kit": "log_pile",
+      "every": 24,
+      "offset": 11
+    },
+    {
+      "kit": "mossy_rock",
+      "every": 15,
+      "offset": 12,
+      "jitter": 2
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "beringin",
+      "at": 0.5,
+      "offset": [
+        15,
+        0,
+        24
+      ],
+      "scale": 2
+    }
+  ],
+  "lamps": {
+    "color": "#e8ffb0",
+    "every": 26,
+    "offset": 9,
+    "height": 1.6,
+    "power": 5
+  },
+  "grade": {
+    "tint": "#f4ffe0",
+    "contrast": 1.08,
+    "saturation": 1.14
+  }
+}

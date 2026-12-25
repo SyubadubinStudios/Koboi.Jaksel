@@ -1,0 +1,264 @@
+{
+  "id": "surabaya_pelabuhan_26",
+  "number": 26,
+  "name": {
+    "id": "Surabaya Burning Night",
+    "en": "Surabaya Burning Night"
+  },
+  "chapter": 9,
+  "brief": {
+    "id": "Pelabuhan bekerja tanpa operator sejak Selasa. Hari ini kontainernya mulai menyusun diri menjadi badan.",
+    "en": "The port has run without operators since Tuesday. Today the containers began stacking themselves into a body."
+  },
+  "environment": "surabaya_pelabuhan_26",
+  "railPath": "surabaya_pelabuhan_26",
+  "difficulty": "expert",
+  "music": "industrial",
+  "horror": 0,
+  "collectible": {
+    "id": "peluit_pelabuhan",
+    "name": {
+      "id": "Peluit Pelabuhan",
+      "en": "Harbour Whistle"
+    },
+    "spawn": "right_far",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "drone",
+          "spawn": "air_center"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_right"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "roof_right",
+          "delay": 1.1
+        },
+        {
+          "type": "port_robot",
+          "spawn": "left_far",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "crate",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "drone",
+          "spawn": "air_left"
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "roof_left"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "roof_right",
+          "delay": 1.1
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "sidewalk_right",
+          "delay": 2.2
+        },
+        {
+          "type": "drone",
+          "spawn": "air_center",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "container_drop"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "elite_robot",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "roof_right"
+        },
+        {
+          "type": "drill_machine",
+          "spawn": "center_near",
+          "delay": 1.1
+        },
+        {
+          "type": "port_robot",
+          "spawn": "left_far",
+          "delay": 2.2
+        },
+        {
+          "type": "drone",
+          "spawn": "air_center",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "drill_machine",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_left"
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "left_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "port_robot",
+          "spawn": "left_far",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "telolet_bus",
+          "spawn": "center_far"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        }
+      ],
+      "line": "telolet"
+    },
+    {
+      "time": 33.2,
+      "type": "duel",
+      "enemy": "port_robot",
+      "line": "duel"
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "port_robot",
+          "spawn": "roof_right"
+        },
+        {
+          "type": "drill_machine",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "right_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "drone",
+          "spawn": "air_left",
+          "delay": 2.2
+        },
+        {
+          "type": "drone",
+          "spawn": "air_right",
+          "delay": 3.3
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "car_left"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        },
+        {
+          "type": "crate",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 44.36,
+      "type": "environment_event",
+      "event": "train_pass"
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "port_robot",
+          "spawn": "car_left"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "left_far"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "right_far",
+          "delay": 1.1
+        },
+        {
+          "type": "port_robot",
+          "spawn": "right_mid",
+          "delay": 2.2
+        },
+        {
+          "type": "drone",
+          "spawn": "air_right",
+          "delay": 3.3
+        },
+        {
+          "type": "drill_machine",
+          "spawn": "center_mid",
+          "delay": 4.4
+        }
+      ]
+    },
+    {
+      "time": 54.8,
+      "type": "boss",
+      "bossId": "kontainer_colossus"
+    }
+  ]
+}

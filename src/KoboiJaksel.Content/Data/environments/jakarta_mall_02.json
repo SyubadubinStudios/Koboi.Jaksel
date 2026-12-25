@@ -1,0 +1,104 @@
+{
+  "id": "jakarta_mall_02",
+  "layout": "interior",
+  "sky": {
+    "top": "#d9e4f2",
+    "horizon": "#e2d2e6",
+    "glow": "#ffffff",
+    "sun": [
+      0.2,
+      0.9,
+      0.1
+    ],
+    "sunColor": "#ffffff",
+    "sunPower": 1.0,
+    "ambient": 1.05
+  },
+  "fog": {
+    "color": "#a99fc0",
+    "near": 34,
+    "far": 260
+  },
+  "ground": {
+    "type": "tile",
+    "color": "#a59db2",
+    "accent": "#e8588a",
+    "wet": 0.62,
+    "width": 18
+  },
+  "room": {
+    "width": 24,
+    "height": 11,
+    "wall": "#cfc3d4",
+    "ceiling": "#bdb4c8",
+    "trim": "#e8588a"
+  },
+  "weather": "none",
+  "cover": "food_table",
+  "scatter": [
+    {
+      "kit": "store_front",
+      "every": 9,
+      "offset": 11.4
+    },
+    {
+      "kit": "pillar",
+      "every": 18,
+      "offset": 8.6
+    },
+    {
+      "kit": "mannequin_stand",
+      "every": 12,
+      "offset": 9.4,
+      "jitter": 0.5
+    },
+    {
+      "kit": "food_table",
+      "every": 15,
+      "offset": 8.8,
+      "side": "left",
+      "jitter": 0.6
+    },
+    {
+      "kit": "vending",
+      "every": 27,
+      "offset": 10.4,
+      "side": "right"
+    },
+    {
+      "kit": "planter",
+      "every": 14,
+      "offset": 8.1
+    },
+    {
+      "kit": "escalator",
+      "every": 58,
+      "offset": 9.6,
+      "side": "right"
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "holo_panel",
+      "at": 0.5,
+      "offset": [
+        0,
+        6.5,
+        26
+      ],
+      "scale": 2
+    }
+  ],
+  "lamps": {
+    "color": "#fff3e4",
+    "every": 14,
+    "offset": 7,
+    "height": 9.5,
+    "power": 18
+  },
+  "grade": {
+    "tint": "#fff4fa",
+    "contrast": 1.05,
+    "saturation": 1.12
+  }
+}

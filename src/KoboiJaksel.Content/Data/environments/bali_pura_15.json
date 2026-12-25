@@ -1,0 +1,99 @@
+{
+  "id": "bali_pura_15",
+  "layout": "open",
+  "sky": {
+    "top": "#14062e",
+    "horizon": "#4b1b8a",
+    "glow": "#54f0d8",
+    "sun": [
+      0.2,
+      0.7,
+      -0.5
+    ],
+    "sunColor": "#b79cff",
+    "sunPower": 1.4,
+    "ambient": 0.8,
+    "stars": true
+  },
+  "fog": {
+    "color": "#2c1258",
+    "near": 14,
+    "far": 120
+  },
+  "ground": {
+    "type": "stone",
+    "color": "#3d3560",
+    "accent": "#54f0d8",
+    "wet": 0.5,
+    "width": 16
+  },
+  "shoulder": {
+    "color": "#241a48",
+    "type": "stone"
+  },
+  "weather": "glitch",
+  "cover": "bali_statue",
+  "scatter": [
+    {
+      "kit": "ruin_pillar",
+      "every": 8,
+      "offset": 10
+    },
+    {
+      "kit": "bali_statue",
+      "every": 13,
+      "offset": 9.4
+    },
+    {
+      "kit": "meru",
+      "every": 30,
+      "offset": 21,
+      "jitter": 3
+    },
+    {
+      "kit": "crystal",
+      "every": 9,
+      "offset": 13,
+      "jitter": 3,
+      "scale": [
+        0.7,
+        1.9
+      ]
+    },
+    {
+      "kit": "float_rock",
+      "every": 12,
+      "offset": 25,
+      "jitter": 8,
+      "y": 5,
+      "scale": [
+        1,
+        2.6
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "candi_bentar",
+      "at": 0.5,
+      "offset": [
+        0,
+        0,
+        26
+      ],
+      "scale": 2
+    }
+  ],
+  "lamps": {
+    "color": "#54f0d8",
+    "every": 11,
+    "offset": 9,
+    "height": 2,
+    "power": 10
+  },
+  "grade": {
+    "tint": "#ece4ff",
+    "contrast": 1.1,
+    "saturation": 1.18
+  }
+}

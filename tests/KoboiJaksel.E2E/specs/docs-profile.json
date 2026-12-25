@@ -1,0 +1,339 @@
+{
+ "name": "RARA",
+ "character": "rara",
+ "coins": 18450,
+ "xp": 21400,
+ "finish": "angkot",
+ "weapons": [
+  "bang_jago",
+  "cabe_rawit",
+  "ketoprak_blaster",
+  "kopi_susu_magnum",
+  "keris_plasma",
+  "sate_lightning"
+ ],
+ "loadout": [
+  "bang_jago",
+  "keris_plasma",
+  "ketoprak_blaster"
+ ],
+ "upgrades": {
+  "keris_plasma": {"Damage": 3, "Accuracy": 2, "FireRate": 1, "Crit": 4}
+ },
+ "levels": {
+  "jakarta_sudirman_01": {
+   "score": 39469,
+   "rank": "A",
+   "seconds": 100.7,
+   "combo": 47,
+   "clears": 2
+  },
+  "jakarta_mall_02": {
+   "score": 34156,
+   "rank": "SS",
+   "seconds": 98.7,
+   "combo": 47,
+   "clears": 3
+  },
+  "jakarta_minimarket_03": {
+   "score": 42964,
+   "rank": "SSS",
+   "seconds": 107.2,
+   "combo": 56,
+   "clears": 2
+  },
+  "betawi_pasar_malam_04": {
+   "score": 42132,
+   "rank": "S",
+   "seconds": 140.5,
+   "combo": 38,
+   "clears": 1
+  },
+  "betawi_kuburan_05": {
+   "score": 25680,
+   "rank": "A",
+   "seconds": 139.0,
+   "combo": 34,
+   "clears": 1
+  },
+  "betawi_festival_06": {
+   "score": 44306,
+   "rank": "A",
+   "seconds": 129.5,
+   "combo": 68,
+   "clears": 2
+  },
+  "jawa_pasar_07": {
+   "score": 29683,
+   "rank": "A",
+   "seconds": 131.9,
+   "combo": 54,
+   "clears": 1
+  },
+  "jawa_sekolah_08": {
+   "score": 35651,
+   "rank": "S",
+   "seconds": 121.0,
+   "combo": 27,
+   "clears": 3
+  },
+  "jawa_keraton_09": {
+   "score": 43676,
+   "rank": "SSS",
+   "seconds": 145.0,
+   "combo": 58,
+   "clears": 3
+  },
+  "sumatra_kampung_10": {
+   "score": 44431,
+   "rank": "S",
+   "seconds": 117.8,
+   "combo": 60,
+   "clears": 2
+  },
+  "sumatra_toba_11": {
+   "score": 52248,
+   "rank": "SS",
+   "seconds": 103.9,
+   "combo": 41,
+   "clears": 2
+  },
+  "sumatra_hutan_12": {
+   "score": 77254,
+   "rank": "SSS",
+   "seconds": 99.5,
+   "combo": 51,
+   "clears": 3
+  },
+  "bali_kuta_13": {
+   "score": 42378,
+   "rank": "SS",
+   "seconds": 133.5,
+   "combo": 31,
+   "clears": 3
+  },
+  "bali_desa_14": {
+   "score": 36817,
+   "rank": "SS",
+   "seconds": 117.7,
+   "combo": 34,
+   "clears": 3
+  },
+  "bali_pura_15": {
+   "score": 65462,
+   "rank": "SS",
+   "seconds": 110.2,
+   "combo": 44,
+   "clears": 2
+  },
+  "kalimantan_orangutan_16": {
+   "score": 72951,
+   "rank": "A",
+   "seconds": 129.9,
+   "combo": 34,
+   "clears": 2
+  },
+  "kalimantan_sungai_17": {
+   "score": 30617,
+   "rank": "SSS",
+   "seconds": 133.9,
+   "combo": 39,
+   "clears": 3
+  },
+  "kalimantan_tambang_18": {
+   "score": 64332,
+   "rank": "S",
+   "seconds": 101.7,
+   "combo": 33,
+   "clears": 2
+  },
+  "sulawesi_makassar_19": {
+   "score": 54082,
+   "rank": "SSS",
+   "seconds": 97.4,
+   "combo": 66,
+   "clears": 1
+  },
+  "sulawesi_toraja_20": {
+   "score": 42722,
+   "rank": "A",
+   "seconds": 96.0,
+   "combo": 40,
+   "clears": 2
+  },
+  "sulawesi_bunaken_21": {
+   "score": 34021,
+   "rank": "B",
+   "seconds": 142.4,
+   "combo": 61,
+   "clears": 3
+  },
+  "papua_hutan_22": {
+   "score": 77603,
+   "rank": "SS",
+   "seconds": 111.1,
+   "combo": 34,
+   "clears": 2
+  },
+  "papua_es_23": {
+   "score": 43136,
+   "rank": "S",
+   "seconds": 108.8,
+   "combo": 60,
+   "clears": 1
+  },
+  "papua_pulau_24": {
+   "score": 45712,
+   "rank": "SSS",
+   "seconds": 115.0,
+   "combo": 51,
+   "clears": 1
+  },
+  "bandung_braga_25": {
+   "score": 47933,
+   "rank": "A",
+   "seconds": 149.8,
+   "combo": 58,
+   "clears": 1
+  },
+  "surabaya_pelabuhan_26": {
+   "score": 52791,
+   "rank": "S",
+   "seconds": 118.3,
+   "combo": 35,
+   "clears": 1
+  },
+  "yogyakarta_malioboro_27": {
+   "score": 27888,
+   "rank": "SSS",
+   "seconds": 98.0,
+   "combo": 32,
+   "clears": 3
+  },
+  "jakarta_mrt_28": {
+   "score": 68356,
+   "rank": "S",
+   "seconds": 128.4,
+   "combo": 56,
+   "clears": 2
+  },
+  "jakarta_kacau_abadi_29": {
+   "score": 62185,
+   "rank": "S",
+   "seconds": 112.7,
+   "combo": 24,
+   "clears": 1
+  }
+ },
+ "challenges": {},
+ "best": {
+  "boss_rush": 412300,
+  "survival": 96400
+ },
+ "collectibles": [
+  "miniatur_angkot",
+  "kupon_emas",
+  "boneka_ondel",
+  "gantungan_pocong",
+  "sandal_kiri",
+  "kapur_ajaib",
+  "ulos_mini",
+  "kail_tua",
+  "papan_mini",
+  "topeng_leak",
+  "bibit_ulin",
+  "dayung_ukir",
+  "kompas_retak",
+  "ukiran_kerbau",
+  "bulu_cendrawasih",
+  "es_abadi",
+  "stiker_angkot",
+  "peluit_pelabuhan",
+  "kartu_harian",
+  "kartu_akses"
+ ],
+ "defeated": [
+  "begu_ganjang",
+  "begu_ganjang_agung",
+  "buaya_besi",
+  "ceo_kacau_abadi",
+  "cleaning_robot",
+  "clown",
+  "coral_monster",
+  "datuk_belang",
+  "dimension_entity",
+  "direktur_operasional",
+  "diskonator",
+  "drill_machine",
+  "drone",
+  "elite_robot",
+  "excavator_titan",
+  "expedition_robot",
+  "fantasy_beast",
+  "fire_spirit",
+  "forest_spirit",
+  "freezer_ghost",
+  "gerbang_seribu_bayangan",
+  "ghost_pirate",
+  "haunted_doll",
+  "hologram",
+  "hunter_robot",
+  "ice_golem",
+  "juragan_becek",
+  "kacau_agent",
+  "kapten_ombak_hitam",
+  "kepala_sekolah_gaib",
+  "keris_spirit",
+  "kontainer_colossus",
+  "kuntilanak",
+  "leak",
+  "leviathan_karang",
+  "living_book",
+  "living_fog",
+  "living_root",
+  "mannequin",
+  "mascot",
+  "mask_spirit",
+  "mbak_kasir_404",
+  "mech_croc",
+  "mecha_orangutan",
+  "mining_robot",
+  "mud_creature",
+  "mutant_rat",
+  "ondel_ondel",
+  "ondel_ondel_titan",
+  "penjaga_danau_purba",
+  "penjaga_lembah_kabut",
+  "penjaga_pulau_hilang",
+  "plant_monster",
+  "poacher_drone",
+  "pocong",
+  "pocong_sultan",
+  "port_robot",
+  "possessed_atm",
+  "raja_akar",
+  "raja_bayangan",
+  "raja_komidi_putar",
+  "raja_macet",
+  "raja_ombak",
+  "raja_wayang_hitam",
+  "ratu_leak",
+  "robot_angkot",
+  "rogue_motor",
+  "sand_monster",
+  "sea_drone",
+  "security_9000",
+  "shadow",
+  "shadow_tiger",
+  "stone_golem",
+  "storm_spirit",
+  "street_thug",
+  "swamp_monster",
+  "titan_es",
+  "tuyul",
+  "water_spirit",
+  "wayang",
+  "wood_statue"
+ ],
+ "tutorialSeen": true
+}

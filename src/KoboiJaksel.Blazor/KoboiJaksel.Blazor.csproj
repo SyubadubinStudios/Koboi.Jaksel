@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <IsTrimmable>true</IsTrimmable>
+    <NoWarn>$(NoWarn);CA1822;CA1863;CA1003;CA1054;CA1056;CA1308;CA1859</NoWarn>
+    <RendererDir>$(MSBuildThisFileDirectory)../KoboiJaksel.Renderer/</RendererDir>
+    <RendererBundle>$(MSBuildThisFileDirectory)wwwroot/game/koboi.js</RendererBundle>
+  </PropertyGroup>
+  <ItemGroup><SupportedPlatform Include="browser" /></ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="../KoboiJaksel.Gameplay/KoboiJaksel.Gameplay.csproj" />
+    <PackageReference Include="Microsoft.AspNetCore.Components.Web" />
+    <PackageReference Include="Microsoft.AspNetCore.SignalR.Client" />
+  </ItemGroup>
+
+  <!-- Bundles the TypeScript renderer when it is missing or older than its sources. Skip with -p:SkipRenderer=true. -->
+  <ItemGroup><RendererSource Include="$(RendererDir)src/**/*.ts;$(RendererDir)package.json;$(RendererDir)vite.config.ts" /></ItemGroup>
+  <Target Name="BuildRenderer" BeforeTargets="ResolveStaticWebAssetsInputs;AssignTargetPaths;Build" Inputs="@(RendererSource)" Outputs="$(RendererBundle)" Condition="'$(SkipRenderer)' != 'true' and '$(DesignTimeBuild)' != 'true'">
+    <Exec Command="npm ci --no-audit --no-fund" WorkingDirectory="$(RendererDir)" Condition="!Exists('$(RendererDir)node_modules')" />
+    <Exec Command="npx vite build --logLevel warn" WorkingDirectory="$(RendererDir)" />
+    <Touch Files="$(RendererBundle)" />
+    <ItemGroup>
+      <_Fresh Include="wwwroot/game/**/*" Exclude="@(Content)" />
+      <Content Include="@(_Fresh)" />
+    </ItemGroup>
+  </Target>
+</Project>

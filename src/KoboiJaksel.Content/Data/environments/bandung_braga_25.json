@@ -1,0 +1,92 @@
+{
+  "id": "bandung_braga_25",
+  "layout": "street",
+  "sky": {
+    "top": "#080a26",
+    "horizon": "#46215c",
+    "glow": "#ff4fa0",
+    "sun": [
+      0.5,
+      0.6,
+      -0.4
+    ],
+    "sunColor": "#a7a0ff",
+    "sunPower": 1.1,
+    "ambient": 0.8,
+    "stars": true
+  },
+  "fog": {
+    "color": "#2a1c47",
+    "near": 18,
+    "far": 140
+  },
+  "ground": {
+    "type": "stone",
+    "color": "#3a3a4a",
+    "accent": "#54e0ff",
+    "wet": 0.8,
+    "width": 17
+  },
+  "weather": "rain",
+  "cover": "car",
+  "scatter": [
+    {
+      "kit": "braga",
+      "every": 14,
+      "offset": 18,
+      "jitter": 0.6
+    },
+    {
+      "kit": "angkot",
+      "every": 13,
+      "offset": 9.8,
+      "jitter": 0.6
+    },
+    {
+      "kit": "street_lamp",
+      "every": 15,
+      "offset": 8.6
+    },
+    {
+      "kit": "holo_panel",
+      "every": 23,
+      "offset": 12,
+      "y": 4
+    },
+    {
+      "kit": "tower_b",
+      "every": 40,
+      "offset": 44,
+      "jitter": 8
+    },
+    {
+      "kit": "planter",
+      "every": 11,
+      "offset": 8.4
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "gedung_sate",
+      "at": 0.97,
+      "offset": [
+        0,
+        0,
+        46
+      ],
+      "scale": 1.6
+    }
+  ],
+  "lamps": {
+    "color": "#ffb86b",
+    "every": 15,
+    "offset": 8.6,
+    "height": 5.2,
+    "power": 18
+  },
+  "grade": {
+    "tint": "#f0ecff",
+    "contrast": 1.1,
+    "saturation": 1.18
+  }
+}

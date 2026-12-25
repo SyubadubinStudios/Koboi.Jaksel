@@ -1,0 +1,64 @@
+@inherits ScreenBase
+@* Chapters are stations and levels are stops on one corridor, drawn like a TransJakarta route map. *@
+<section class="screen map" style="--line:@LineColor(_level.Chapter);background-image:url(@Asset($"img/chapter{_level.Chapter}.webp"))">
+  <Header Title="@T("Peta cerita", "Story map")" />
+  <div class="map-body">
+    <div class="ticket">
+      <p class="chapter">@T($"Bab {_level.Chapter}", $"Chapter {_level.Chapter}"), @T(G.Content.Chapters[_level.Chapter - 1].Name)</p>
+      <h2>@_level.Number. @T(_level.Name)</h2>
+      <p>@T(_level.Brief)</p>
+      <dl class="facts">
+        <div><dt>Boss</dt><dd>@T(Boss.Name)</dd></div>
+        <div><dt>@T("Rekor", "Best")</dt><dd>@(Record is { } r ? $"{r.Rank}, {N(r.Score)}" : T("Belum tamat", "Not cleared"))</dd></div>
+        <div><dt>@T("Suvenir", "Souvenir")</dt><dd>@(_level.Collectible is { } c && G.P.Collectibles.Contains(c.Id) ? T(c.Name) : T("Belum ketemu", "Not found"))</dd></div>
+        @if (_level.Horror >= 0.5) { <div><dt>@T("Merinding", "Scare level")</dt><dd>@T(_level.Horror >= 0.9 ? "Jangan main sendirian" : "Bikin deg-degan", _level.Horror >= 0.9 ? "Do not play alone" : "Unsettling")</dd></div> }
+      </dl>
+      <HeroPicker Value="@G.P.Character" ValueChanged="Hero" />
+      <p class="special"><b>@T(Me.SpecialName).</b> @T(Me.SpecialText)</p>
+      <div class="row">
+        <label>@T("Tingkat", "Difficulty")
+          <select value="@G.P.Settings.Difficulty" @onchange="Preset">
+            <option value="Santai">Santai</option><option value="Normal">Normal</option><option value="Jagoan">Jagoan</option><option value="Kiamat">Kiamat</option>
+          </select>
+        </label>
+        <button class="go" disabled="@(!Open(_level))" @onclick="Start">@(Open(_level) ? T("Berangkat", "Let's go") : T("Terkunci", "Locked"))</button>
+      </div>
+      @if (G.Planner.SecretOpen(G.P, _level.Chapter)) { <button class="secret" @onclick="Secret">@T("Masuk Rute Rahasia bab ini", "Take this chapter's Secret Route")</button> }
+    </div>
+  </div>
+  <nav class="route" aria-label="@T("Rute level", "Level route")">
+    @foreach (var chapter in G.Content.Chapters)
+    {
+      <div class="station" style="--line:@LineColor(chapter.Number)">
+        <span class="sign">@chapter.Number. @T(chapter.Name)</span>
+        <div class="stops">
+          @foreach (var l in G.Planner.ChapterLevels(chapter.Number))
+          {
+            var rec = G.P.Levels.GetValueOrDefault(l.Id);
+            <button id="@($"stop-{l.Number}")" class="stop @(rec is null ? null : "done") @(l.Id == _level.Id ? "on" : null) @(Open(l) ? null : "shut")" aria-current="@(l.Id == _level.Id ? "true" : null)" aria-label="@($"{l.Number}. {T(l.Name)}")" title="@T(l.Name)" @onclick="() => _level = l">@(rec is null ? l.Number.ToString(System.Globalization.CultureInfo.InvariantCulture) : rec.Rank.ToString())</button>
+          }
+        </div>
+      </div>
+    }
+  </nav>
+</section>
+@code {
+    private LevelDef _level = null!;
+    private BossDef Boss => G.Content.BossOf(_level);
+    private LevelRecord? Record => G.P.Levels.GetValueOrDefault(_level.Id);
+    private CharacterDef Me => G.Content.Character(G.P.Character);
+    private static readonly string[] Lines = ["#ff4d6d", "#ff9f1c", "#8bd346", "#2ec4b6", "#ffd23f", "#3ddc84", "#4cc9f0", "#c77dff", "#ff6fb0", "#f72585"];
+    internal static string LineColor(int chapter) => Lines[(chapter - 1) % Lines.Length];
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        _level = (G.Focus is { } id ? G.Content.Levels.FirstOrDefault(l => l.Id == id) : null) ?? G.Content.Levels.LastOrDefault(Open) ?? G.Content.Levels[0];
+        G.Focus = null;
+    }
+    private bool Open(LevelDef l) => ProgressService.LevelOpen(G.P, l, G.Content);
+    private async Task Hero(string id) { G.P.Character = id; await G.SaveAsync(); }
+    private async Task Preset(ChangeEventArgs e) { G.P.Settings.Difficulty = Enum.Parse<DifficultyPreset>((string)e.Value!); await G.SaveAsync(); }
+    private Task Start() { G.Focus = _level.Id; return G.PlayAsync(RunPlanner.Campaign(_level, (uint)Random.Shared.Next())); }
+    private Task Secret() => G.PlayAsync(G.Planner.Secret(_level.Chapter, (uint)Random.Shared.Next()));
+}

@@ -1,0 +1,64 @@
+@inherits ScreenBase
+<section class="screen">
+  <Header Title="Arcade" />
+  <div class="modes">
+    <div class="featured">
+      <article class="daily" style="background-image:url(@Asset($"img/chapter{_daily.Stages[0].Level.Chapter}.webp"))">
+        <h2>@T("Glitch hari ini", "Today's glitch")</h2>
+        <p>@T(_daily.Stages[0].Level.Name). @string.Join(", ", _daily.Stages[0].Mutators.Select(m => T(G.Content.Mutators[m].Name))).</p>
+        <p class="note">@T("Lawan dan urutannya sama untuk semua orang, ganti setiap hari pukul 07.00 WIB.", "Same enemies in the same order for everyone. Changes daily at 00:00 UTC.")</p>
+        <button class="go" @onclick="() => G.PlayAsync(_daily)">@T("Main sekarang", "Play now")</button>
+      </article>
+      @foreach (var (key, title, text, best) in Runs)
+      {
+        <article class="run run-@key">
+          <h2>@title</h2><p>@text</p>
+          @if (key is "survival" or "arcade")
+          {
+            <select @bind="_arena" aria-label="@T("Pilih level", "Choose a level")">@foreach (var l in OpenLevels) { <option value="@l.Id">@l.Number. @T(l.Name)</option> }</select>
+          }
+          <footer><span>@T("Rekor", "Best") <b>@N(G.P.Best.GetValueOrDefault(best))</b></span><button class="go" @onclick="() => Play(key)">@T("Mulai", "Start")</button></footer>
+        </article>
+      }
+    </div>
+    <h2 class="sub">@T("Tantangan", "Challenges") <small>@G.P.Challenges.Count(c => c.Value.Medal > 0)/@G.Content.Challenges.Count</small></h2>
+    <div class="challenges">
+      @foreach (var c in G.Content.Challenges)
+      {
+        var rec = G.P.Challenges.GetValueOrDefault(c.Id);
+        <button class="challenge" @onclick="() => G.PlayAsync(G.Planner.Challenge(c))">
+          <b>@T(c.Name)</b>
+          <span>@T(G.Content.Level(c.Level).Name). @string.Join(", ", c.Mutators.Select(m => T(G.Content.Mutators[m].Name)))</span>
+          <span class="goals">@for (var i = 0; i < 3; i++) { <i class="medal m@(i + 1) @((rec?.Medal ?? 0) > i ? "won" : null)">@Goal(c, c.Medals[i])</i> }</span>
+        </button>
+      }
+    </div>
+  </div>
+</section>
+@code {
+    private RunPlan _daily = null!;
+    private string _arena = "";
+    private IEnumerable<LevelDef> OpenLevels => G.Content.Levels.Where(l => ProgressService.LevelOpen(G.P, l, G.Content));
+    private (string, string, string, string)[] Runs =>
+    [
+        ("arcade", T("Kejar skor", "Score attack"), T("Satu level, senjata standar, skor masuk papan peringkat.", "One level, factory weapons, straight to the leaderboard."), "arcade:" + _arena),
+        ("boss", "Boss rush", T("Tiga puluh boss berurutan tanpa jeda iklan.", "Thirty bosses in a row, no ad breaks."), "boss_rush"),
+        ("survival", T("Bertahan hidup", "Survival"), T("Gelombang tanpa batas. Pilih arenanya.", "Endless waves. Pick the arena."), "survival:" + _arena),
+        ("horror", T("Malam horor", "Horror night"), T("Tiga lokasi paling angker, cuma modal senter.", "The three most haunted places, armed with a flashlight."), "horror_night"),
+        ("comedy", T("Kacau lucu", "Comedy chaos"), T("Senjata aneh, badan mengembang, gravitasi cuti.", "Silly guns, swollen heads, gravity on leave."), "comedy_chaos"),
+    ];
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        _daily = G.Planner.Daily(DateOnly.FromDateTime(DateTime.UtcNow));
+        _arena = OpenLevels.Last().Id;
+    }
+    private string Goal(ChallengeDef c, double v) => c.Metric switch { "accuracy" => $"{N(v)}%", "combo" => $"{N(v)}x", "time" => Clock(v), _ => N(v) };
+    private Task Play(string key)
+    {
+        var seed = (uint)Random.Shared.Next();
+        var arena = G.Content.Level(_arena);
+        return G.PlayAsync(key switch { "boss" => G.Planner.BossRush(seed), "survival" => G.Planner.Survival(arena, seed), "horror" => G.Planner.HorrorNight(seed), "comedy" => G.Planner.ComedyChaos(seed), _ => RunPlanner.Arcade(arena) });
+    }
+}

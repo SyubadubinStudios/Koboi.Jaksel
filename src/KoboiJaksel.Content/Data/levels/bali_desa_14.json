@@ -1,0 +1,199 @@
+{
+  "id": "bali_desa_14",
+  "number": 14,
+  "name": {
+    "id": "Desa Leak",
+    "en": "Leak Village"
+  },
+  "chapter": 5,
+  "brief": {
+    "id": "Api berpindah dari atap ke atap tanpa membakar apa pun. Anjing-anjing sudah berhenti menggonggong.",
+    "en": "Fire hops from roof to roof without burning anything. The dogs have stopped barking."
+  },
+  "environment": "bali_desa_14",
+  "railPath": "bali_desa_14",
+  "difficulty": "hard",
+  "music": "bali",
+  "horror": 0.9,
+  "collectible": {
+    "id": "topeng_leak",
+    "name": {
+      "id": "Topeng Leak",
+      "en": "Leak Mask"
+    },
+    "spawn": "roof_right",
+    "time": 30.8
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "horor"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "leak",
+          "spawn": "air_left"
+        },
+        {
+          "type": "leak",
+          "spawn": "air_center"
+        },
+        {
+          "type": "leak",
+          "spawn": "air_right",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 8.36,
+      "type": "scare",
+      "event": "apparition"
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "fire_spirit",
+          "spawn": "air_left"
+        },
+        {
+          "type": "fire_spirit",
+          "spawn": "air_center"
+        },
+        {
+          "type": "mask_spirit",
+          "spawn": "air_right",
+          "delay": 1.1
+        },
+        {
+          "type": "fire_spirit",
+          "spawn": "air_right",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "lightning"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "mask_spirit",
+          "spawn": "air_center"
+        },
+        {
+          "type": "leak",
+          "spawn": "air_left"
+        },
+        {
+          "type": "fire_spirit",
+          "spawn": "air_right",
+          "delay": 1.1
+        },
+        {
+          "type": "leak",
+          "spawn": "air_center",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        },
+        {
+          "type": "crate",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "leak",
+          "spawn": "air_center"
+        },
+        {
+          "type": "mask_spirit",
+          "spawn": "air_left"
+        },
+        {
+          "type": "fire_spirit",
+          "spawn": "air_right",
+          "delay": 1.1
+        },
+        {
+          "type": "leak",
+          "spawn": "air_center",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 29.96,
+      "type": "scare",
+      "event": "mirror"
+    },
+    {
+      "time": 33.2,
+      "type": "duel",
+      "enemy": "leak",
+      "line": "duel"
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "fire_spirit",
+          "spawn": "air_left"
+        },
+        {
+          "type": "fire_spirit",
+          "spawn": "air_center"
+        },
+        {
+          "type": "fire_spirit",
+          "spawn": "air_right",
+          "delay": 1.1
+        },
+        {
+          "type": "fire_spirit",
+          "spawn": "air_right",
+          "delay": 2.2
+        },
+        {
+          "type": "mask_spirit",
+          "spawn": "air_left",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "boss",
+      "bossId": "ratu_leak"
+    }
+  ]
+}

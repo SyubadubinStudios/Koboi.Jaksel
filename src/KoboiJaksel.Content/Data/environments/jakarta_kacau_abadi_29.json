@@ -1,0 +1,91 @@
+{
+  "id": "jakarta_kacau_abadi_29",
+  "layout": "interior",
+  "sky": {
+    "top": "#101528",
+    "horizon": "#38406c",
+    "glow": "#ff5f7a",
+    "sun": [
+      0.2,
+      0.8,
+      -0.3
+    ],
+    "sunColor": "#d4dcff",
+    "sunPower": 1.3,
+    "ambient": 0.95
+  },
+  "fog": {
+    "color": "#20264a",
+    "near": 18,
+    "far": 100
+  },
+  "ground": {
+    "type": "tile",
+    "color": "#3a3f5c",
+    "accent": "#ff5f7a",
+    "wet": 0.8,
+    "width": 18
+  },
+  "room": {
+    "width": 24,
+    "height": 8,
+    "wall": "#4a5078",
+    "ceiling": "#2c3050",
+    "trim": "#ff5f7a"
+  },
+  "weather": "glitch",
+  "cover": "office_desk",
+  "scatter": [
+    {
+      "kit": "office_desk",
+      "every": 6,
+      "offset": 9.4,
+      "jitter": 0.6
+    },
+    {
+      "kit": "server_rack",
+      "every": 9,
+      "offset": 11.2
+    },
+    {
+      "kit": "holo_panel",
+      "every": 15,
+      "offset": 10.6,
+      "y": 2.6
+    },
+    {
+      "kit": "pillar",
+      "every": 18,
+      "offset": 8.6
+    },
+    {
+      "kit": "planter",
+      "every": 13,
+      "offset": 8.3
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "reactor",
+      "at": 0.97,
+      "offset": [
+        0,
+        0,
+        30
+      ],
+      "scale": 1.8
+    }
+  ],
+  "lamps": {
+    "color": "#ff8aa0",
+    "every": 10,
+    "offset": 6,
+    "height": 7.2,
+    "power": 14
+  },
+  "grade": {
+    "tint": "#f0ecff",
+    "contrast": 1.12,
+    "saturation": 1.12
+  }
+}

@@ -1,0 +1,82 @@
+@inherits ScreenBase
+<section class="screen">
+  <Header Title="@T("Main bareng", "Co-op")" OnLeave="Leave" />
+  <div class="coop">
+    <article class="panel">
+      <h2>@T("Satu layar, dua orang", "One screen, two players")</h2>
+      <p>@T("Pemain 1 pakai mouse atau light gun. Pemain 2 pakai gamepad pertama.", "Player 1 uses the mouse or a light gun. Player 2 uses the first gamepad.")</p>
+      <div class="pair"><div><h3>@T("Pemain 1", "Player 1")</h3><HeroPicker @bind-Value="_one" /></div><div><h3>@T("Pemain 2", "Player 2")</h3><HeroPicker @bind-Value="_two" /></div></div>
+      <div class="row">
+        <label>Level <select @bind="_level">@foreach (var l in OpenLevels) { <option value="@l.Id">@l.Number. @T(l.Name)</option> }</select></label>
+        <button class="go" @onclick="Local">@T("Main berdua", "Play together")</button>
+      </div>
+    </article>
+    <article class="panel">
+      <h2>@T("Online, 2 sampai 4 orang", "Online, 2 to 4 players")</h2>
+      @if (!G.Online.Connected)
+      {
+        <p>@T("Belum tersambung ke server. Isi alamat server Koboi Jaksel, misalnya milik temanmu.", "Not connected to a server. Enter the address of a Koboi Jaksel server, for example one a friend runs.")</p>
+        <div class="row"><input @bind="_server" placeholder="https://" aria-label="@T("Alamat server", "Server address")" /><button class="go" disabled="@_busy" @onclick="Connect">@T("Sambungkan", "Connect")</button></div>
+      }
+      else if (G.Coop.Room is { } room)
+      {
+        <p class="code" aria-label="@T("Kode ruangan", "Room code")">@room.Code</p>
+        <ul class="seats">
+          @foreach (var s in room.Seats) { <li class="@(s.Ready ? "ready" : null)"><img src="@Asset($"img/{s.Character}.webp")" alt="" /><b>@s.Name</b><span>@(s.Index == 0 ? T("Tuan rumah", "Host") : s.Ready ? T("Siap", "Ready") : T("Belum siap", "Not ready"))</span></li> }
+        </ul>
+        @if (G.Coop.IsHost)
+        {
+          <div class="row">
+            <label>Level <select value="@room.Level" @onchange="e => G.Coop.ChooseAsync((string)e.Value!)">@foreach (var l in OpenLevels) { <option value="@l.Id">@l.Number. @T(l.Name)</option> }</select></label>
+            <button class="go" disabled="@(room.Seats.Length < 2 || !room.Seats.All(s => s.Ready))" @onclick="G.HostCoopAsync">@(room.Seats.Length < 2 ? T("Menunggu teman", "Waiting for friends") : T("Berangkat", "Let's go"))</button>
+          </div>
+        }
+        else if (G.Coop.Mine is { } mine)
+        {
+          <p>@T(G.Content.Level(room.Level).Name)</p>
+          <button class="go" @onclick="() => G.Coop.UpdateAsync(mine with { Ready = !mine.Ready })">@(mine.Ready ? T("Batal siap", "Not ready") : T("Siap", "Ready"))</button>
+        }
+      }
+      else
+      {
+        <p>@T("Buat ruangan lalu bagikan kodenya, atau masukkan kode dari teman.", "Create a room and share its code, or enter a friend's code.")</p>
+        <div class="row"><button class="go" disabled="@_busy" @onclick="() => Enter(true)">@T("Buat ruangan", "Create a room")</button></div>
+        <div class="row"><input class="code-in" maxlength="4" @bind="_code" @bind:event="oninput" placeholder="KODE" aria-label="@T("Kode ruangan", "Room code")" /><button class="go" disabled="@(_busy || _code.Trim().Length != 4)" @onclick="() => Enter(false)">@T("Gabung", "Join")</button></div>
+      }
+      @if (G.Coop.HostLeft && G.Coop.Room is null) { <p class="error" role="status">@T("Tuan rumah keluar, jadi ruangannya ditutup.", "The host left, so the room closed.")</p> }
+      @if (_error.Length > 0) { <p class="error" role="alert">@_error</p> }
+    </article>
+  </div>
+</section>
+@code {
+    private string _one = "", _two = "jaka", _level = "", _code = "", _server = "", _error = "";
+    private bool _busy;
+    private IEnumerable<LevelDef> OpenLevels => G.Content.Levels.Where(l => ProgressService.LevelOpen(G.P, l, G.Content));
+
+    protected override void OnInitialized()
+    {
+        base.OnInitialized();
+        (_one, _level, _server) = (G.P.Character, OpenLevels.Last().Id, G.P.Settings.ServerUrl);
+        G.Coop.Changed += Refresh;
+    }
+    protected override void Disposed() => G.Coop.Changed -= Refresh;
+
+    private Task Local() => G.PlayAsync(RunPlanner.Campaign(G.Content.Level(_level), (uint)Random.Shared.Next()), [PlayerSetup.From(G.P) with { Character = _one }, PlayerSetup.Guest(G.Content.Character(_two))]);
+    private async Task Connect()
+    {
+        (_busy, _error) = (true, "");
+        await G.Online.ConnectAsync(_server.Trim());
+        if (G.Online.Connected) { G.P.Settings.ServerUrl = G.Online.BaseUrl; await G.SaveAsync(); }
+        else _error = T("Server tidak menjawab. Periksa alamatnya dan pastikan servernya menyala.", "The server did not answer. Check the address and make sure it is running.");
+        _busy = false;
+    }
+    private async Task Enter(bool create)
+    {
+        (_busy, _error) = (true, "");
+        var seat = new Seat { Name = G.P.Name, Character = G.P.Character, Loadout = G.P.Loadout };
+        if (!(create ? await G.Coop.CreateAsync(seat) : await G.Coop.JoinAsync(_code.Trim().ToUpperInvariant(), seat)))
+            _error = create ? T("Ruangan gagal dibuat. Coba lagi sebentar lagi.", "The room could not be created. Try again in a moment.") : T("Kodenya salah, ruangannya penuh, atau permainannya sudah mulai.", "Wrong code, a full room, or the match has already started.");
+        _busy = false;
+    }
+    private async Task Leave() { await G.Coop.LeaveAsync(); G.Go(View.Menu); }
+}

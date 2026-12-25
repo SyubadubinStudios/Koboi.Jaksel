@@ -1,0 +1,98 @@
+{
+  "id": "sumatra_kampung_10",
+  "layout": "open",
+  "sky": {
+    "top": "#35504e",
+    "horizon": "#9fbdaa",
+    "glow": "#e9f0cf",
+    "sun": [
+      0.4,
+      0.6,
+      -0.6
+    ],
+    "sunColor": "#e2f2d0",
+    "sunPower": 1.8,
+    "ambient": 1
+  },
+  "fog": {
+    "color": "#86a898",
+    "near": 8,
+    "far": 72
+  },
+  "ground": {
+    "type": "grass",
+    "color": "#46583a",
+    "accent": "#7a6a48",
+    "wet": 0.3,
+    "width": 16
+  },
+  "shoulder": {
+    "color": "#3b5236",
+    "type": "grass"
+  },
+  "weather": "mist",
+  "cover": "log_pile",
+  "scatter": [
+    {
+      "kit": "rumah_bolon",
+      "every": 27,
+      "offset": 21,
+      "jitter": 1
+    },
+    {
+      "kit": "jungle_tree",
+      "every": 9,
+      "offset": 27,
+      "jitter": 5,
+      "scale": [
+        0.9,
+        1.6
+      ]
+    },
+    {
+      "kit": "fern",
+      "every": 3.6,
+      "offset": 10,
+      "jitter": 1.6
+    },
+    {
+      "kit": "totem",
+      "every": 23,
+      "offset": 10.5
+    },
+    {
+      "kit": "rock",
+      "every": 13,
+      "offset": 13,
+      "jitter": 3,
+      "scale": [
+        0.6,
+        1.4
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "rumah_bolon",
+      "at": 0.95,
+      "offset": [
+        17,
+        0,
+        30
+      ],
+      "scale": 1.5
+    }
+  ],
+  "lamps": {
+    "color": "#ffd08a",
+    "every": 24,
+    "offset": 9,
+    "height": 2.6,
+    "power": 9
+  },
+  "grade": {
+    "tint": "#eafbe4",
+    "contrast": 1.1,
+    "saturation": 1
+  }
+}

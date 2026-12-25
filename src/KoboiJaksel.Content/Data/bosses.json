@@ -1,0 +1,4367 @@
+[
+  {
+    "id": "raja_macet",
+    "name": {
+      "id": "Raja Macet",
+      "en": "The Gridlock King"
+    },
+    "title": {
+      "id": "Penguasa Jam Pulang",
+      "en": "Lord of Rush Hour"
+    },
+    "model": "boss_raja_macet",
+    "rig": "humanoid",
+    "kind": "machine",
+    "hp": 1150,
+    "height": 5.6,
+    "distance": 15,
+    "damage": 14,
+    "score": 3450,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Klakson Bersahutan",
+          "en": "Horn Chorus"
+        },
+        "share": 0.34,
+        "attacks": [
+          "volley",
+          "slam"
+        ],
+        "open": 3.6,
+        "tempo": 1,
+        "minions": [
+          "rogue_motor",
+          "street_thug"
+        ],
+        "projectile": "tyre",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.68,
+              2.58,
+              0.67
+            ],
+            "radius": 0.39
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.68,
+              2.58,
+              0.67
+            ],
+            "radius": 0.39
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Jalur Contraflow",
+          "en": "Contraflow"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "sweep",
+          "volley"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.1,
+        "minions": [
+          "rogue_motor"
+        ],
+        "projectile": "tyre",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              3.92,
+              0.95
+            ],
+            "radius": 0.42
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Lampu Merah Abadi",
+          "en": "Eternal Red Light"
+        },
+        "share": 0.33,
+        "attacks": [
+          "beam",
+          "slam",
+          "rain",
+          "summon"
+        ],
+        "open": 3,
+        "tempo": 1.2,
+        "minions": [
+          "drone",
+          "clown"
+        ],
+        "projectile": "tyre",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              3.92,
+              0.95
+            ],
+            "radius": 0.42
+          },
+          {
+            "bone": "shin_L",
+            "at": [
+              0.62,
+              1.34,
+              0.67
+            ],
+            "radius": 0.39
+          },
+          {
+            "bone": "shin_R",
+            "at": [
+              -0.62,
+              1.34,
+              0.67
+            ],
+            "radius": 0.39
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Tidak ada yang pulang sebelum jam dua belas!",
+      "en": "Nobody goes home before midnight!"
+    },
+    "defeat": {
+      "id": "Jalan... lancar...",
+      "en": "The road... is clear..."
+    }
+  },
+  {
+    "id": "diskonator",
+    "name": {
+      "id": "Diskonator 99%",
+      "en": "The Discountinator 99%"
+    },
+    "title": {
+      "id": "Syarat dan Ketentuan Berlaku",
+      "en": "Terms and Conditions Apply"
+    },
+    "model": "boss_diskonator",
+    "rig": "humanoid",
+    "kind": "machine",
+    "hp": 1250,
+    "height": 5.2,
+    "distance": 14,
+    "damage": 14,
+    "score": 3750,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Flash Sale",
+          "en": "Flash Sale"
+        },
+        "share": 0.34,
+        "attacks": [
+          "volley",
+          "rain"
+        ],
+        "open": 3.6,
+        "tempo": 1.05,
+        "minions": [
+          "mannequin"
+        ],
+        "projectile": "tag",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              3.64,
+              0.88
+            ],
+            "radius": 0.39
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Beli Satu Gratis Satu",
+          "en": "Buy One Get One"
+        },
+        "share": 0.33,
+        "attacks": [
+          "summon",
+          "volley",
+          "slam"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.1,
+        "minions": [
+          "mannequin",
+          "cleaning_robot"
+        ],
+        "projectile": "tag",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.56,
+              2.39,
+              0.62
+            ],
+            "radius": 0.36
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.56,
+              2.39,
+              0.62
+            ],
+            "radius": 0.36
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Cuci Gudang",
+          "en": "Clearance"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "rain",
+          "beam"
+        ],
+        "open": 3,
+        "tempo": 1.25,
+        "minions": [
+          "mannequin"
+        ],
+        "projectile": "tag",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.56,
+              2.39,
+              0.62
+            ],
+            "radius": 0.36
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.56,
+              2.39,
+              0.62
+            ],
+            "radius": 0.36
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              4.68,
+              0.57
+            ],
+            "radius": 0.41
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Diskon sembilan puluh sembilan persen untuk nyawamu!",
+      "en": "Ninety-nine percent off your life!"
+    },
+    "defeat": {
+      "id": "Promo... berakhir...",
+      "en": "Offer... expired..."
+    }
+  },
+  {
+    "id": "mbak_kasir_404",
+    "name": {
+      "id": "Mbak Kasir 404",
+      "en": "Cashier 404"
+    },
+    "title": {
+      "id": "Kembalian Tidak Ditemukan",
+      "en": "Change Not Found"
+    },
+    "model": "boss_kasir",
+    "rig": "humanoid",
+    "kind": "spirit",
+    "hp": 1300,
+    "height": 4.6,
+    "distance": 13,
+    "hover": 0.5,
+    "damage": 14,
+    "score": 3900,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Scan Barcode",
+          "en": "Barcode Scan"
+        },
+        "share": 0.34,
+        "attacks": [
+          "beam",
+          "volley"
+        ],
+        "open": 3.6,
+        "tempo": 1.05,
+        "minions": [
+          "mascot"
+        ],
+        "projectile": "coin",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              3.22,
+              0.78
+            ],
+            "radius": 0.34
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Struk Lima Meter",
+          "en": "Five-Metre Receipt"
+        },
+        "share": 0.33,
+        "attacks": [
+          "sweep",
+          "volley",
+          "scream"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.1,
+        "minions": [
+          "freezer_ghost"
+        ],
+        "projectile": "coin",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.38,
+              2.12,
+              0.55
+            ],
+            "radius": 0.32
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.38,
+              2.12,
+              0.55
+            ],
+            "radius": 0.32
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Error 404",
+          "en": "Error 404"
+        },
+        "share": 0.33,
+        "attacks": [
+          "scream",
+          "rain",
+          "summon"
+        ],
+        "open": 3,
+        "tempo": 1.25,
+        "minions": [
+          "mascot",
+          "freezer_ghost"
+        ],
+        "projectile": "coin",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.38,
+              2.12,
+              0.55
+            ],
+            "radius": 0.32
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.38,
+              2.12,
+              0.55
+            ],
+            "radius": 0.32
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              4.14,
+              0.51
+            ],
+            "radius": 0.36
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Ada member-nya, Kak? Tidak ada? Sayang sekali.",
+      "en": "Do you have a member card? No? What a pity."
+    },
+    "defeat": {
+      "id": "Terima kasih... selamat datang kembali...",
+      "en": "Thank you... please come again..."
+    }
+  },
+  {
+    "id": "raja_komidi_putar",
+    "name": {
+      "id": "Raja Komidi Putar",
+      "en": "The Carousel King"
+    },
+    "title": {
+      "id": "Putaran Terakhir",
+      "en": "The Last Ride"
+    },
+    "model": "boss_komidi",
+    "rig": "humanoid",
+    "kind": "construct",
+    "hp": 1450,
+    "height": 5.6,
+    "distance": 15,
+    "damage": 15,
+    "score": 4350,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Putaran Pertama",
+          "en": "First Turn"
+        },
+        "share": 0.34,
+        "attacks": [
+          "volley",
+          "sweep"
+        ],
+        "open": 3.6,
+        "tempo": 1.05,
+        "minions": [
+          "haunted_doll"
+        ],
+        "projectile": "ball",
+        "weakPoints": [
+          {
+            "bone": "spine",
+            "at": [
+              0,
+              2.8,
+              1.01
+            ],
+            "radius": 0.45
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Kuda Lepas",
+          "en": "Loose Horses"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "volley",
+          "summon"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.15,
+        "minions": [
+          "haunted_doll",
+          "clown"
+        ],
+        "projectile": "ball",
+        "weakPoints": [
+          {
+            "bone": "upperarm_L",
+            "at": [
+              1.18,
+              4.37,
+              0.45
+            ],
+            "radius": 0.38
+          },
+          {
+            "bone": "upperarm_R",
+            "at": [
+              -1.18,
+              4.37,
+              0.45
+            ],
+            "radius": 0.38
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Lampu Padam",
+          "en": "Lights Out"
+        },
+        "share": 0.33,
+        "attacks": [
+          "scream",
+          "rain",
+          "sweep"
+        ],
+        "open": 3,
+        "tempo": 1.25,
+        "minions": [
+          "haunted_doll"
+        ],
+        "projectile": "ball",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.68,
+              2.58,
+              0.67
+            ],
+            "radius": 0.39
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.68,
+              2.58,
+              0.67
+            ],
+            "radius": 0.39
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              5.04,
+              0.62
+            ],
+            "radius": 0.44
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Satu tiket, berputar selamanya!",
+      "en": "One ticket, spin forever!"
+    },
+    "defeat": {
+      "id": "Turun... pelan-pelan... ya...",
+      "en": "Mind your step... on the way... down..."
+    }
+  },
+  {
+    "id": "pocong_sultan",
+    "name": {
+      "id": "Pocong Sultan",
+      "en": "The Sultan Pocong"
+    },
+    "title": {
+      "id": "Kafan Edisi Terbatas",
+      "en": "Limited Edition Shroud"
+    },
+    "model": "boss_pocong_sultan",
+    "rig": "humanoid",
+    "kind": "spirit",
+    "hp": 1500,
+    "height": 4.8,
+    "distance": 13,
+    "damage": 16,
+    "score": 4500,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Lompatan Sultan",
+          "en": "Royal Hop"
+        },
+        "share": 0.34,
+        "attacks": [
+          "slam",
+          "volley"
+        ],
+        "open": 3.6,
+        "tempo": 1.1,
+        "minions": [
+          "pocong"
+        ],
+        "projectile": "coin",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              4.32,
+              0.53
+            ],
+            "radius": 0.37
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Tali Lepas",
+          "en": "Untied"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "scream",
+          "summon"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.15,
+        "minions": [
+          "pocong",
+          "tuyul"
+        ],
+        "projectile": "coin",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              3.36,
+              0.82
+            ],
+            "radius": 0.36
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              4.32,
+              0.53
+            ],
+            "radius": 0.37
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Hujan Emas",
+          "en": "Golden Rain"
+        },
+        "share": 0.33,
+        "attacks": [
+          "rain",
+          "slam",
+          "scream"
+        ],
+        "open": 3,
+        "tempo": 1.3,
+        "minions": [
+          "tuyul"
+        ],
+        "projectile": "coin",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              4.32,
+              0.53
+            ],
+            "radius": 0.37
+          },
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              3.36,
+              0.82
+            ],
+            "radius": 0.36
+          },
+          {
+            "bone": "spine",
+            "at": [
+              0,
+              2.4,
+              0.86
+            ],
+            "radius": 0.38
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Kafan ini harganya tiga miliar.",
+      "en": "This shroud cost three billion."
+    },
+    "defeat": {
+      "id": "Tolong... lepaskan talinya...",
+      "en": "Please... untie the knot..."
+    }
+  },
+  {
+    "id": "ondel_ondel_titan",
+    "name": {
+      "id": "Ondel-Ondel Titan",
+      "en": "Ondel-Ondel Titan"
+    },
+    "title": {
+      "id": "Penjaga yang Tersesat",
+      "en": "The Lost Guardian"
+    },
+    "model": "boss_ondel_titan",
+    "rig": "humanoid",
+    "kind": "construct",
+    "hp": 1750,
+    "height": 7,
+    "distance": 17,
+    "damage": 17,
+    "score": 5250,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Street Rampage",
+          "en": "Street Rampage"
+        },
+        "share": 0.34,
+        "attacks": [
+          "slam",
+          "sweep"
+        ],
+        "open": 3.6,
+        "tempo": 1.05,
+        "minions": [
+          "ondel_ondel"
+        ],
+        "projectile": "ember",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              2.1,
+              3.22,
+              0.84
+            ],
+            "radius": 0.49
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -2.1,
+              3.22,
+              0.84
+            ],
+            "radius": 0.49
+          },
+          {
+            "bone": "shin_L",
+            "at": [
+              0.77,
+              1.68,
+              0.84
+            ],
+            "radius": 0.49
+          },
+          {
+            "bone": "shin_R",
+            "at": [
+              -0.77,
+              1.68,
+              0.84
+            ],
+            "radius": 0.49
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Mask Break",
+          "en": "Mask Break"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "volley",
+          "scream"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.15,
+        "minions": [
+          "mask_spirit"
+        ],
+        "projectile": "ember",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              6.3,
+              0.77
+            ],
+            "radius": 0.55
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Festival Chaos",
+          "en": "Festival Chaos"
+        },
+        "share": 0.33,
+        "attacks": [
+          "scream",
+          "summon",
+          "rain",
+          "sweep"
+        ],
+        "open": 3,
+        "tempo": 1.25,
+        "minions": [
+          "mask_spirit",
+          "haunted_doll"
+        ],
+        "projectile": "ember",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              2.1,
+              3.22,
+              0.84
+            ],
+            "radius": 0.49
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -2.1,
+              3.22,
+              0.84
+            ],
+            "radius": 0.49
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              6.3,
+              0.77
+            ],
+            "radius": 0.55
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Kampung ini aku yang jaga!",
+      "en": "I am the one who guards this kampung!"
+    },
+    "defeat": {
+      "id": "Terima kasih... sudah membangunkan aku.",
+      "en": "Thank you... for waking me up."
+    }
+  },
+  {
+    "id": "juragan_becek",
+    "name": {
+      "id": "Juragan Becek",
+      "en": "The Mud Baron"
+    },
+    "title": {
+      "id": "Pemilik Semua Genangan",
+      "en": "Owner of Every Puddle"
+    },
+    "model": "boss_becek",
+    "rig": "humanoid",
+    "kind": "construct",
+    "hp": 1600,
+    "height": 5.4,
+    "distance": 14,
+    "damage": 15,
+    "score": 4800,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Genangan Naik",
+          "en": "Rising Puddle"
+        },
+        "share": 0.34,
+        "attacks": [
+          "volley",
+          "slam"
+        ],
+        "open": 3.6,
+        "tempo": 1.05,
+        "minions": [
+          "mutant_rat"
+        ],
+        "projectile": "mud",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              3.78,
+              0.92
+            ],
+            "radius": 0.41
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Air Pasang",
+          "en": "High Tide"
+        },
+        "share": 0.33,
+        "attacks": [
+          "sweep",
+          "summon",
+          "volley"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.15,
+        "minions": [
+          "mutant_rat",
+          "mud_creature"
+        ],
+        "projectile": "mud",
+        "weakPoints": [
+          {
+            "bone": "upperarm_L",
+            "at": [
+              1.13,
+              4.21,
+              0.43
+            ],
+            "radius": 0.37
+          },
+          {
+            "bone": "upperarm_R",
+            "at": [
+              -1.13,
+              4.21,
+              0.43
+            ],
+            "radius": 0.37
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Banjir Kiriman",
+          "en": "Flash Flood"
+        },
+        "share": 0.33,
+        "attacks": [
+          "rain",
+          "charge",
+          "sweep"
+        ],
+        "open": 3,
+        "tempo": 1.25,
+        "minions": [
+          "mutant_rat"
+        ],
+        "projectile": "mud",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.62,
+              2.48,
+              0.65
+            ],
+            "radius": 0.38
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.62,
+              2.48,
+              0.65
+            ],
+            "radius": 0.38
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              4.86,
+              0.59
+            ],
+            "radius": 0.42
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Lewat sini bayar pakai sandal!",
+      "en": "The toll here is one sandal!"
+    },
+    "defeat": {
+      "id": "Kering... aku kering...",
+      "en": "Dry... I am drying..."
+    }
+  },
+  {
+    "id": "kepala_sekolah_gaib",
+    "name": {
+      "id": "Kepala Sekolah Gaib",
+      "en": "The Phantom Headmaster"
+    },
+    "title": {
+      "id": "Upacara Tanpa Akhir",
+      "en": "The Endless Assembly"
+    },
+    "model": "boss_kepsek",
+    "rig": "humanoid",
+    "kind": "spirit",
+    "hp": 1650,
+    "height": 5,
+    "distance": 14,
+    "hover": 0.4,
+    "damage": 16,
+    "score": 4950,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Pidato Pembina",
+          "en": "Opening Speech"
+        },
+        "share": 0.34,
+        "attacks": [
+          "scream",
+          "volley"
+        ],
+        "open": 3.6,
+        "tempo": 1.05,
+        "minions": [
+          "living_book"
+        ],
+        "projectile": "page",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              3.5,
+              0.85
+            ],
+            "radius": 0.38
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Razia",
+          "en": "Inspection"
+        },
+        "share": 0.33,
+        "attacks": [
+          "beam",
+          "sweep",
+          "summon"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.15,
+        "minions": [
+          "shadow",
+          "living_book"
+        ],
+        "projectile": "page",
+        "weakPoints": [
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.5,
+              2.3,
+              0.6
+            ],
+            "radius": 0.35
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              4.5,
+              0.55
+            ],
+            "radius": 0.39
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Remedial",
+          "en": "Resit Exam"
+        },
+        "share": 0.33,
+        "attacks": [
+          "rain",
+          "scream",
+          "charge"
+        ],
+        "open": 3,
+        "tempo": 1.3,
+        "minions": [
+          "shadow"
+        ],
+        "projectile": "page",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.5,
+              2.3,
+              0.6
+            ],
+            "radius": 0.35
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.5,
+              2.3,
+              0.6
+            ],
+            "radius": 0.35
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              4.5,
+              0.55
+            ],
+            "radius": 0.39
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Yang terlambat berdiri di lapangan. Selamanya.",
+      "en": "Latecomers stand in the yard. Forever."
+    },
+    "defeat": {
+      "id": "Kalian... boleh pulang.",
+      "en": "You... may go home."
+    }
+  },
+  {
+    "id": "raja_wayang_hitam",
+    "name": {
+      "id": "Raja Wayang Hitam",
+      "en": "The Black Wayang King"
+    },
+    "title": {
+      "id": "Dalang Tanpa Layar",
+      "en": "Puppeteer Without a Screen"
+    },
+    "model": "boss_wayang",
+    "rig": "humanoid",
+    "kind": "spirit",
+    "hp": 1850,
+    "height": 6,
+    "distance": 16,
+    "damage": 17,
+    "score": 5550,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Bayang di Kelir",
+          "en": "Shadow on the Screen"
+        },
+        "share": 0.34,
+        "attacks": [
+          "volley",
+          "sweep"
+        ],
+        "open": 3.6,
+        "tempo": 1.1,
+        "minions": [
+          "wayang"
+        ],
+        "projectile": "arrow",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.8,
+              2.76,
+              0.72
+            ],
+            "radius": 0.42
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.8,
+              2.76,
+              0.72
+            ],
+            "radius": 0.42
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Goro-Goro",
+          "en": "Goro-Goro"
+        },
+        "share": 0.33,
+        "attacks": [
+          "slam",
+          "rain",
+          "summon"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.2,
+        "minions": [
+          "keris_spirit"
+        ],
+        "projectile": "arrow",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              5.4,
+              0.66
+            ],
+            "radius": 0.47
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Tancep Kayon",
+          "en": "Tancep Kayon"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "scream",
+          "volley"
+        ],
+        "open": 3,
+        "tempo": 1.3,
+        "minions": [
+          "wayang",
+          "keris_spirit"
+        ],
+        "projectile": "arrow",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.8,
+              2.76,
+              0.72
+            ],
+            "radius": 0.42
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.8,
+              2.76,
+              0.72
+            ],
+            "radius": 0.42
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              5.4,
+              0.66
+            ],
+            "radius": 0.47
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Malam ini akulah dalangnya.",
+      "en": "Tonight, I pull the strings."
+    },
+    "defeat": {
+      "id": "Lakon... telah selesai.",
+      "en": "The tale... is told."
+    }
+  },
+  {
+    "id": "begu_ganjang_agung",
+    "name": {
+      "id": "Begu Ganjang Agung",
+      "en": "The Great Begu Ganjang"
+    },
+    "title": {
+      "id": "Semakin Dilihat, Semakin Tinggi",
+      "en": "The Longer You Look, the Taller It Grows"
+    },
+    "model": "boss_begu",
+    "rig": "humanoid",
+    "kind": "spirit",
+    "hp": 1900,
+    "height": 7.6,
+    "distance": 17,
+    "damage": 18,
+    "score": 5700,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Memanjang",
+          "en": "Lengthening"
+        },
+        "share": 0.34,
+        "attacks": [
+          "slam",
+          "sweep"
+        ],
+        "open": 3.6,
+        "tempo": 1.05,
+        "minions": [
+          "forest_spirit"
+        ],
+        "projectile": "leaf",
+        "weakPoints": [
+          {
+            "bone": "shin_L",
+            "at": [
+              0.84,
+              1.82,
+              0.91
+            ],
+            "radius": 0.53
+          },
+          {
+            "bone": "shin_R",
+            "at": [
+              -0.84,
+              1.82,
+              0.91
+            ],
+            "radius": 0.53
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Menunduk",
+          "en": "Stooping"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "scream"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.15,
+        "minions": [
+          "begu_ganjang"
+        ],
+        "projectile": "leaf",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              6.84,
+              0.84
+            ],
+            "radius": 0.59
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Menutup Langit",
+          "en": "Blocking the Sky"
+        },
+        "share": 0.33,
+        "attacks": [
+          "rain",
+          "slam",
+          "scream",
+          "summon"
+        ],
+        "open": 3,
+        "tempo": 1.25,
+        "minions": [
+          "forest_spirit"
+        ],
+        "projectile": "leaf",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              2.28,
+              3.5,
+              0.91
+            ],
+            "radius": 0.53
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -2.28,
+              3.5,
+              0.91
+            ],
+            "radius": 0.53
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              6.84,
+              0.84
+            ],
+            "radius": 0.59
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Lihat ke atas.",
+      "en": "Look up."
+    },
+    "defeat": {
+      "id": "Jangan... lihat... lagi.",
+      "en": "Look... no... more."
+    }
+  },
+  {
+    "id": "penjaga_danau_purba",
+    "name": {
+      "id": "Penjaga Danau Purba",
+      "en": "Ancient Lake Guardian"
+    },
+    "title": {
+      "id": "Yang Tidur di Bawah Toba",
+      "en": "The Sleeper Beneath Toba"
+    },
+    "model": "boss_naga",
+    "rig": "humanoid",
+    "kind": "beast",
+    "hp": 2000,
+    "height": 7,
+    "distance": 17,
+    "damage": 17,
+    "score": 6000,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Riak Pertama",
+          "en": "First Ripple"
+        },
+        "share": 0.34,
+        "attacks": [
+          "volley",
+          "sweep"
+        ],
+        "open": 3.6,
+        "tempo": 1.05,
+        "minions": [
+          "water_spirit"
+        ],
+        "projectile": "splash",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              4.9,
+              1.19
+            ],
+            "radius": 0.53
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Pusaran",
+          "en": "Whirlpool"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "rain",
+          "summon"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.15,
+        "minions": [
+          "water_spirit"
+        ],
+        "projectile": "splash",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              6.3,
+              0.77
+            ],
+            "radius": 0.55
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Kaldera",
+          "en": "Caldera"
+        },
+        "share": 0.33,
+        "attacks": [
+          "beam",
+          "sweep",
+          "rain"
+        ],
+        "open": 3,
+        "tempo": 1.25,
+        "minions": [
+          "living_fog"
+        ],
+        "projectile": "splash",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              6.3,
+              0.77
+            ],
+            "radius": 0.55
+          },
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              4.9,
+              1.19
+            ],
+            "radius": 0.53
+          },
+          {
+            "bone": "spine",
+            "at": [
+              0,
+              3.5,
+              1.26
+            ],
+            "radius": 0.56
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Danau ini bernapas. Kalian mengganggu tidurnya.",
+      "en": "This lake breathes. You have disturbed its sleep."
+    },
+    "defeat": {
+      "id": "Kembalilah... dengan tenang.",
+      "en": "Return... in peace."
+    }
+  },
+  {
+    "id": "datuk_belang",
+    "name": {
+      "id": "Datuk Belang",
+      "en": "Datuk Belang"
+    },
+    "title": {
+      "id": "Loreng di Antara Pohon",
+      "en": "Stripes Between the Trees"
+    },
+    "model": "boss_datuk",
+    "rig": "quad",
+    "kind": "spirit",
+    "hp": 1950,
+    "height": 3.4,
+    "distance": 13,
+    "damage": 18,
+    "score": 5850,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Mengintai",
+          "en": "Stalking"
+        },
+        "share": 0.34,
+        "attacks": [
+          "charge",
+          "volley"
+        ],
+        "open": 3.6,
+        "tempo": 1.15,
+        "minions": [
+          "shadow_tiger"
+        ],
+        "projectile": "leaf",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              2.79,
+              3.33
+            ],
+            "radius": 0.44
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Menerkam",
+          "en": "Pouncing"
+        },
+        "share": 0.33,
+        "attacks": [
+          "slam",
+          "charge",
+          "summon"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.25,
+        "minions": [
+          "shadow_tiger"
+        ],
+        "projectile": "leaf",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              1.02,
+              2.24,
+              1.7
+            ],
+            "radius": 0.41
+          },
+          {
+            "bone": "chest",
+            "at": [
+              -1.02,
+              2.24,
+              1.7
+            ],
+            "radius": 0.41
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Hakim Rimba",
+          "en": "Judge of the Jungle"
+        },
+        "share": 0.33,
+        "attacks": [
+          "scream",
+          "charge",
+          "slam"
+        ],
+        "open": 3,
+        "tempo": 1.35,
+        "minions": [
+          "living_root"
+        ],
+        "projectile": "leaf",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              2.79,
+              3.33
+            ],
+            "radius": 0.44
+          },
+          {
+            "bone": "chest",
+            "at": [
+              1.02,
+              2.24,
+              1.7
+            ],
+            "radius": 0.41
+          },
+          {
+            "bone": "chest",
+            "at": [
+              -1.02,
+              2.24,
+              1.7
+            ],
+            "radius": 0.41
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Siapa yang menebang, dia yang kucari.",
+      "en": "I seek the one who fells the trees."
+    },
+    "defeat": {
+      "id": "Kau... bukan penebang itu.",
+      "en": "You... are not the logger."
+    }
+  },
+  {
+    "id": "raja_ombak",
+    "name": {
+      "id": "Raja Ombak",
+      "en": "The Wave King"
+    },
+    "title": {
+      "id": "Pasang Tertinggi",
+      "en": "Highest Tide"
+    },
+    "model": "boss_ombak",
+    "rig": "humanoid",
+    "kind": "spirit",
+    "hp": 2050,
+    "height": 6.4,
+    "distance": 16,
+    "damage": 17,
+    "score": 6150,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Pasang",
+          "en": "Flow"
+        },
+        "share": 0.34,
+        "attacks": [
+          "sweep",
+          "volley"
+        ],
+        "open": 3.6,
+        "tempo": 1.1,
+        "minions": [
+          "ghost_pirate"
+        ],
+        "projectile": "splash",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              4.48,
+              1.09
+            ],
+            "radius": 0.48
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Surut",
+          "en": "Ebb"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "summon",
+          "rain"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.2,
+        "minions": [
+          "sand_monster"
+        ],
+        "projectile": "splash",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.92,
+              2.94,
+              0.77
+            ],
+            "radius": 0.45
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.92,
+              2.94,
+              0.77
+            ],
+            "radius": 0.45
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Barrel",
+          "en": "Barrel"
+        },
+        "share": 0.33,
+        "attacks": [
+          "sweep",
+          "beam",
+          "rain"
+        ],
+        "open": 3,
+        "tempo": 1.3,
+        "minions": [
+          "ghost_pirate"
+        ],
+        "projectile": "splash",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.92,
+              2.94,
+              0.77
+            ],
+            "radius": 0.45
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.92,
+              2.94,
+              0.77
+            ],
+            "radius": 0.45
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              5.76,
+              0.7
+            ],
+            "radius": 0.5
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Papan selancarmu jadi tusuk gigiku.",
+      "en": "Your surfboard will be my toothpick."
+    },
+    "defeat": {
+      "id": "Ombaknya... tenang.",
+      "en": "The waves... rest."
+    }
+  },
+  {
+    "id": "ratu_leak",
+    "name": {
+      "id": "Ratu Leak",
+      "en": "The Leak Queen"
+    },
+    "title": {
+      "id": "Api di Atas Sawah",
+      "en": "Fire Over the Rice Fields"
+    },
+    "model": "boss_leak",
+    "rig": "humanoid",
+    "kind": "spirit",
+    "hp": 2100,
+    "height": 5.6,
+    "distance": 15,
+    "hover": 0.8,
+    "damage": 18,
+    "score": 6300,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Lidah Api",
+          "en": "Tongue of Fire"
+        },
+        "share": 0.34,
+        "attacks": [
+          "volley",
+          "scream"
+        ],
+        "open": 3.6,
+        "tempo": 1.15,
+        "minions": [
+          "leak"
+        ],
+        "projectile": "fire",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              5.04,
+              0.62
+            ],
+            "radius": 0.44
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Tujuh Rupa",
+          "en": "Seven Faces"
+        },
+        "share": 0.33,
+        "attacks": [
+          "summon",
+          "beam",
+          "volley"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.2,
+        "minions": [
+          "fire_spirit",
+          "mask_spirit"
+        ],
+        "projectile": "fire",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.68,
+              2.58,
+              0.67
+            ],
+            "radius": 0.39
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.68,
+              2.58,
+              0.67
+            ],
+            "radius": 0.39
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Malam Kajeng",
+          "en": "Kajeng Night"
+        },
+        "share": 0.33,
+        "attacks": [
+          "rain",
+          "scream",
+          "charge"
+        ],
+        "open": 3,
+        "tempo": 1.35,
+        "minions": [
+          "leak"
+        ],
+        "projectile": "fire",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.68,
+              2.58,
+              0.67
+            ],
+            "radius": 0.39
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.68,
+              2.58,
+              0.67
+            ],
+            "radius": 0.39
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              5.04,
+              0.62
+            ],
+            "radius": 0.44
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Malam ini tidak ada yang tidur.",
+      "en": "Nobody sleeps tonight."
+    },
+    "defeat": {
+      "id": "Fajar... terlalu cepat.",
+      "en": "Dawn... came too soon."
+    }
+  },
+  {
+    "id": "gerbang_seribu_bayangan",
+    "name": {
+      "id": "Gerbang Seribu Bayangan",
+      "en": "Gate of a Thousand Shadows"
+    },
+    "title": {
+      "id": "Pintu yang Salah Alamat",
+      "en": "A Door to the Wrong Address"
+    },
+    "model": "boss_gerbang",
+    "rig": "humanoid",
+    "kind": "construct",
+    "hp": 2250,
+    "height": 7.2,
+    "distance": 17,
+    "damage": 17,
+    "score": 6750,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Terbelah",
+          "en": "Split"
+        },
+        "share": 0.34,
+        "attacks": [
+          "beam",
+          "slam"
+        ],
+        "open": 3.6,
+        "tempo": 1.1,
+        "minions": [
+          "stone_golem"
+        ],
+        "projectile": "glitch",
+        "weakPoints": [
+          {
+            "bone": "upperarm_L",
+            "at": [
+              1.51,
+              5.62,
+              0.58
+            ],
+            "radius": 0.49
+          },
+          {
+            "bone": "upperarm_R",
+            "at": [
+              -1.51,
+              5.62,
+              0.58
+            ],
+            "radius": 0.49
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Terbuka",
+          "en": "Open"
+        },
+        "share": 0.33,
+        "attacks": [
+          "summon",
+          "volley",
+          "beam"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.2,
+        "minions": [
+          "dimension_entity"
+        ],
+        "projectile": "glitch",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              5.04,
+              1.22
+            ],
+            "radius": 0.54
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Terbalik",
+          "en": "Inverted"
+        },
+        "share": 0.33,
+        "attacks": [
+          "rain",
+          "beam",
+          "slam",
+          "scream"
+        ],
+        "open": 3,
+        "tempo": 1.35,
+        "minions": [
+          "dimension_entity"
+        ],
+        "projectile": "glitch",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              5.04,
+              1.22
+            ],
+            "radius": 0.54
+          },
+          {
+            "bone": "upperarm_L",
+            "at": [
+              1.51,
+              5.62,
+              0.58
+            ],
+            "radius": 0.49
+          },
+          {
+            "bone": "upperarm_R",
+            "at": [
+              -1.51,
+              5.62,
+              0.58
+            ],
+            "radius": 0.49
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "MASUK. KELUAR. SAMA SAJA.",
+      "en": "IN. OUT. NO DIFFERENCE."
+    },
+    "defeat": {
+      "id": "Pintu... ditutup.",
+      "en": "Door... closed."
+    }
+  },
+  {
+    "id": "mecha_orangutan",
+    "name": {
+      "id": "Mecha Orangutan",
+      "en": "Mecha Orangutan"
+    },
+    "title": {
+      "id": "Tiruan Buatan Pemburu",
+      "en": "The Poachers’ Counterfeit"
+    },
+    "model": "boss_mecha_orangutan",
+    "rig": "humanoid",
+    "kind": "machine",
+    "hp": 2200,
+    "height": 5.6,
+    "distance": 15,
+    "damage": 18,
+    "score": 6600,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Ayunan",
+          "en": "Swing"
+        },
+        "share": 0.34,
+        "attacks": [
+          "slam",
+          "sweep"
+        ],
+        "open": 3.6,
+        "tempo": 1.15,
+        "minions": [
+          "poacher_drone"
+        ],
+        "projectile": "rock",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.68,
+              2.58,
+              0.67
+            ],
+            "radius": 0.39
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.68,
+              2.58,
+              0.67
+            ],
+            "radius": 0.39
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Panjat",
+          "en": "Climb"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "rain",
+          "volley"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.25,
+        "minions": [
+          "poacher_drone",
+          "living_root"
+        ],
+        "projectile": "rock",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              3.92,
+              0.95
+            ],
+            "radius": 0.42
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Korslet",
+          "en": "Short Circuit"
+        },
+        "share": 0.33,
+        "attacks": [
+          "beam",
+          "slam",
+          "summon"
+        ],
+        "open": 3,
+        "tempo": 1.35,
+        "minions": [
+          "poacher_drone"
+        ],
+        "projectile": "bolt",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.68,
+              2.58,
+              0.67
+            ],
+            "radius": 0.39
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.68,
+              2.58,
+              0.67
+            ],
+            "radius": 0.39
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              5.04,
+              0.62
+            ],
+            "radius": 0.44
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "TARGET: HUTAN. STATUS: DITEBANG.",
+      "en": "TARGET: FOREST. STATUS: FELLED."
+    },
+    "defeat": {
+      "id": "HUTAN... TIDAK... DITEMUKAN...",
+      "en": "FOREST... NOT... FOUND..."
+    }
+  },
+  {
+    "id": "buaya_besi",
+    "name": {
+      "id": "Buaya Besi",
+      "en": "The Iron Crocodile"
+    },
+    "title": {
+      "id": "Rahang Dua Belas Ton",
+      "en": "Twelve-Ton Jaws"
+    },
+    "model": "boss_buaya",
+    "rig": "quad",
+    "kind": "machine",
+    "hp": 2300,
+    "height": 3.2,
+    "distance": 14,
+    "damage": 19,
+    "score": 6900,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Mengapung",
+          "en": "Floating"
+        },
+        "share": 0.34,
+        "attacks": [
+          "charge",
+          "volley"
+        ],
+        "open": 3.6,
+        "tempo": 1.15,
+        "minions": [
+          "mech_croc"
+        ],
+        "projectile": "bolt",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              2.62,
+              3.14
+            ],
+            "radius": 0.42
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Menyelam",
+          "en": "Diving"
+        },
+        "share": 0.33,
+        "attacks": [
+          "sweep",
+          "rain",
+          "charge"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.25,
+        "minions": [
+          "swamp_monster"
+        ],
+        "projectile": "splash",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0.96,
+              2.11,
+              1.6
+            ],
+            "radius": 0.38
+          },
+          {
+            "bone": "chest",
+            "at": [
+              -0.96,
+              2.11,
+              1.6
+            ],
+            "radius": 0.38
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Rahang Terbuka",
+          "en": "Open Jaws"
+        },
+        "share": 0.33,
+        "attacks": [
+          "beam",
+          "charge",
+          "slam"
+        ],
+        "open": 3,
+        "tempo": 1.35,
+        "minions": [
+          "swamp_monster"
+        ],
+        "projectile": "bolt",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              2.62,
+              3.14
+            ],
+            "radius": 0.42
+          },
+          {
+            "bone": "chest",
+            "at": [
+              0.96,
+              2.11,
+              1.6
+            ],
+            "radius": 0.38
+          },
+          {
+            "bone": "chest",
+            "at": [
+              -0.96,
+              2.11,
+              1.6
+            ],
+            "radius": 0.38
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "KLAK. KLAK. KLAK.",
+      "en": "CLACK. CLACK. CLACK."
+    },
+    "defeat": {
+      "id": "Klak...",
+      "en": "Clack..."
+    }
+  },
+  {
+    "id": "excavator_titan",
+    "name": {
+      "id": "Excavator Titan",
+      "en": "Excavator Titan"
+    },
+    "title": {
+      "id": "Izin Tambang Seumur Hidup",
+      "en": "Lifetime Mining Permit"
+    },
+    "model": "boss_excavator",
+    "rig": "humanoid",
+    "kind": "machine",
+    "hp": 2450,
+    "height": 6.8,
+    "distance": 17,
+    "damage": 20,
+    "score": 7350,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Kupas Tanah",
+          "en": "Strip the Soil"
+        },
+        "share": 0.34,
+        "attacks": [
+          "slam",
+          "sweep"
+        ],
+        "open": 3.6,
+        "tempo": 1.15,
+        "minions": [
+          "mining_robot"
+        ],
+        "projectile": "rock",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              2.04,
+              3.13,
+              0.82
+            ],
+            "radius": 0.48
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -2.04,
+              3.13,
+              0.82
+            ],
+            "radius": 0.48
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Bor Inti",
+          "en": "Core Drill"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "rain",
+          "summon"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.25,
+        "minions": [
+          "drill_machine"
+        ],
+        "projectile": "rock",
+        "weakPoints": [
+          {
+            "bone": "spine",
+            "at": [
+              0,
+              3.4,
+              1.22
+            ],
+            "radius": 0.54
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Galian Terakhir",
+          "en": "The Last Dig"
+        },
+        "share": 0.33,
+        "attacks": [
+          "beam",
+          "slam",
+          "rain"
+        ],
+        "open": 3,
+        "tempo": 1.35,
+        "minions": [
+          "mining_robot"
+        ],
+        "projectile": "rock",
+        "weakPoints": [
+          {
+            "bone": "spine",
+            "at": [
+              0,
+              3.4,
+              1.22
+            ],
+            "radius": 0.54
+          },
+          {
+            "bone": "shin_L",
+            "at": [
+              0.75,
+              1.63,
+              0.82
+            ],
+            "radius": 0.48
+          },
+          {
+            "bone": "shin_R",
+            "at": [
+              -0.75,
+              1.63,
+              0.82
+            ],
+            "radius": 0.48
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "GALI. ANGKUT. ULANGI.",
+      "en": "DIG. HAUL. REPEAT."
+    },
+    "defeat": {
+      "id": "Bahan bakar... habis.",
+      "en": "Fuel... empty."
+    }
+  },
+  {
+    "id": "kapten_ombak_hitam",
+    "name": {
+      "id": "Kapten Ombak Hitam",
+      "en": "Captain Black Wave"
+    },
+    "title": {
+      "id": "Nakhoda Tanpa Pelabuhan",
+      "en": "Skipper Without a Harbour"
+    },
+    "model": "boss_kapten",
+    "rig": "humanoid",
+    "kind": "spirit",
+    "hp": 2350,
+    "height": 5.4,
+    "distance": 15,
+    "damage": 18,
+    "score": 7050,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Meriam Kiri",
+          "en": "Port Cannons"
+        },
+        "share": 0.34,
+        "attacks": [
+          "volley",
+          "sweep"
+        ],
+        "open": 3.6,
+        "tempo": 1.2,
+        "minions": [
+          "ghost_pirate"
+        ],
+        "projectile": "cannonball",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.62,
+              2.48,
+              0.65
+            ],
+            "radius": 0.38
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.62,
+              2.48,
+              0.65
+            ],
+            "radius": 0.38
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Naik Geladak",
+          "en": "Boarding"
+        },
+        "share": 0.33,
+        "attacks": [
+          "summon",
+          "charge",
+          "volley"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.3,
+        "minions": [
+          "ghost_pirate",
+          "port_robot"
+        ],
+        "projectile": "cannonball",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              3.78,
+              0.92
+            ],
+            "radius": 0.41
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Karam",
+          "en": "Shipwreck"
+        },
+        "share": 0.33,
+        "attacks": [
+          "rain",
+          "sweep",
+          "scream"
+        ],
+        "open": 3,
+        "tempo": 1.4,
+        "minions": [
+          "ghost_pirate"
+        ],
+        "projectile": "cannonball",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.62,
+              2.48,
+              0.65
+            ],
+            "radius": 0.38
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.62,
+              2.48,
+              0.65
+            ],
+            "radius": 0.38
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              4.86,
+              0.59
+            ],
+            "radius": 0.42
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Pelabuhan ini utangku. Dan aku menagih.",
+      "en": "This harbour owes me. I have come to collect."
+    },
+    "defeat": {
+      "id": "Akhirnya... berlabuh.",
+      "en": "Finally... in port."
+    }
+  },
+  {
+    "id": "penjaga_lembah_kabut",
+    "name": {
+      "id": "Penjaga Lembah Kabut",
+      "en": "Guardian of the Mist Valley"
+    },
+    "title": {
+      "id": "Kayu yang Mengingat",
+      "en": "The Wood Remembers"
+    },
+    "model": "boss_lembah",
+    "rig": "humanoid",
+    "kind": "construct",
+    "hp": 2450,
+    "height": 6.6,
+    "distance": 16,
+    "damage": 18,
+    "score": 7350,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Akar",
+          "en": "Roots"
+        },
+        "share": 0.34,
+        "attacks": [
+          "slam",
+          "volley"
+        ],
+        "open": 3.6,
+        "tempo": 1.15,
+        "minions": [
+          "wood_statue"
+        ],
+        "projectile": "splinter",
+        "weakPoints": [
+          {
+            "bone": "shin_L",
+            "at": [
+              0.73,
+              1.58,
+              0.79
+            ],
+            "radius": 0.46
+          },
+          {
+            "bone": "shin_R",
+            "at": [
+              -0.73,
+              1.58,
+              0.79
+            ],
+            "radius": 0.46
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Batang",
+          "en": "Trunk"
+        },
+        "share": 0.33,
+        "attacks": [
+          "sweep",
+          "summon",
+          "rain"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.25,
+        "minions": [
+          "wood_statue",
+          "living_fog"
+        ],
+        "projectile": "splinter",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              4.62,
+              1.12
+            ],
+            "radius": 0.49
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Tajuk",
+          "en": "Canopy"
+        },
+        "share": 0.33,
+        "attacks": [
+          "scream",
+          "rain",
+          "slam"
+        ],
+        "open": 3,
+        "tempo": 1.35,
+        "minions": [
+          "wood_statue"
+        ],
+        "projectile": "splinter",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.98,
+              3.04,
+              0.79
+            ],
+            "radius": 0.46
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.98,
+              3.04,
+              0.79
+            ],
+            "radius": 0.46
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              5.94,
+              0.73
+            ],
+            "radius": 0.51
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Lembah ini mencatat setiap langkah.",
+      "en": "This valley records every footstep."
+    },
+    "defeat": {
+      "id": "Langkahmu... kami terima.",
+      "en": "Your steps... are accepted."
+    }
+  },
+  {
+    "id": "leviathan_karang",
+    "name": {
+      "id": "Leviathan Karang",
+      "en": "The Coral Leviathan"
+    },
+    "title": {
+      "id": "Terumbu yang Marah",
+      "en": "The Angry Reef"
+    },
+    "model": "boss_leviathan",
+    "rig": "humanoid",
+    "kind": "beast",
+    "hp": 2550,
+    "height": 7.2,
+    "distance": 17,
+    "damage": 18,
+    "score": 7650,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Arus Bawah",
+          "en": "Undertow"
+        },
+        "share": 0.34,
+        "attacks": [
+          "sweep",
+          "volley"
+        ],
+        "open": 3.6,
+        "tempo": 1.15,
+        "minions": [
+          "sea_drone"
+        ],
+        "projectile": "coral",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              5.04,
+              1.22
+            ],
+            "radius": 0.54
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Pemutihan",
+          "en": "Bleaching"
+        },
+        "share": 0.33,
+        "attacks": [
+          "beam",
+          "rain",
+          "summon"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.25,
+        "minions": [
+          "coral_monster"
+        ],
+        "projectile": "coral",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              6.48,
+              0.79
+            ],
+            "radius": 0.56
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Palung",
+          "en": "The Trench"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "scream",
+          "sweep"
+        ],
+        "open": 3,
+        "tempo": 1.4,
+        "minions": [
+          "sea_drone"
+        ],
+        "projectile": "coral",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              6.48,
+              0.79
+            ],
+            "radius": 0.56
+          },
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              5.04,
+              1.22
+            ],
+            "radius": 0.54
+          },
+          {
+            "bone": "spine",
+            "at": [
+              0,
+              3.6,
+              1.3
+            ],
+            "radius": 0.58
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Sampah kalian. Kukembalikan.",
+      "en": "Your rubbish. I return it."
+    },
+    "defeat": {
+      "id": "Laut... bersih... lagi.",
+      "en": "The sea... is clean... again."
+    }
+  },
+  {
+    "id": "raja_akar",
+    "name": {
+      "id": "Raja Akar",
+      "en": "The Root King"
+    },
+    "title": {
+      "id": "Tumbuh Seribu Tahun",
+      "en": "A Thousand Years of Growth"
+    },
+    "model": "boss_akar",
+    "rig": "humanoid",
+    "kind": "beast",
+    "hp": 2600,
+    "height": 6.8,
+    "distance": 16,
+    "damage": 19,
+    "score": 7800,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Merambat",
+          "en": "Creeping"
+        },
+        "share": 0.34,
+        "attacks": [
+          "slam",
+          "summon"
+        ],
+        "open": 3.6,
+        "tempo": 1.2,
+        "minions": [
+          "plant_monster"
+        ],
+        "projectile": "spore",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              2.04,
+              3.13,
+              0.82
+            ],
+            "radius": 0.48
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -2.04,
+              3.13,
+              0.82
+            ],
+            "radius": 0.48
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Mekar",
+          "en": "Bloom"
+        },
+        "share": 0.33,
+        "attacks": [
+          "volley",
+          "scream",
+          "rain"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.3,
+        "minions": [
+          "plant_monster",
+          "hunter_robot"
+        ],
+        "projectile": "spore",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              4.76,
+              1.16
+            ],
+            "radius": 0.51
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Rimba",
+          "en": "Wildwood"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "sweep",
+          "rain"
+        ],
+        "open": 3,
+        "tempo": 1.4,
+        "minions": [
+          "living_root"
+        ],
+        "projectile": "spore",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              2.04,
+              3.13,
+              0.82
+            ],
+            "radius": 0.48
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -2.04,
+              3.13,
+              0.82
+            ],
+            "radius": 0.48
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              6.12,
+              0.75
+            ],
+            "radius": 0.53
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Robot itu menanam sesuatu di dalamku.",
+      "en": "Those robots planted something in me."
+    },
+    "defeat": {
+      "id": "Sudah... tercabut.",
+      "en": "It is... pulled out."
+    }
+  },
+  {
+    "id": "titan_es",
+    "name": {
+      "id": "Titan Es Nusantara",
+      "en": "Ice Titan of Nusantara"
+    },
+    "title": {
+      "id": "Salju di Garis Khatulistiwa",
+      "en": "Snow on the Equator"
+    },
+    "model": "boss_titan_es",
+    "rig": "humanoid",
+    "kind": "construct",
+    "hp": 2700,
+    "height": 7.2,
+    "distance": 17,
+    "damage": 20,
+    "score": 8100,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Longsor",
+          "en": "Avalanche"
+        },
+        "share": 0.34,
+        "attacks": [
+          "slam",
+          "rain"
+        ],
+        "open": 3.6,
+        "tempo": 1.2,
+        "minions": [
+          "ice_golem"
+        ],
+        "projectile": "ice",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              2.16,
+              3.31,
+              0.86
+            ],
+            "radius": 0.5
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -2.16,
+              3.31,
+              0.86
+            ],
+            "radius": 0.5
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Badai",
+          "en": "Blizzard"
+        },
+        "share": 0.33,
+        "attacks": [
+          "beam",
+          "sweep",
+          "summon"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.3,
+        "minions": [
+          "storm_spirit"
+        ],
+        "projectile": "ice",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              5.04,
+              1.22
+            ],
+            "radius": 0.54
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Retakan",
+          "en": "Fracture"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "slam",
+          "rain",
+          "scream"
+        ],
+        "open": 3,
+        "tempo": 1.4,
+        "minions": [
+          "storm_spirit"
+        ],
+        "projectile": "ice",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              5.04,
+              1.22
+            ],
+            "radius": 0.54
+          },
+          {
+            "bone": "shin_L",
+            "at": [
+              0.79,
+              1.73,
+              0.86
+            ],
+            "radius": 0.5
+          },
+          {
+            "bone": "shin_R",
+            "at": [
+              -0.79,
+              1.73,
+              0.86
+            ],
+            "radius": 0.5
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Aku yang terakhir. Es terakhir.",
+      "en": "I am the last. The last ice."
+    },
+    "defeat": {
+      "id": "Mencair... perlahan...",
+      "en": "Melting... slowly..."
+    }
+  },
+  {
+    "id": "penjaga_pulau_hilang",
+    "name": {
+      "id": "Penjaga Pulau Hilang",
+      "en": "Guardian of the Lost Island"
+    },
+    "title": {
+      "id": "Tidak Ada di Peta",
+      "en": "Not on Any Map"
+    },
+    "model": "boss_pulau",
+    "rig": "humanoid",
+    "kind": "construct",
+    "hp": 2750,
+    "height": 6.8,
+    "distance": 16,
+    "damage": 19,
+    "score": 8250,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Reruntuhan",
+          "en": "Ruins"
+        },
+        "share": 0.34,
+        "attacks": [
+          "volley",
+          "slam"
+        ],
+        "open": 3.6,
+        "tempo": 1.2,
+        "minions": [
+          "expedition_robot"
+        ],
+        "projectile": "rock",
+        "weakPoints": [
+          {
+            "bone": "upperarm_L",
+            "at": [
+              1.43,
+              5.3,
+              0.54
+            ],
+            "radius": 0.46
+          },
+          {
+            "bone": "upperarm_R",
+            "at": [
+              -1.43,
+              5.3,
+              0.54
+            ],
+            "radius": 0.46
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Menara Sinyal",
+          "en": "Signal Tower"
+        },
+        "share": 0.33,
+        "attacks": [
+          "beam",
+          "summon",
+          "rain"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.3,
+        "minions": [
+          "fantasy_beast"
+        ],
+        "projectile": "bolt",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              4.76,
+              1.16
+            ],
+            "radius": 0.51
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Koordinat Nol",
+          "en": "Zero Coordinates"
+        },
+        "share": 0.33,
+        "attacks": [
+          "sweep",
+          "beam",
+          "charge"
+        ],
+        "open": 3,
+        "tempo": 1.4,
+        "minions": [
+          "expedition_robot"
+        ],
+        "projectile": "glitch",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              4.76,
+              1.16
+            ],
+            "radius": 0.51
+          },
+          {
+            "bone": "upperarm_L",
+            "at": [
+              1.43,
+              5.3,
+              0.54
+            ],
+            "radius": 0.46
+          },
+          {
+            "bone": "upperarm_R",
+            "at": [
+              -1.43,
+              5.3,
+              0.54
+            ],
+            "radius": 0.46
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "KOORDINAT TIDAK SAH.",
+      "en": "INVALID COORDINATES."
+    },
+    "defeat": {
+      "id": "Pulau ini... milikmu, penemu.",
+      "en": "This island... is yours, finder."
+    }
+  },
+  {
+    "id": "robot_angkot",
+    "name": {
+      "id": "Robot Angkot Transform",
+      "en": "Transforming Angkot Robot"
+    },
+    "title": {
+      "id": "Jurusan Dago–Kehancuran",
+      "en": "Dago–Destruction Line"
+    },
+    "model": "boss_angkot",
+    "rig": "humanoid",
+    "kind": "machine",
+    "hp": 2650,
+    "height": 6,
+    "distance": 15,
+    "damage": 19,
+    "score": 7950,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Mode Ngetem",
+          "en": "Idling Mode"
+        },
+        "share": 0.34,
+        "attacks": [
+          "charge",
+          "volley"
+        ],
+        "open": 3.6,
+        "tempo": 1.25,
+        "minions": [
+          "rogue_motor"
+        ],
+        "projectile": "tyre",
+        "weakPoints": [
+          {
+            "bone": "spine",
+            "at": [
+              0,
+              3,
+              1.08
+            ],
+            "radius": 0.48
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Mode Berdiri",
+          "en": "Standing Mode"
+        },
+        "share": 0.33,
+        "attacks": [
+          "slam",
+          "summon",
+          "sweep"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.35,
+        "minions": [
+          "elite_robot",
+          "drone"
+        ],
+        "projectile": "tyre",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.8,
+              2.76,
+              0.72
+            ],
+            "radius": 0.42
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.8,
+              2.76,
+              0.72
+            ],
+            "radius": 0.42
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Mode Ngebut",
+          "en": "Speeding Mode"
+        },
+        "share": 0.33,
+        "attacks": [
+          "charge",
+          "beam",
+          "rain"
+        ],
+        "open": 3,
+        "tempo": 1.45,
+        "minions": [
+          "rogue_motor"
+        ],
+        "projectile": "tyre",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.8,
+              2.76,
+              0.72
+            ],
+            "radius": 0.42
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.8,
+              2.76,
+              0.72
+            ],
+            "radius": 0.42
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              5.4,
+              0.66
+            ],
+            "radius": 0.47
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "MASIH MUAT, MASIH MUAT!",
+      "en": "STILL ROOM, STILL ROOM!"
+    },
+    "defeat": {
+      "id": "Kiri... bang...",
+      "en": "Pull... over... boss..."
+    }
+  },
+  {
+    "id": "kontainer_colossus",
+    "name": {
+      "id": "Kontainer Colossus",
+      "en": "Container Colossus"
+    },
+    "title": {
+      "id": "Bongkar Muat Tengah Malam",
+      "en": "Midnight Loading"
+    },
+    "model": "boss_kontainer",
+    "rig": "humanoid",
+    "kind": "machine",
+    "hp": 2850,
+    "height": 7.4,
+    "distance": 18,
+    "damage": 20,
+    "score": 8550,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Bongkar",
+          "en": "Unload"
+        },
+        "share": 0.34,
+        "attacks": [
+          "slam",
+          "rain"
+        ],
+        "open": 3.6,
+        "tempo": 1.2,
+        "minions": [
+          "port_robot"
+        ],
+        "projectile": "crate",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              2.22,
+              3.4,
+              0.89
+            ],
+            "radius": 0.52
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -2.22,
+              3.4,
+              0.89
+            ],
+            "radius": 0.52
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Muat",
+          "en": "Load"
+        },
+        "share": 0.33,
+        "attacks": [
+          "sweep",
+          "summon",
+          "charge"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.3,
+        "minions": [
+          "port_robot",
+          "drone"
+        ],
+        "projectile": "crate",
+        "weakPoints": [
+          {
+            "bone": "shin_L",
+            "at": [
+              0.81,
+              1.78,
+              0.89
+            ],
+            "radius": 0.52
+          },
+          {
+            "bone": "shin_R",
+            "at": [
+              -0.81,
+              1.78,
+              0.89
+            ],
+            "radius": 0.52
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Tumpahan Api",
+          "en": "Fire Spill"
+        },
+        "share": 0.33,
+        "attacks": [
+          "beam",
+          "rain",
+          "slam"
+        ],
+        "open": 3,
+        "tempo": 1.4,
+        "minions": [
+          "port_robot"
+        ],
+        "projectile": "fire",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              5.18,
+              1.26
+            ],
+            "radius": 0.56
+          },
+          {
+            "bone": "shin_L",
+            "at": [
+              0.81,
+              1.78,
+              0.89
+            ],
+            "radius": 0.52
+          },
+          {
+            "bone": "shin_R",
+            "at": [
+              -0.81,
+              1.78,
+              0.89
+            ],
+            "radius": 0.52
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "MUATAN: KAMU. TUJUAN: DASAR LAUT.",
+      "en": "CARGO: YOU. DESTINATION: SEABED."
+    },
+    "defeat": {
+      "id": "Dokumen... tidak lengkap...",
+      "en": "Paperwork... incomplete..."
+    }
+  },
+  {
+    "id": "raja_bayangan",
+    "name": {
+      "id": "Raja Bayangan Nusantara",
+      "en": "Shadow King of Nusantara"
+    },
+    "title": {
+      "id": "Malioboro Tanpa Cahaya",
+      "en": "Malioboro Without Light"
+    },
+    "model": "boss_bayangan",
+    "rig": "humanoid",
+    "kind": "spirit",
+    "hp": 2900,
+    "height": 6.2,
+    "distance": 16,
+    "hover": 0.4,
+    "damage": 20,
+    "score": 8700,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Senja",
+          "en": "Dusk"
+        },
+        "share": 0.34,
+        "attacks": [
+          "scream",
+          "volley"
+        ],
+        "open": 3.6,
+        "tempo": 1.25,
+        "minions": [
+          "wayang",
+          "shadow"
+        ],
+        "projectile": "arrow",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              4.34,
+              1.05
+            ],
+            "radius": 0.46
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Tengah Malam",
+          "en": "Midnight"
+        },
+        "share": 0.33,
+        "attacks": [
+          "summon",
+          "beam",
+          "sweep"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.35,
+        "minions": [
+          "keris_spirit"
+        ],
+        "projectile": "arrow",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.86,
+              2.85,
+              0.74
+            ],
+            "radius": 0.43
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.86,
+              2.85,
+              0.74
+            ],
+            "radius": 0.43
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Gerhana",
+          "en": "Eclipse"
+        },
+        "share": 0.33,
+        "attacks": [
+          "rain",
+          "charge",
+          "scream"
+        ],
+        "open": 3,
+        "tempo": 1.5,
+        "minions": [
+          "shadow",
+          "wayang"
+        ],
+        "projectile": "glitch",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.86,
+              2.85,
+              0.74
+            ],
+            "radius": 0.43
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.86,
+              2.85,
+              0.74
+            ],
+            "radius": 0.43
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              5.58,
+              0.68
+            ],
+            "radius": 0.48
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Semua cahaya meminjam dariku.",
+      "en": "All light borrows from me."
+    },
+    "defeat": {
+      "id": "Kukembalikan... kotamu.",
+      "en": "I return... your city."
+    }
+  },
+  {
+    "id": "security_9000",
+    "name": {
+      "id": "Security System 9000",
+      "en": "Security System 9000"
+    },
+    "title": {
+      "id": "Tamu Wajib Lapor",
+      "en": "Visitors Must Report"
+    },
+    "model": "boss_security",
+    "rig": "humanoid",
+    "kind": "machine",
+    "hp": 2900,
+    "height": 5.8,
+    "distance": 15,
+    "hover": 0.6,
+    "damage": 20,
+    "score": 8700,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Pemindaian",
+          "en": "Scan"
+        },
+        "share": 0.34,
+        "attacks": [
+          "beam",
+          "volley"
+        ],
+        "open": 3.6,
+        "tempo": 1.3,
+        "minions": [
+          "elite_robot"
+        ],
+        "projectile": "bolt",
+        "weakPoints": [
+          {
+            "bone": "upperarm_L",
+            "at": [
+              1.22,
+              4.52,
+              0.46
+            ],
+            "radius": 0.39
+          },
+          {
+            "bone": "upperarm_R",
+            "at": [
+              -1.22,
+              4.52,
+              0.46
+            ],
+            "radius": 0.39
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Penguncian",
+          "en": "Lockdown"
+        },
+        "share": 0.33,
+        "attacks": [
+          "summon",
+          "sweep",
+          "beam"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.4,
+        "minions": [
+          "elite_robot",
+          "drone"
+        ],
+        "projectile": "bolt",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              5.22,
+              0.64
+            ],
+            "radius": 0.45
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Protokol Merah",
+          "en": "Red Protocol"
+        },
+        "share": 0.33,
+        "attacks": [
+          "rain",
+          "beam",
+          "charge"
+        ],
+        "open": 3,
+        "tempo": 1.5,
+        "minions": [
+          "elite_robot"
+        ],
+        "projectile": "bolt",
+        "weakPoints": [
+          {
+            "bone": "head",
+            "at": [
+              0,
+              5.22,
+              0.64
+            ],
+            "radius": 0.45
+          },
+          {
+            "bone": "upperarm_L",
+            "at": [
+              1.22,
+              4.52,
+              0.46
+            ],
+            "radius": 0.39
+          },
+          {
+            "bone": "upperarm_R",
+            "at": [
+              -1.22,
+              4.52,
+              0.46
+            ],
+            "radius": 0.39
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "KTP DITAHAN. NYAWA DITAHAN.",
+      "en": "ID WITHHELD. LIFE WITHHELD."
+    },
+    "defeat": {
+      "id": "SILAKAN... LEWAT...",
+      "en": "YOU MAY... PASS..."
+    }
+  },
+  {
+    "id": "direktur_operasional",
+    "name": {
+      "id": "Direktur Operasional Kacau",
+      "en": "Director of Chaotic Operations"
+    },
+    "title": {
+      "id": "Rapat yang Seharusnya Email",
+      "en": "A Meeting That Should Have Been an Email"
+    },
+    "model": "boss_direktur",
+    "rig": "humanoid",
+    "kind": "human",
+    "hp": 3000,
+    "height": 5.2,
+    "distance": 14,
+    "damage": 20,
+    "score": 9000,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Agenda",
+          "en": "Agenda"
+        },
+        "share": 0.34,
+        "attacks": [
+          "volley",
+          "summon"
+        ],
+        "open": 3.6,
+        "tempo": 1.3,
+        "minions": [
+          "hologram"
+        ],
+        "projectile": "page",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              3.64,
+              0.88
+            ],
+            "radius": 0.39
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Restrukturisasi",
+          "en": "Restructuring"
+        },
+        "share": 0.33,
+        "attacks": [
+          "beam",
+          "slam",
+          "summon"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.4,
+        "minions": [
+          "hologram",
+          "kacau_agent"
+        ],
+        "projectile": "page",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.56,
+              2.39,
+              0.62
+            ],
+            "radius": 0.36
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.56,
+              2.39,
+              0.62
+            ],
+            "radius": 0.36
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Notulen",
+          "en": "Minutes"
+        },
+        "share": 0.33,
+        "attacks": [
+          "rain",
+          "charge",
+          "sweep"
+        ],
+        "open": 3,
+        "tempo": 1.5,
+        "minions": [
+          "kacau_agent"
+        ],
+        "projectile": "glitch",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.56,
+              2.39,
+              0.62
+            ],
+            "radius": 0.36
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.56,
+              2.39,
+              0.62
+            ],
+            "radius": 0.36
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              4.68,
+              0.57
+            ],
+            "radius": 0.41
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Kita sinkronkan dulu, ya. Selama-lamanya.",
+      "en": "Let us align first. Forever."
+    },
+    "defeat": {
+      "id": "Saya... izin... off dulu.",
+      "en": "I will... drop off... now."
+    }
+  },
+  {
+    "id": "ceo_kacau_abadi",
+    "name": {
+      "id": "CEO Kacau Abadi",
+      "en": "The CEO of Kacau Abadi"
+    },
+    "title": {
+      "id": "Pemilik Saham Kenyataan",
+      "en": "Majority Shareholder of Reality"
+    },
+    "model": "boss_ceo_1",
+    "rig": "humanoid",
+    "kind": "construct",
+    "hp": 3900,
+    "height": 6.4,
+    "distance": 16,
+    "damage": 20,
+    "score": 11700,
+    "finisher": true,
+    "phases": [
+      {
+        "name": {
+          "id": "Exosuit",
+          "en": "Exosuit"
+        },
+        "share": 0.33,
+        "attacks": [
+          "volley",
+          "slam",
+          "charge"
+        ],
+        "open": 3.6,
+        "tempo": 1.3,
+        "minions": [
+          "kacau_agent"
+        ],
+        "projectile": "bolt",
+        "model": "boss_ceo_1",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              4.48,
+              1.09
+            ],
+            "radius": 0.48
+          },
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.92,
+              2.94,
+              0.77
+            ],
+            "radius": 0.45
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.92,
+              2.94,
+              0.77
+            ],
+            "radius": 0.45
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Robot Raksasa",
+          "en": "Giant Robot"
+        },
+        "share": 0.33,
+        "attacks": [
+          "beam",
+          "sweep",
+          "rain",
+          "summon"
+        ],
+        "open": 3.3000000000000003,
+        "tempo": 1.4,
+        "minions": [
+          "elite_robot",
+          "hologram"
+        ],
+        "projectile": "bolt",
+        "model": "boss_ceo_2",
+        "weakPoints": [
+          {
+            "bone": "chest",
+            "at": [
+              0,
+              4.48,
+              1.09
+            ],
+            "radius": 0.48
+          },
+          {
+            "bone": "shin_L",
+            "at": [
+              0.7,
+              1.54,
+              0.77
+            ],
+            "radius": 0.45
+          },
+          {
+            "bone": "shin_R",
+            "at": [
+              -0.7,
+              1.54,
+              0.77
+            ],
+            "radius": 0.45
+          }
+        ]
+      },
+      {
+        "name": {
+          "id": "Pengubah Realitas",
+          "en": "Reality Bender"
+        },
+        "share": 0.34,
+        "attacks": [
+          "scream",
+          "rain",
+          "beam",
+          "charge",
+          "summon"
+        ],
+        "open": 3,
+        "tempo": 1.55,
+        "minions": [
+          "dimension_entity",
+          "shadow"
+        ],
+        "projectile": "glitch",
+        "model": "boss_ceo_3",
+        "weakPoints": [
+          {
+            "bone": "forearm_L",
+            "at": [
+              1.92,
+              2.94,
+              0.77
+            ],
+            "radius": 0.45
+          },
+          {
+            "bone": "forearm_R",
+            "at": [
+              -1.92,
+              2.94,
+              0.77
+            ],
+            "radius": 0.45
+          },
+          {
+            "bone": "head",
+            "at": [
+              0,
+              5.76,
+              0.7
+            ],
+            "radius": 0.5
+          }
+        ]
+      }
+    ],
+    "intro": {
+      "id": "Nusantara ini cuma versi beta.",
+      "en": "This Nusantara is only the beta build."
+    },
+    "defeat": {
+      "id": "Rollback... berhasil...",
+      "en": "Rollback... successful..."
+    }
+  }
+]

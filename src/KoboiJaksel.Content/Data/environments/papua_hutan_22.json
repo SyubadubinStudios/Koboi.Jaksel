@@ -1,0 +1,102 @@
+{
+  "id": "papua_hutan_22",
+  "layout": "open",
+  "sky": {
+    "top": "#123b34",
+    "horizon": "#6fae74",
+    "glow": "#e8ffb0",
+    "sun": [
+      0.35,
+      0.8,
+      -0.3
+    ],
+    "sunColor": "#eaffb8",
+    "sunPower": 2.2,
+    "ambient": 0.9
+  },
+  "fog": {
+    "color": "#3f7a5c",
+    "near": 12,
+    "far": 95
+  },
+  "ground": {
+    "type": "grass",
+    "color": "#2c5040",
+    "accent": "#5a6a48",
+    "wet": 0.5,
+    "width": 15
+  },
+  "shoulder": {
+    "color": "#264838",
+    "type": "grass"
+  },
+  "weather": "mist",
+  "cover": "mossy_rock",
+  "scatter": [
+    {
+      "kit": "jungle_tree",
+      "every": 6,
+      "offset": 15,
+      "jitter": 3,
+      "scale": [
+        1.3,
+        2.4
+      ]
+    },
+    {
+      "kit": "fern",
+      "every": 2.4,
+      "offset": 9.6,
+      "jitter": 1.6,
+      "scale": [
+        1,
+        1.8
+      ]
+    },
+    {
+      "kit": "mushroom",
+      "every": 6,
+      "offset": 10,
+      "jitter": 1.6,
+      "scale": [
+        1,
+        2.4
+      ]
+    },
+    {
+      "kit": "honai",
+      "every": 48,
+      "offset": 22
+    },
+    {
+      "kit": "mossy_rock",
+      "every": 10,
+      "offset": 12.5,
+      "jitter": 2.4
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "honai",
+      "at": 0.4,
+      "offset": [
+        -17,
+        0,
+        24
+      ],
+      "scale": 1.3
+    }
+  ],
+  "lamps": {
+    "color": "#a8ffd0",
+    "every": 18,
+    "offset": 9,
+    "height": 1.4,
+    "power": 7
+  },
+  "grade": {
+    "tint": "#e4fff0",
+    "contrast": 1.1,
+    "saturation": 1.12
+  }
+}

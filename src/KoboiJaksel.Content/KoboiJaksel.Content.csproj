@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><IsTrimmable>true</IsTrimmable></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../KoboiJaksel.Core/KoboiJaksel.Core.csproj" />
+    <EmbeddedResource Include="Data/**/*.json" LogicalName="$([System.String]::Copy('%(RecursiveDir)').Replace('\','/'))%(Filename)" />
+  </ItemGroup>
+</Project>

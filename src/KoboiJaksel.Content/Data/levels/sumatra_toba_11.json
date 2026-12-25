@@ -1,0 +1,227 @@
+{
+  "id": "sumatra_toba_11",
+  "number": 11,
+  "name": {
+    "id": "Danau Toba Mistis",
+    "en": "Mystic Lake Toba"
+  },
+  "chapter": 4,
+  "brief": {
+    "id": "Air danau naik tanpa hujan. Para nelayan mendengar napas dari bawah perahu mereka.",
+    "en": "The lake is rising without rain. Fishermen hear breathing beneath their boats."
+  },
+  "environment": "sumatra_toba_11",
+  "railPath": "sumatra_toba_11",
+  "difficulty": "hard",
+  "music": "jungle",
+  "horror": 0.4,
+  "collectible": {
+    "id": "kail_tua",
+    "name": {
+      "id": "Kail Tua",
+      "en": "Old Fish Hook"
+    },
+    "spawn": "left_far",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "living_fog",
+          "spawn": "ghost_left"
+        },
+        {
+          "type": "living_fog",
+          "spawn": "ghost_right"
+        },
+        {
+          "type": "living_fog",
+          "spawn": "right_mid",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "water_spirit",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "living_fog",
+          "spawn": "ghost_left"
+        },
+        {
+          "type": "living_fog",
+          "spawn": "ghost_center",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "wave_surge"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "living_fog",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "water_spirit",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "forest_spirit",
+          "spawn": "ghost_left",
+          "delay": 1.1
+        },
+        {
+          "type": "living_fog",
+          "spawn": "ghost_right",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "bonus",
+      "duration": 16,
+      "enemies": [
+        {
+          "type": "living_fog",
+          "spawn": "ghost_right"
+        },
+        {
+          "type": "water_spirit",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "water_spirit",
+          "spawn": "left_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "living_fog",
+          "spawn": "ghost_left",
+          "delay": 2.2
+        }
+      ],
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "ice_tea",
+          "spawn": "civ_right"
+        },
+        {
+          "type": "coin",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "coffee",
+          "spawn": "air_left"
+        }
+      ],
+      "props": [
+        {
+          "type": "atm",
+          "spawn": "center_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "left_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "right_far"
+        }
+      ]
+    },
+    {
+      "time": 29.96,
+      "type": "scare",
+      "event": "apparition"
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "forest_spirit",
+          "spawn": "ghost_right"
+        },
+        {
+          "type": "living_fog",
+          "spawn": "ghost_left"
+        },
+        {
+          "type": "living_fog",
+          "spawn": "left_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "water_spirit",
+          "spawn": "ghost_center",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 40.4,
+      "type": "duel",
+      "enemy": "living_fog",
+      "line": "duel"
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "living_fog",
+          "spawn": "ghost_right"
+        },
+        {
+          "type": "living_fog",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "living_fog",
+          "spawn": "ghost_left",
+          "delay": 1.1
+        },
+        {
+          "type": "living_fog",
+          "spawn": "left_mid",
+          "delay": 2.2
+        },
+        {
+          "type": "living_fog",
+          "spawn": "right_mid",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 54.8,
+      "type": "boss",
+      "bossId": "penjaga_danau_purba"
+    }
+  ]
+}

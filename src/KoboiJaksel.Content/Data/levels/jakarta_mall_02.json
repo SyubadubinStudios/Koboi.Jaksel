@@ -1,0 +1,302 @@
+{
+  "id": "jakarta_mall_02",
+  "number": 2,
+  "name": {
+    "id": "Mall Madness",
+    "en": "Mall Madness"
+  },
+  "chapter": 1,
+  "brief": {
+    "id": "Lantai dasar sampai food court dikuasai manekin. Mereka menawarkan diskon yang terlalu bagus untuk menjadi kenyataan.",
+    "en": "From the ground floor to the food court, the mannequins are in charge, and their discounts are far too good to be true."
+  },
+  "environment": "jakarta_mall_02",
+  "railPath": "jakarta_mall_02",
+  "difficulty": "normal",
+  "music": "jakarta",
+  "horror": 0.1,
+  "collectible": {
+    "id": "kupon_emas",
+    "name": {
+      "id": "Kupon Emas",
+      "en": "Golden Coupon"
+    },
+    "spawn": "right_far",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "mall"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "mannequin",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "mannequin",
+          "spawn": "right_near"
+        },
+        {
+          "type": "mannequin",
+          "spawn": "ground_left",
+          "delay": 1.1
+        },
+        {
+          "type": "mannequin",
+          "spawn": "ground_right",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "mannequin",
+          "spawn": "right_near"
+        },
+        {
+          "type": "mannequin",
+          "spawn": "center_near"
+        },
+        {
+          "type": "mannequin",
+          "spawn": "sidewalk_left",
+          "delay": 1.1
+        },
+        {
+          "type": "mannequin",
+          "spawn": "ground_left",
+          "delay": 2.2
+        }
+      ],
+      "civilians": [
+        {
+          "type": "creator",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "vendor",
+          "spawn": "civ_right"
+        }
+      ],
+      "line": "selfie"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "cleaning_robot",
+          "spawn": "car_left"
+        },
+        {
+          "type": "cleaning_robot",
+          "spawn": "car_right"
+        },
+        {
+          "type": "mannequin",
+          "spawn": "center_near",
+          "delay": 1.1
+        },
+        {
+          "type": "mannequin",
+          "spawn": "sidewalk_right",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "crate",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 22.76,
+      "type": "environment_event",
+      "event": "glitch"
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "mannequin",
+          "spawn": "ground_left"
+        },
+        {
+          "type": "cleaning_robot",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "mannequin",
+          "spawn": "center_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "cleaning_robot",
+          "spawn": "car_left",
+          "delay": 2.2
+        },
+        {
+          "type": "mascot",
+          "spawn": "roof_left",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "duel",
+      "enemy": "mannequin",
+      "line": "duel"
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "mascot",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "mannequin",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "mannequin",
+          "spawn": "right_near",
+          "delay": 1.1
+        },
+        {
+          "type": "mannequin",
+          "spawn": "left_near",
+          "delay": 2.2
+        },
+        {
+          "type": "mascot",
+          "spawn": "sidewalk_right",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "bonus",
+      "duration": 16,
+      "enemies": [
+        {
+          "type": "mannequin",
+          "spawn": "ground_left"
+        },
+        {
+          "type": "mannequin",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "mannequin",
+          "spawn": "right_near",
+          "delay": 1.1
+        },
+        {
+          "type": "mannequin",
+          "spawn": "sidewalk_left",
+          "delay": 2.2
+        }
+      ],
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "ice_tea",
+          "spawn": "civ_right"
+        },
+        {
+          "type": "coin",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "coffee",
+          "spawn": "air_left"
+        }
+      ],
+      "props": [
+        {
+          "type": "atm",
+          "spawn": "center_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "left_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "right_far"
+        }
+      ]
+    },
+    {
+      "time": 54.8,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "mascot",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "mannequin",
+          "spawn": "ground_left"
+        },
+        {
+          "type": "cleaning_robot",
+          "spawn": "right_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "mannequin",
+          "spawn": "left_near",
+          "delay": 2.2
+        },
+        {
+          "type": "mascot",
+          "spawn": "left_mid",
+          "delay": 3.3
+        },
+        {
+          "type": "mascot",
+          "spawn": "car_left",
+          "delay": 4.4
+        }
+      ]
+    },
+    {
+      "time": 62,
+      "type": "boss",
+      "bossId": "diskonator"
+    }
+  ]
+}

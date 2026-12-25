@@ -1,0 +1,68 @@
+@inherits ScreenBase
+@* Arcade cabinet: demo play behind a coin prompt, then name entry. 5 = coin, 1 = one player, 2 = two players, F2 = operator. *@
+<section class="cabinet" tabindex="-1" @ref="_root" @onkeydown="Key">
+  @if (_entry)
+  {
+    <div class="panel initials">
+      <h2>@T("Tulis namamu", "Enter your name")</h2>
+      <p class="big">@N(G.Stages.Sum(s => s.Score))</p>
+      <input maxlength="8" @bind="_name" @bind:event="oninput" @bind:after="Touch" aria-label="@T("Nama", "Name")" />
+      <button class="go" disabled="@(_name.Trim().Length == 0)" @onclick="Submit">@T("Simpan skor", "Save score")</button>
+    </div>
+  }
+  else
+  {
+    <div class="marquee">
+      <h1>Koboi Jaksel</h1>
+      <p class="coin">@(Op.FreePlay ? T("Tembak tombol untuk mulai", "Shoot a button to start") : Credits > 0 ? T($"Kredit {Credits}", $"Credits {Credits}") : T("Masukkan koin", "Insert coin"))</p>
+      <div class="row">
+        <button class="go" disabled="@(!CanPay(1))" @onclick="() => Start(1)">@T("1 pemain", "1 player")</button>
+        <button class="go" disabled="@(!CanPay(2))" @onclick="() => Start(2)">@T("2 pemain", "2 players")</button>
+        @if (!Op.FreePlay) { <button @onclick="Coin">@T("Masukkan koin", "Insert coin")</button> }
+      </div>
+    </div>
+    <ol class="top">@foreach (var r in _top) { <li><b>@r.Name</b><span>@N(r.Score)</span></li> }</ol>
+    <footer class="cab-foot"><button @onclick="() => G.Go(View.Operator)">@T("Operator", "Operator")</button><button class="back" @onclick="Leave">@T("Keluar mode ding-dong", "Leave cabinet mode")</button></footer>
+  }
+</section>
+@code {
+    private ElementReference _root;
+    private bool _entry;
+    private string _name = "";
+    private IReadOnlyList<ScoreEntry> _top = [];
+    private OperatorSettings Op => G.P.Settings.Operator;
+    private int Credits => G.Coins / Math.Max(1, Op.CoinsPerCredit);
+
+    protected override async Task OnInitializedAsync()
+    {
+        _entry = G.Plan is { Mode: GameMode.Cabinet } && G.Stages.Count > 0 && G.SubmittedBoard is null && G.Stages.Sum(s => s.Score) > 0;
+        _top = await G.TopAsync("cabinet", 8, false);
+        if (_entry) Touch(); else _ = G.AttractAsync();
+    }
+    protected override async Task OnAfterRenderAsync(bool firstRender) { if (firstRender) await _root.FocusAsync(); }
+
+    /// <summary>Name entry times out, so the demo comes back when the player walks away.</summary>
+    private async void Touch()
+    {
+        var turn = ++_touch;
+        await Task.Delay(TimeSpan.FromSeconds(Op.AttractAfterSeconds));
+        if (turn != _touch || !_entry || G.View != View.Cabinet) return;
+        if (_name.Trim().Length > 0) await Submit(); else { _entry = false; _ = G.AttractAsync(); }
+        Refresh();
+    }
+    private int _touch;
+
+    private bool CanPay(int players) => Op.FreePlay || Credits >= players;
+    private async Task Coin() { G.Coins++; await G.Bridge.SoundAsync("coin"); }
+    private async Task Start(int players)
+    {
+        if (!CanPay(players)) return;
+        if (!Op.FreePlay) G.Coins -= players * Op.CoinsPerCredit;
+        var cast = G.Content.Characters.OrderBy(_ => Random.Shared.Next()).Take(players).Select(PlayerSetup.Guest).ToArray();
+        await G.PlayAsync(RunPlanner.Cabinet(G.Content.Levels[Random.Shared.Next(4)], (uint)Random.Shared.Next()), cast);
+    }
+    private Task Key(KeyboardEventArgs e) => _entry ? Task.CompletedTask : e.Key switch { "5" => Coin(), "1" => Start(1), "2" => Start(2), "F2" => Service(), _ => Task.CompletedTask };
+    private Task Service() { G.Go(View.Operator); return Task.CompletedTask; }
+    private async Task Submit() { await G.SubmitAsync("cabinet", _name.Trim().ToUpperInvariant()); _entry = false; _top = await G.TopAsync("cabinet", 8, false); _ = G.AttractAsync(); }
+    private async Task Leave() { await G.QuitAsync(View.Menu); await G.Bridge.MusicAsync("menu"); }
+}

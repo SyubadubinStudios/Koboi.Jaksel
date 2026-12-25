@@ -1,0 +1,294 @@
+[
+  {
+    "id": "bang_jago",
+    "name": {
+      "id": "Bang Jago",
+      "en": "Bang Jago"
+    },
+    "class": "pistol",
+    "model": "bang_jago",
+    "sound": "pistol",
+    "element": "none",
+    "damage": 17,
+    "fireRate": 5.5,
+    "magazine": 12,
+    "reload": 1.2,
+    "spread": 0.004,
+    "pellets": 1,
+    "automatic": false,
+    "crit": 0.06,
+    "price": 0,
+    "description": {
+      "id": "Pistol seimbang. Andalan sejak hari pertama.",
+      "en": "Balanced sidearm. Reliable from day one."
+    }
+  },
+  {
+    "id": "santuy",
+    "name": {
+      "id": "Santuy",
+      "en": "Santuy"
+    },
+    "class": "pistol",
+    "model": "santuy",
+    "sound": "pistol",
+    "element": "none",
+    "damage": 13,
+    "fireRate": 6.5,
+    "magazine": 14,
+    "reload": 0.65,
+    "spread": 0.005,
+    "pellets": 1,
+    "automatic": false,
+    "crit": 0.06,
+    "price": 600,
+    "description": {
+      "id": "Isi ulang tercepat. Pelurunya santai, tangannya tidak.",
+      "en": "Fastest reload. Relaxed rounds, restless hands."
+    }
+  },
+  {
+    "id": "cabe_rawit",
+    "name": {
+      "id": "Cabe Rawit",
+      "en": "Cabe Rawit"
+    },
+    "class": "smg",
+    "model": "cabe_rawit",
+    "sound": "smg",
+    "element": "spicy",
+    "damage": 8.5,
+    "fireRate": 12,
+    "magazine": 36,
+    "reload": 1.6,
+    "spread": 0.017,
+    "pellets": 1,
+    "automatic": true,
+    "crit": 0.05,
+    "price": 1200,
+    "description": {
+      "id": "Kecil, pedas, tidak berhenti.",
+      "en": "Small, spicy, never stops."
+    }
+  },
+  {
+    "id": "ketoprak_blaster",
+    "name": {
+      "id": "Ketoprak Blaster",
+      "en": "Ketoprak Blaster"
+    },
+    "class": "shotgun",
+    "model": "ketoprak_blaster",
+    "sound": "shotgun",
+    "element": "none",
+    "damage": 9,
+    "fireRate": 1.4,
+    "magazine": 6,
+    "reload": 1.8,
+    "spread": 0.045,
+    "pellets": 8,
+    "automatic": false,
+    "crit": 0.05,
+    "price": 1500,
+    "description": {
+      "id": "Sebaran lebar. Bumbu kacang ke segala arah.",
+      "en": "Wide spread. Peanut sauce everywhere."
+    }
+  },
+  {
+    "id": "kopi_susu_magnum",
+    "name": {
+      "id": "Kopi Susu Magnum",
+      "en": "Kopi Susu Magnum"
+    },
+    "class": "revolver",
+    "model": "kopi_susu_magnum",
+    "sound": "revolver",
+    "element": "none",
+    "damage": 48,
+    "fireRate": 2.1,
+    "magazine": 6,
+    "reload": 1.6,
+    "spread": 0.002,
+    "pellets": 1,
+    "automatic": false,
+    "crit": 0.14,
+    "price": 2200,
+    "description": {
+      "id": "Satu tembakan, langsung melek.",
+      "en": "One shot and you are wide awake."
+    }
+  },
+  {
+    "id": "seblak_inferno",
+    "name": {
+      "id": "Seblak Inferno",
+      "en": "Seblak Inferno"
+    },
+    "class": "flamethrower",
+    "model": "seblak_inferno",
+    "sound": "flamethrower",
+    "element": "fire",
+    "damage": 5.5,
+    "fireRate": 16,
+    "magazine": 60,
+    "reload": 2.3,
+    "spread": 0.05,
+    "pellets": 1,
+    "automatic": true,
+    "crit": 0.02,
+    "price": 3200,
+    "description": {
+      "id": "Level pedas 30. Membakar perlahan.",
+      "en": "Spice level 30. Burns over time."
+    }
+  },
+  {
+    "id": "sate_lightning",
+    "name": {
+      "id": "Sate Lightning",
+      "en": "Sate Lightning"
+    },
+    "class": "rifle",
+    "model": "sate_lightning",
+    "sound": "rifle",
+    "element": "shock",
+    "damage": 22,
+    "fireRate": 3.2,
+    "magazine": 10,
+    "reload": 1.8,
+    "spread": 0.003,
+    "pellets": 1,
+    "automatic": false,
+    "crit": 0.06,
+    "price": 3800,
+    "description": {
+      "id": "Petir menusuk berantai, seperti sate.",
+      "en": "Lightning skewers target after target."
+    },
+    "chain": 3
+  },
+  {
+    "id": "keris_plasma",
+    "name": {
+      "id": "Keris Plasma",
+      "en": "Keris Plasma"
+    },
+    "class": "special",
+    "model": "keris_plasma",
+    "sound": "special",
+    "element": "spirit",
+    "damage": 30,
+    "fireRate": 3.2,
+    "magazine": 8,
+    "reload": 1.5,
+    "spread": 0.003,
+    "pellets": 1,
+    "automatic": false,
+    "crit": 0.1,
+    "price": 4500,
+    "description": {
+      "id": "Dua kali lipat terhadap makhluk halus.",
+      "en": "Double damage against spirits."
+    }
+  },
+  {
+    "id": "es_cendol_freeze",
+    "name": {
+      "id": "Es Cendol Freeze",
+      "en": "Es Cendol Freeze"
+    },
+    "class": "cryo",
+    "model": "es_cendol_freeze",
+    "sound": "cryo",
+    "element": "cryo",
+    "damage": 9,
+    "fireRate": 9,
+    "magazine": 30,
+    "reload": 1.9,
+    "spread": 0.012,
+    "pellets": 1,
+    "automatic": true,
+    "crit": 0.04,
+    "price": 4200,
+    "description": {
+      "id": "Membekukan. Cocok untuk cuaca Jakarta.",
+      "en": "Freezes targets. Made for Jakarta weather."
+    }
+  },
+  {
+    "id": "angkot_launcher",
+    "name": {
+      "id": "Angkot Launcher",
+      "en": "Angkot Launcher"
+    },
+    "class": "launcher",
+    "model": "angkot_launcher",
+    "sound": "launcher",
+    "element": "blast",
+    "damage": 72,
+    "fireRate": 0.95,
+    "magazine": 3,
+    "reload": 2.7,
+    "spread": 0.004,
+    "pellets": 1,
+    "automatic": false,
+    "crit": 0.05,
+    "price": 6000,
+    "description": {
+      "id": "Menembakkan angkot mini. Berhenti mendadak.",
+      "en": "Fires tiny minivans. They stop without warning."
+    },
+    "splash": 3.2
+  },
+  {
+    "id": "rendang_cannon",
+    "name": {
+      "id": "Rendang Cannon",
+      "en": "Rendang Cannon"
+    },
+    "class": "cannon",
+    "model": "rendang_cannon",
+    "sound": "cannon",
+    "element": "fire",
+    "damage": 125,
+    "fireRate": 0.75,
+    "magazine": 2,
+    "reload": 2.9,
+    "spread": 0.003,
+    "pellets": 1,
+    "automatic": false,
+    "crit": 0.08,
+    "price": 7500,
+    "description": {
+      "id": "Dimasak delapan jam, meledak sedetik.",
+      "en": "Slow-cooked for eight hours, gone in a second."
+    },
+    "splash": 2.6
+  },
+  {
+    "id": "sambal_nuklir",
+    "name": {
+      "id": "Sambal Nuklir",
+      "en": "Sambal Nuklir"
+    },
+    "class": "ultimate",
+    "model": "sambal_nuklir",
+    "sound": "ultimate",
+    "element": "spicy",
+    "damage": 420,
+    "fireRate": 0.5,
+    "magazine": 1,
+    "reload": 13,
+    "spread": 0,
+    "pellets": 1,
+    "automatic": false,
+    "crit": 0,
+    "price": 15000,
+    "description": {
+      "id": "Satu sendok untuk satu kecamatan.",
+      "en": "One spoonful per district."
+    },
+    "splash": 9
+  }
+]

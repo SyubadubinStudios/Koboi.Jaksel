@@ -1,0 +1,329 @@
+{
+  "id": "papua_pulau_24",
+  "number": 24,
+  "name": {
+    "id": "Pulau Misterius",
+    "en": "The Mysterious Island"
+  },
+  "chapter": 8,
+  "brief": {
+    "id": "GPS menunjukkan kamu berdiri di tengah laut. Kakimu berpendapat lain.",
+    "en": "GPS says you are standing in the open sea. Your feet disagree."
+  },
+  "environment": "papua_pulau_24",
+  "railPath": "papua_pulau_24",
+  "difficulty": "expert",
+  "music": "orchestra",
+  "horror": 0.1,
+  "collectible": {
+    "id": "peta_kosong",
+    "name": {
+      "id": "Peta Kosong",
+      "en": "Blank Map"
+    },
+    "spawn": "right_far",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "fantasy_beast",
+          "spawn": "left_near"
+        },
+        {
+          "type": "fantasy_beast",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "roof_left",
+          "delay": 1.1
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "roof_right",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "fantasy_beast",
+          "spawn": "ground_left"
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "roof_right"
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "roof_left",
+          "delay": 1.1
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "right_mid",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "statue_fall"
+    },
+    {
+      "time": 18.8,
+      "type": "branch",
+      "line": "branch",
+      "options": [
+        {
+          "id": "left",
+          "label": "left",
+          "rail": "papua_pulau_24_left"
+        },
+        {
+          "id": "right",
+          "label": "right",
+          "rail": "papua_pulau_24_right"
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "expedition_robot",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "plant_monster",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "center_far",
+          "delay": 1.1
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "left_far",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        },
+        {
+          "type": "crate",
+          "spawn": "sidewalk_left"
+        }
+      ],
+      "branch": "left"
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "fantasy_beast",
+          "spawn": "ground_right"
+        },
+        {
+          "type": "fantasy_beast",
+          "spawn": "ground_left"
+        },
+        {
+          "type": "fantasy_beast",
+          "spawn": "left_near",
+          "delay": 1.1
+        },
+        {
+          "type": "fantasy_beast",
+          "spawn": "center_near",
+          "delay": 2.2
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "center_far",
+          "delay": 3.3
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        },
+        {
+          "type": "crate",
+          "spawn": "sidewalk_left"
+        }
+      ],
+      "branch": "right",
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "coffee",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "plant_monster",
+          "spawn": "car_right"
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "fantasy_beast",
+          "spawn": "left_near",
+          "delay": 1.1
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "car_left",
+          "delay": 2.2
+        },
+        {
+          "type": "fantasy_beast",
+          "spawn": "ground_right",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 40.4,
+      "type": "bonus",
+      "duration": 16,
+      "enemies": [
+        {
+          "type": "fantasy_beast",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "roof_left"
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "roof_right",
+          "delay": 1.1
+        },
+        {
+          "type": "fantasy_beast",
+          "spawn": "ground_right",
+          "delay": 2.2
+        }
+      ],
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "ice_tea",
+          "spawn": "civ_right"
+        },
+        {
+          "type": "coin",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "coffee",
+          "spawn": "air_left"
+        }
+      ],
+      "props": [
+        {
+          "type": "atm",
+          "spawn": "center_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "left_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "right_far"
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "duel",
+      "enemy": "expedition_robot",
+      "line": "duel"
+    },
+    {
+      "time": 54.8,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "fantasy_beast",
+          "spawn": "ground_left"
+        },
+        {
+          "type": "fantasy_beast",
+          "spawn": "center_near"
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "car_left",
+          "delay": 1.1
+        },
+        {
+          "type": "expedition_robot",
+          "spawn": "roof_left",
+          "delay": 2.2
+        },
+        {
+          "type": "fantasy_beast",
+          "spawn": "right_near",
+          "delay": 3.3
+        },
+        {
+          "type": "plant_monster",
+          "spawn": "roof_right",
+          "delay": 4.4
+        }
+      ]
+    },
+    {
+      "time": 62,
+      "type": "boss",
+      "bossId": "penjaga_pulau_hilang"
+    }
+  ]
+}

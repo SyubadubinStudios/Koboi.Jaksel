@@ -1,0 +1,209 @@
+{
+  "id": "betawi_kuburan_05",
+  "number": 5,
+  "name": {
+    "id": "Kuburan Tua",
+    "en": "The Old Cemetery"
+  },
+  "chapter": 2,
+  "brief": {
+    "id": "Juru kunci mengundurkan diri lewat pesan singkat. Pesannya dikirim tiga hari setelah ia dimakamkan.",
+    "en": "The gravekeeper resigned by text message. It was sent three days after his burial."
+  },
+  "environment": "betawi_kuburan_05",
+  "railPath": "betawi_kuburan_05",
+  "difficulty": "hard",
+  "music": "gamelan",
+  "horror": 1,
+  "collectible": {
+    "id": "gantungan_pocong",
+    "name": {
+      "id": "Gantungan Pocong",
+      "en": "Pocong Keychain"
+    },
+    "spawn": "left_far",
+    "time": 30.8
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "horor"
+    },
+    {
+      "time": 1.5,
+      "type": "scare",
+      "event": "whisper"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "pocong",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "pocong",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "pocong",
+          "spawn": "left_mid",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "kuntilanak",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "pocong",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "tuyul",
+          "spawn": "ghost_left",
+          "delay": 1.1
+        },
+        {
+          "type": "pocong",
+          "spawn": "ground_right",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "scare",
+      "event": "apparition"
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "lightning"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "tuyul",
+          "spawn": "ghost_left"
+        },
+        {
+          "type": "tuyul",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "kuntilanak",
+          "spawn": "ghost_right",
+          "delay": 1.1
+        },
+        {
+          "type": "pocong",
+          "spawn": "left_mid",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "duel",
+      "enemy": "pocong",
+      "line": "duel"
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "pocong",
+          "spawn": "ghost_right"
+        },
+        {
+          "type": "tuyul",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "pocong",
+          "spawn": "right_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "pocong",
+          "spawn": "sidewalk_right",
+          "delay": 2.2
+        },
+        {
+          "type": "pocong",
+          "spawn": "ground_right",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 37.16,
+      "type": "scare",
+      "event": "false_end"
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "pocong",
+          "spawn": "right_near"
+        },
+        {
+          "type": "kuntilanak",
+          "spawn": "ghost_right"
+        },
+        {
+          "type": "kuntilanak",
+          "spawn": "ghost_left",
+          "delay": 1.1
+        },
+        {
+          "type": "pocong",
+          "spawn": "left_mid",
+          "delay": 2.2
+        },
+        {
+          "type": "pocong",
+          "spawn": "sidewalk_right",
+          "delay": 3.3
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "car_left"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        },
+        {
+          "type": "gerobak_bakso",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "boss",
+      "bossId": "pocong_sultan"
+    }
+  ]
+}

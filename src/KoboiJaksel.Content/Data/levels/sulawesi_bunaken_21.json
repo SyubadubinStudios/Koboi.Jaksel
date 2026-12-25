@@ -1,0 +1,241 @@
+{
+  "id": "sulawesi_bunaken_21",
+  "number": 21,
+  "name": {
+    "id": "Laut Bunaken",
+    "en": "Bunaken Sea"
+  },
+  "chapter": 7,
+  "brief": {
+    "id": "Helm selam pinjaman, oksigen pas-pasan. Terumbu karang sudah lama marah, dan kali ini ia berdiri.",
+    "en": "Borrowed helmet, barely enough oxygen. The reef has been angry for a long time, and now it is standing up."
+  },
+  "environment": "sulawesi_bunaken_21",
+  "railPath": "sulawesi_bunaken_21",
+  "difficulty": "expert",
+  "music": "sea",
+  "horror": 0.2,
+  "collectible": {
+    "id": "mutiara_hitam",
+    "name": {
+      "id": "Mutiara Hitam",
+      "en": "Black Pearl"
+    },
+    "spawn": "left_far",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "laut"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "sea_drone",
+          "spawn": "air_left"
+        },
+        {
+          "type": "sea_drone",
+          "spawn": "air_right"
+        },
+        {
+          "type": "sea_drone",
+          "spawn": "air_center",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "coral_monster",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "coral_monster",
+          "spawn": "center_far"
+        },
+        {
+          "type": "coral_monster",
+          "spawn": "car_right",
+          "delay": 1.1
+        },
+        {
+          "type": "sea_drone",
+          "spawn": "air_left",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "wave_surge"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "sea_drone",
+          "spawn": "air_center"
+        },
+        {
+          "type": "water_spirit",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "water_spirit",
+          "spawn": "ghost_left",
+          "delay": 1.1
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "gerobak_bakso",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "water_spirit",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "sea_drone",
+          "spawn": "air_right"
+        },
+        {
+          "type": "coral_monster",
+          "spawn": "center_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "sea_drone",
+          "spawn": "air_left",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "bonus",
+      "duration": 16,
+      "enemies": [
+        {
+          "type": "sea_drone",
+          "spawn": "air_right"
+        },
+        {
+          "type": "sea_drone",
+          "spawn": "air_left"
+        },
+        {
+          "type": "sea_drone",
+          "spawn": "air_center",
+          "delay": 1.1
+        },
+        {
+          "type": "coral_monster",
+          "spawn": "center_far",
+          "delay": 2.2
+        }
+      ],
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "ice_tea",
+          "spawn": "civ_right"
+        },
+        {
+          "type": "coin",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "coffee",
+          "spawn": "air_left"
+        }
+      ],
+      "props": [
+        {
+          "type": "atm",
+          "spawn": "center_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "left_far"
+        },
+        {
+          "type": "glass",
+          "spawn": "right_far"
+        }
+      ]
+    },
+    {
+      "time": 40.4,
+      "type": "duel",
+      "enemy": "sea_drone",
+      "line": "duel"
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "sea_drone",
+          "spawn": "air_right"
+        },
+        {
+          "type": "water_spirit",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "sea_drone",
+          "spawn": "air_center",
+          "delay": 1.1
+        },
+        {
+          "type": "water_spirit",
+          "spawn": "ghost_left",
+          "delay": 2.2
+        },
+        {
+          "type": "sea_drone",
+          "spawn": "air_left",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 54.8,
+      "type": "boss",
+      "bossId": "leviathan_karang"
+    }
+  ]
+}

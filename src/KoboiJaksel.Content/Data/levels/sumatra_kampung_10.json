@@ -1,0 +1,199 @@
+{
+  "id": "sumatra_kampung_10",
+  "number": 10,
+  "name": {
+    "id": "Kampung Begu Ganjang",
+    "en": "Village of the Begu Ganjang"
+  },
+  "chapter": 4,
+  "brief": {
+    "id": "Warga bilang jangan menatap ke atas. Semakin tinggi matamu memandang, semakin tinggi ia menjadi.",
+    "en": "The villagers say never look up. The higher your gaze climbs, the taller it becomes."
+  },
+  "environment": "sumatra_kampung_10",
+  "railPath": "sumatra_kampung_10",
+  "difficulty": "hard",
+  "music": "jungle",
+  "horror": 0.8,
+  "collectible": {
+    "id": "ulos_mini",
+    "name": {
+      "id": "Ulos Mini",
+      "en": "Miniature Ulos"
+    },
+    "spawn": "roof_left",
+    "time": 30.8
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "hutan"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "forest_spirit",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "begu_ganjang",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "begu_ganjang",
+          "spawn": "ghost_left",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 8.36,
+      "type": "scare",
+      "event": "apparition"
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "begu_ganjang",
+          "spawn": "ghost_left"
+        },
+        {
+          "type": "forest_spirit",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "begu_ganjang",
+          "spawn": "ghost_center",
+          "delay": 1.1
+        },
+        {
+          "type": "living_root",
+          "spawn": "car_left",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "living_root",
+          "spawn": "car_left"
+        },
+        {
+          "type": "forest_spirit",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "forest_spirit",
+          "spawn": "ghost_right",
+          "delay": 1.1
+        },
+        {
+          "type": "forest_spirit",
+          "spawn": "ghost_center",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "car_left"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "crate",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "forest_spirit",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "living_root",
+          "spawn": "car_right"
+        },
+        {
+          "type": "forest_spirit",
+          "spawn": "ghost_left",
+          "delay": 1.1
+        },
+        {
+          "type": "forest_spirit",
+          "spawn": "left_mid",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 29.96,
+      "type": "environment_event",
+      "event": "quake"
+    },
+    {
+      "time": 33.2,
+      "type": "duel",
+      "enemy": "forest_spirit",
+      "line": "duel"
+    },
+    {
+      "time": 37.16,
+      "type": "scare",
+      "event": "whisper"
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "forest_spirit",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "begu_ganjang",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "living_root",
+          "spawn": "car_left",
+          "delay": 1.1
+        },
+        {
+          "type": "forest_spirit",
+          "spawn": "ghost_left",
+          "delay": 2.2
+        },
+        {
+          "type": "forest_spirit",
+          "spawn": "ghost_right",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "boss",
+      "bossId": "begu_ganjang_agung"
+    }
+  ]
+}

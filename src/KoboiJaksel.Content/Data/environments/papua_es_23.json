@@ -1,0 +1,102 @@
+{
+  "id": "papua_es_23",
+  "layout": "open",
+  "sky": {
+    "top": "#5b8fc0",
+    "horizon": "#cfe4f2",
+    "glow": "#ffffff",
+    "sun": [
+      -0.5,
+      0.5,
+      -0.5
+    ],
+    "sunColor": "#fff2e0",
+    "sunPower": 3.4,
+    "ambient": 0.95
+  },
+  "fog": {
+    "color": "#a9c6dc",
+    "near": 26,
+    "far": 190
+  },
+  "ground": {
+    "type": "snow",
+    "color": "#c3d4e2",
+    "accent": "#a8cfe8",
+    "wet": 0.35,
+    "width": 16
+  },
+  "shoulder": {
+    "color": "#ccdae6",
+    "type": "snow"
+  },
+  "weather": "snow",
+  "cover": "ice_rock",
+  "scatter": [
+    {
+      "kit": "ice_spike",
+      "every": 7,
+      "offset": 12.5,
+      "jitter": 2.5,
+      "scale": [
+        0.7,
+        2
+      ]
+    },
+    {
+      "kit": "ice_rock",
+      "every": 9,
+      "offset": 11,
+      "jitter": 2,
+      "scale": [
+        0.7,
+        1.7
+      ]
+    },
+    {
+      "kit": "rock",
+      "every": 14,
+      "offset": 17,
+      "jitter": 4,
+      "scale": [
+        1,
+        2.6
+      ]
+    },
+    {
+      "kit": "hill",
+      "every": 38,
+      "offset": 66,
+      "jitter": 14,
+      "scale": [
+        1.2,
+        2.3
+      ],
+      "tint": "#f0f6fb"
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "ice_spike",
+      "at": 0.97,
+      "offset": [
+        -14,
+        0,
+        32
+      ],
+      "scale": 4
+    }
+  ],
+  "lamps": {
+    "color": "#bfe8ff",
+    "every": 24,
+    "offset": 9,
+    "height": 1.6,
+    "power": 5
+  },
+  "grade": {
+    "tint": "#eef6ff",
+    "contrast": 1.06,
+    "saturation": 1.04
+  }
+}

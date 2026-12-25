@@ -1,0 +1,8 @@
+{
+  "name": "koboi-jaksel-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "^1.66.1", "@types/node": "^24.19.5" }
+}

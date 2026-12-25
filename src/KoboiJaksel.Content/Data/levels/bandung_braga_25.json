@@ -1,0 +1,314 @@
+{
+  "id": "bandung_braga_25",
+  "number": 25,
+  "name": {
+    "id": "Bandung Cyber Chaos",
+    "en": "Bandung Cyber Chaos"
+  },
+  "chapter": 9,
+  "brief": {
+    "id": "Angkot di Braga berhenti ngetem dan mulai berdiri. Tarifnya tetap, pintunya sekarang jadi tinju.",
+    "en": "The minivans on Braga stopped idling and started standing up. Same fare, but the doors are now fists."
+  },
+  "environment": "bandung_braga_25",
+  "railPath": "bandung_braga_25",
+  "difficulty": "expert",
+  "music": "jakarta",
+  "horror": 0,
+  "collectible": {
+    "id": "stiker_angkot",
+    "name": {
+      "id": "Stiker Angkot",
+      "en": "Angkot Sticker"
+    },
+    "spawn": "right_far",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "elite_robot",
+          "spawn": "right_far"
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "roof_right"
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "center_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "sidewalk_right",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "elite_robot",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_center"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_left",
+          "delay": 1.1
+        },
+        {
+          "type": "drone",
+          "spawn": "air_right",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "telolet_bus",
+          "spawn": "center_far"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        }
+      ],
+      "line": "telolet"
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "bus_crash"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "drone",
+          "spawn": "air_center"
+        },
+        {
+          "type": "drone",
+          "spawn": "air_left"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "roof_left",
+          "delay": 1.1
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "left_near",
+          "delay": 2.2
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "center_near",
+          "delay": 3.3
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "car_left"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "gerobak_bakso",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "port_robot",
+          "spawn": "sidewalk_right"
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "right_near"
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "left_near",
+          "delay": 1.1
+        },
+        {
+          "type": "drone",
+          "spawn": "air_right",
+          "delay": 2.2
+        }
+      ],
+      "civilians": [
+        {
+          "type": "tourist",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "creator",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "branch",
+      "line": "branch",
+      "options": [
+        {
+          "id": "left",
+          "label": "left",
+          "rail": "bandung_braga_25_left"
+        },
+        {
+          "id": "right",
+          "label": "right",
+          "rail": "bandung_braga_25_right"
+        }
+      ]
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "rogue_motor",
+          "spawn": "left_near"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "car_right"
+        },
+        {
+          "type": "port_robot",
+          "spawn": "sidewalk_left",
+          "delay": 1.1
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "sidewalk_right",
+          "delay": 2.2
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "roof_right",
+          "delay": 3.3
+        }
+      ],
+      "branch": "left"
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "rogue_motor",
+          "spawn": "center_near"
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "left_near"
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "right_near",
+          "delay": 1.1
+        },
+        {
+          "type": "port_robot",
+          "spawn": "car_left",
+          "delay": 2.2
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "sidewalk_right",
+          "delay": 3.3
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "car_right",
+          "delay": 4.4
+        }
+      ],
+      "branch": "right",
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "coffee",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 47.6,
+      "type": "duel",
+      "enemy": "rogue_motor",
+      "line": "duel"
+    },
+    {
+      "time": 54.8,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "rogue_motor",
+          "spawn": "center_mid"
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "left_far"
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "ground_right",
+          "delay": 1.1
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "right_near",
+          "delay": 2.2
+        },
+        {
+          "type": "drone",
+          "spawn": "air_center",
+          "delay": 3.3
+        },
+        {
+          "type": "rogue_motor",
+          "spawn": "left_near",
+          "delay": 4.4
+        }
+      ]
+    },
+    {
+      "time": 62,
+      "type": "boss",
+      "bossId": "robot_angkot"
+    }
+  ]
+}

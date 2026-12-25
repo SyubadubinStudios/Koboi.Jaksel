@@ -1,0 +1,915 @@
+[
+  {
+    "id": "street_thug",
+    "name": {
+      "id": "Preman Jalanan",
+      "en": "Street Thug"
+    },
+    "model": "thug",
+    "rig": "humanoid",
+    "archetype": "grunt",
+    "kind": "human",
+    "attack": "gun",
+    "hp": 30,
+    "speed": 2.2,
+    "damage": 9,
+    "height": 1.75,
+    "score": 100,
+    "armed": true
+  },
+  {
+    "id": "clown",
+    "name": {
+      "id": "Badut Lampu Merah",
+      "en": "Red-Light Clown"
+    },
+    "model": "clown",
+    "rig": "humanoid",
+    "archetype": "trickster",
+    "kind": "human",
+    "attack": "throw",
+    "hp": 34,
+    "speed": 2.4,
+    "damage": 9,
+    "height": 1.8,
+    "score": 130,
+    "projectile": "ball"
+  },
+  {
+    "id": "drone",
+    "name": {
+      "id": "Drone Pengintai",
+      "en": "Spy Drone"
+    },
+    "model": "drone",
+    "rig": "humanoid",
+    "archetype": "flyer",
+    "kind": "machine",
+    "attack": "gun",
+    "hp": 22,
+    "speed": 3,
+    "damage": 7,
+    "height": 0.9,
+    "score": 120,
+    "hover": 2.4,
+    "projectile": "bolt"
+  },
+  {
+    "id": "rogue_motor",
+    "name": {
+      "id": "Ojek Glitch",
+      "en": "Glitch Ojek"
+    },
+    "model": "rogue_motor",
+    "rig": "quad",
+    "archetype": "rusher",
+    "kind": "machine",
+    "attack": "melee",
+    "hp": 44,
+    "speed": 4.4,
+    "damage": 13,
+    "height": 1.3,
+    "score": 160
+  },
+  {
+    "id": "mannequin",
+    "name": {
+      "id": "Manekin Hidup",
+      "en": "Living Mannequin"
+    },
+    "model": "mannequin",
+    "rig": "humanoid",
+    "archetype": "rusher",
+    "kind": "construct",
+    "attack": "melee",
+    "hp": 32,
+    "speed": 2.3,
+    "damage": 11,
+    "height": 1.8,
+    "score": 110
+  },
+  {
+    "id": "cleaning_robot",
+    "name": {
+      "id": "Robot Cleaning",
+      "en": "Cleaning Robot"
+    },
+    "model": "cleaning_robot",
+    "rig": "humanoid",
+    "archetype": "tank",
+    "kind": "machine",
+    "attack": "throw",
+    "hp": 85,
+    "speed": 1.3,
+    "damage": 12,
+    "height": 1.5,
+    "score": 180,
+    "projectile": "bubble"
+  },
+  {
+    "id": "mascot",
+    "name": {
+      "id": "Maskot Promo",
+      "en": "Promo Mascot"
+    },
+    "model": "mascot",
+    "rig": "humanoid",
+    "archetype": "trickster",
+    "kind": "construct",
+    "attack": "throw",
+    "hp": 48,
+    "speed": 1.9,
+    "damage": 10,
+    "height": 2,
+    "score": 140,
+    "projectile": "snack"
+  },
+  {
+    "id": "possessed_atm",
+    "name": {
+      "id": "ATM Kesurupan",
+      "en": "Possessed ATM"
+    },
+    "model": "atm",
+    "rig": "humanoid",
+    "archetype": "tank",
+    "kind": "machine",
+    "attack": "throw",
+    "hp": 95,
+    "speed": 1,
+    "damage": 12,
+    "height": 1.9,
+    "score": 200,
+    "projectile": "coin"
+  },
+  {
+    "id": "freezer_ghost",
+    "name": {
+      "id": "Hantu Freezer",
+      "en": "Freezer Ghost"
+    },
+    "model": "freezer_ghost",
+    "rig": "humanoid",
+    "archetype": "teleporter",
+    "kind": "spirit",
+    "attack": "curse",
+    "hp": 40,
+    "speed": 2.4,
+    "damage": 11,
+    "height": 1.7,
+    "score": 170,
+    "hover": 0.3
+  },
+  {
+    "id": "haunted_doll",
+    "name": {
+      "id": "Boneka Berhantu",
+      "en": "Haunted Doll"
+    },
+    "model": "doll",
+    "rig": "humanoid",
+    "archetype": "rusher",
+    "kind": "spirit",
+    "attack": "melee",
+    "hp": 22,
+    "speed": 3,
+    "damage": 9,
+    "height": 0.95,
+    "score": 130
+  },
+  {
+    "id": "pocong",
+    "name": {
+      "id": "Pocong",
+      "en": "Pocong"
+    },
+    "model": "pocong",
+    "rig": "humanoid",
+    "archetype": "rusher",
+    "kind": "spirit",
+    "attack": "melee",
+    "hp": 40,
+    "speed": 2.1,
+    "damage": 13,
+    "height": 1.8,
+    "score": 150
+  },
+  {
+    "id": "kuntilanak",
+    "name": {
+      "id": "Kuntilanak",
+      "en": "Kuntilanak"
+    },
+    "model": "kuntilanak",
+    "rig": "humanoid",
+    "archetype": "teleporter",
+    "kind": "spirit",
+    "attack": "curse",
+    "hp": 42,
+    "speed": 2.8,
+    "damage": 12,
+    "height": 1.8,
+    "score": 190,
+    "hover": 0.7
+  },
+  {
+    "id": "tuyul",
+    "name": {
+      "id": "Tuyul",
+      "en": "Tuyul"
+    },
+    "model": "tuyul",
+    "rig": "humanoid",
+    "archetype": "flanker",
+    "kind": "spirit",
+    "attack": "steal",
+    "hp": 18,
+    "speed": 4.2,
+    "damage": 5,
+    "height": 0.9,
+    "score": 180
+  },
+  {
+    "id": "ondel_ondel",
+    "name": {
+      "id": "Ondel-Ondel Kesurupan",
+      "en": "Possessed Ondel-Ondel"
+    },
+    "model": "ondel",
+    "rig": "humanoid",
+    "archetype": "tank",
+    "kind": "construct",
+    "attack": "melee",
+    "hp": 110,
+    "speed": 1.6,
+    "damage": 15,
+    "height": 2.7,
+    "score": 240
+  },
+  {
+    "id": "mask_spirit",
+    "name": {
+      "id": "Roh Topeng",
+      "en": "Mask Spirit"
+    },
+    "model": "mask",
+    "rig": "humanoid",
+    "archetype": "flyer",
+    "kind": "spirit",
+    "attack": "throw",
+    "hp": 30,
+    "speed": 3,
+    "damage": 9,
+    "height": 1,
+    "score": 150,
+    "hover": 2,
+    "minion": "fire_spirit"
+  },
+  {
+    "id": "mud_creature",
+    "name": {
+      "id": "Lumpur Hidup",
+      "en": "Living Mud"
+    },
+    "model": "mud",
+    "rig": "humanoid",
+    "archetype": "tank",
+    "kind": "construct",
+    "attack": "throw",
+    "hp": 90,
+    "speed": 1.2,
+    "damage": 11,
+    "height": 1.7,
+    "score": 170,
+    "projectile": "mud"
+  },
+  {
+    "id": "mutant_rat",
+    "name": {
+      "id": "Tikus Mutan",
+      "en": "Mutant Rat"
+    },
+    "model": "rat",
+    "rig": "quad",
+    "archetype": "rusher",
+    "kind": "beast",
+    "attack": "melee",
+    "hp": 22,
+    "speed": 3.8,
+    "damage": 8,
+    "height": 0.8,
+    "score": 110
+  },
+  {
+    "id": "shadow",
+    "name": {
+      "id": "Bayangan Malam",
+      "en": "Night Shadow"
+    },
+    "model": "shadow",
+    "rig": "humanoid",
+    "archetype": "teleporter",
+    "kind": "spirit",
+    "attack": "curse",
+    "hp": 34,
+    "speed": 2.8,
+    "damage": 10,
+    "height": 1.85,
+    "score": 160
+  },
+  {
+    "id": "living_book",
+    "name": {
+      "id": "Buku Hidup",
+      "en": "Living Book"
+    },
+    "model": "book",
+    "rig": "humanoid",
+    "archetype": "flyer",
+    "kind": "construct",
+    "attack": "throw",
+    "hp": 20,
+    "speed": 3,
+    "damage": 7,
+    "height": 0.8,
+    "score": 110,
+    "hover": 1.9,
+    "projectile": "page"
+  },
+  {
+    "id": "wayang",
+    "name": {
+      "id": "Wayang Hidup",
+      "en": "Living Wayang"
+    },
+    "model": "wayang",
+    "rig": "humanoid",
+    "archetype": "sniper",
+    "kind": "spirit",
+    "attack": "throw",
+    "hp": 38,
+    "speed": 1.8,
+    "damage": 12,
+    "height": 1.9,
+    "score": 180,
+    "projectile": "arrow"
+  },
+  {
+    "id": "keris_spirit",
+    "name": {
+      "id": "Roh Keris",
+      "en": "Keris Spirit"
+    },
+    "model": "keris",
+    "rig": "humanoid",
+    "archetype": "flyer",
+    "kind": "spirit",
+    "attack": "melee",
+    "hp": 28,
+    "speed": 3.6,
+    "damage": 13,
+    "height": 1.1,
+    "score": 170,
+    "hover": 1.7
+  },
+  {
+    "id": "begu_ganjang",
+    "name": {
+      "id": "Begu Ganjang",
+      "en": "Begu Ganjang"
+    },
+    "model": "begu",
+    "rig": "humanoid",
+    "archetype": "tank",
+    "kind": "spirit",
+    "attack": "melee",
+    "hp": 115,
+    "speed": 1.7,
+    "damage": 16,
+    "height": 3.1,
+    "score": 260
+  },
+  {
+    "id": "forest_spirit",
+    "name": {
+      "id": "Roh Hutan",
+      "en": "Forest Spirit"
+    },
+    "model": "forest_spirit",
+    "rig": "humanoid",
+    "archetype": "teleporter",
+    "kind": "spirit",
+    "attack": "throw",
+    "hp": 42,
+    "speed": 2.4,
+    "damage": 10,
+    "height": 1.7,
+    "score": 170,
+    "hover": 0.4,
+    "projectile": "leaf"
+  },
+  {
+    "id": "water_spirit",
+    "name": {
+      "id": "Roh Air",
+      "en": "Water Spirit"
+    },
+    "model": "water_spirit",
+    "rig": "humanoid",
+    "archetype": "summoner",
+    "kind": "spirit",
+    "attack": "summon",
+    "hp": 58,
+    "speed": 2,
+    "damage": 9,
+    "height": 1.8,
+    "score": 210,
+    "hover": 0.2,
+    "projectile": "splash",
+    "minion": "living_fog"
+  },
+  {
+    "id": "living_fog",
+    "name": {
+      "id": "Kabut Hidup",
+      "en": "Living Fog"
+    },
+    "model": "fog",
+    "rig": "humanoid",
+    "archetype": "teleporter",
+    "kind": "spirit",
+    "attack": "curse",
+    "hp": 26,
+    "speed": 2.8,
+    "damage": 9,
+    "height": 1.6,
+    "score": 140,
+    "hover": 0.6
+  },
+  {
+    "id": "living_root",
+    "name": {
+      "id": "Akar Hidup",
+      "en": "Living Root"
+    },
+    "model": "root",
+    "rig": "humanoid",
+    "archetype": "grunt",
+    "kind": "beast",
+    "attack": "melee",
+    "hp": 52,
+    "speed": 1.7,
+    "damage": 12,
+    "height": 1.6,
+    "score": 140
+  },
+  {
+    "id": "shadow_tiger",
+    "name": {
+      "id": "Bayangan Harimau",
+      "en": "Shadow Tiger"
+    },
+    "model": "tiger",
+    "rig": "quad",
+    "archetype": "rusher",
+    "kind": "spirit",
+    "attack": "melee",
+    "hp": 58,
+    "speed": 4.6,
+    "damage": 15,
+    "height": 1.2,
+    "score": 220
+  },
+  {
+    "id": "ghost_pirate",
+    "name": {
+      "id": "Bajak Laut Gaib",
+      "en": "Ghost Pirate"
+    },
+    "model": "pirate",
+    "rig": "humanoid",
+    "archetype": "grunt",
+    "kind": "spirit",
+    "attack": "gun",
+    "hp": 42,
+    "speed": 2.1,
+    "damage": 11,
+    "height": 1.8,
+    "score": 150,
+    "armed": true
+  },
+  {
+    "id": "sand_monster",
+    "name": {
+      "id": "Monster Pasir",
+      "en": "Sand Monster"
+    },
+    "model": "sand",
+    "rig": "humanoid",
+    "archetype": "tank",
+    "kind": "construct",
+    "attack": "throw",
+    "hp": 92,
+    "speed": 1.3,
+    "damage": 12,
+    "height": 2,
+    "score": 180,
+    "projectile": "sand"
+  },
+  {
+    "id": "leak",
+    "name": {
+      "id": "Leak",
+      "en": "Leak"
+    },
+    "model": "leak",
+    "rig": "humanoid",
+    "archetype": "flyer",
+    "kind": "spirit",
+    "attack": "throw",
+    "hp": 44,
+    "speed": 3.2,
+    "damage": 12,
+    "height": 1.2,
+    "score": 210,
+    "hover": 1.9,
+    "projectile": "fire"
+  },
+  {
+    "id": "fire_spirit",
+    "name": {
+      "id": "Roh Api",
+      "en": "Fire Spirit"
+    },
+    "model": "fire_spirit",
+    "rig": "humanoid",
+    "archetype": "flyer",
+    "kind": "spirit",
+    "attack": "throw",
+    "hp": 34,
+    "speed": 3,
+    "damage": 11,
+    "height": 1.4,
+    "score": 170,
+    "hover": 1.2,
+    "projectile": "fire"
+  },
+  {
+    "id": "stone_golem",
+    "name": {
+      "id": "Golem Batu",
+      "en": "Stone Golem"
+    },
+    "model": "golem",
+    "rig": "humanoid",
+    "archetype": "tank",
+    "kind": "construct",
+    "attack": "throw",
+    "hp": 130,
+    "speed": 1.1,
+    "damage": 15,
+    "height": 2.4,
+    "score": 240,
+    "projectile": "rock"
+  },
+  {
+    "id": "dimension_entity",
+    "name": {
+      "id": "Entitas Dimensi",
+      "en": "Dimensional Entity"
+    },
+    "model": "entity",
+    "rig": "humanoid",
+    "archetype": "teleporter",
+    "kind": "spirit",
+    "attack": "beam",
+    "hp": 52,
+    "speed": 2.6,
+    "damage": 12,
+    "height": 1.9,
+    "score": 220,
+    "hover": 0.5
+  },
+  {
+    "id": "poacher_drone",
+    "name": {
+      "id": "Drone Pemburu Liar",
+      "en": "Poacher Drone"
+    },
+    "model": "poacher_drone",
+    "rig": "humanoid",
+    "archetype": "flyer",
+    "kind": "machine",
+    "attack": "gun",
+    "hp": 34,
+    "speed": 3.3,
+    "damage": 9,
+    "height": 1,
+    "score": 150,
+    "hover": 2.5,
+    "projectile": "bolt"
+  },
+  {
+    "id": "mech_croc",
+    "name": {
+      "id": "Buaya Mekanis",
+      "en": "Mech Crocodile"
+    },
+    "model": "croc",
+    "rig": "quad",
+    "archetype": "tank",
+    "kind": "machine",
+    "attack": "melee",
+    "hp": 120,
+    "speed": 3,
+    "damage": 16,
+    "height": 0.9,
+    "score": 230
+  },
+  {
+    "id": "swamp_monster",
+    "name": {
+      "id": "Monster Rawa",
+      "en": "Swamp Monster"
+    },
+    "model": "swamp",
+    "rig": "humanoid",
+    "archetype": "rusher",
+    "kind": "beast",
+    "attack": "melee",
+    "hp": 64,
+    "speed": 2.2,
+    "damage": 13,
+    "height": 1.9,
+    "score": 170
+  },
+  {
+    "id": "mining_robot",
+    "name": {
+      "id": "Robot Tambang",
+      "en": "Mining Robot"
+    },
+    "model": "mining_robot",
+    "rig": "humanoid",
+    "archetype": "tank",
+    "kind": "machine",
+    "attack": "throw",
+    "hp": 120,
+    "speed": 1.2,
+    "damage": 14,
+    "height": 2.1,
+    "score": 220,
+    "projectile": "rock"
+  },
+  {
+    "id": "drill_machine",
+    "name": {
+      "id": "Mesin Pengebor",
+      "en": "Drill Machine"
+    },
+    "model": "drill",
+    "rig": "humanoid",
+    "archetype": "rusher",
+    "kind": "machine",
+    "attack": "melee",
+    "hp": 78,
+    "speed": 2.4,
+    "damage": 16,
+    "height": 1.6,
+    "score": 200
+  },
+  {
+    "id": "port_robot",
+    "name": {
+      "id": "Robot Pelabuhan",
+      "en": "Dock Robot"
+    },
+    "model": "port_robot",
+    "rig": "humanoid",
+    "archetype": "grunt",
+    "kind": "machine",
+    "attack": "gun",
+    "hp": 68,
+    "speed": 1.7,
+    "damage": 11,
+    "height": 2,
+    "score": 180,
+    "armed": true
+  },
+  {
+    "id": "wood_statue",
+    "name": {
+      "id": "Patung Kayu Hidup",
+      "en": "Living Wood Statue"
+    },
+    "model": "wood_statue",
+    "rig": "humanoid",
+    "archetype": "grunt",
+    "kind": "construct",
+    "attack": "throw",
+    "hp": 62,
+    "speed": 1.6,
+    "damage": 11,
+    "height": 1.7,
+    "score": 160,
+    "projectile": "splinter"
+  },
+  {
+    "id": "sea_drone",
+    "name": {
+      "id": "Drone Laut",
+      "en": "Sea Drone"
+    },
+    "model": "sea_drone",
+    "rig": "humanoid",
+    "archetype": "flyer",
+    "kind": "machine",
+    "attack": "gun",
+    "hp": 38,
+    "speed": 3.2,
+    "damage": 10,
+    "height": 1,
+    "score": 160,
+    "hover": 2,
+    "projectile": "bolt"
+  },
+  {
+    "id": "coral_monster",
+    "name": {
+      "id": "Monster Karang",
+      "en": "Coral Monster"
+    },
+    "model": "coral",
+    "rig": "humanoid",
+    "archetype": "tank",
+    "kind": "construct",
+    "attack": "throw",
+    "hp": 105,
+    "speed": 1.2,
+    "damage": 14,
+    "height": 2,
+    "score": 210,
+    "projectile": "coral"
+  },
+  {
+    "id": "hunter_robot",
+    "name": {
+      "id": "Robot Pemburu",
+      "en": "Hunter Robot"
+    },
+    "model": "hunter_robot",
+    "rig": "humanoid",
+    "archetype": "sniper",
+    "kind": "machine",
+    "attack": "gun",
+    "hp": 62,
+    "speed": 2,
+    "damage": 15,
+    "height": 1.9,
+    "score": 230,
+    "armed": true
+  },
+  {
+    "id": "plant_monster",
+    "name": {
+      "id": "Tumbuhan Monster",
+      "en": "Monster Plant"
+    },
+    "model": "plant",
+    "rig": "humanoid",
+    "archetype": "sniper",
+    "kind": "beast",
+    "attack": "throw",
+    "hp": 66,
+    "speed": 0.8,
+    "damage": 12,
+    "height": 1.9,
+    "score": 180,
+    "projectile": "spore"
+  },
+  {
+    "id": "ice_golem",
+    "name": {
+      "id": "Golem Es",
+      "en": "Ice Golem"
+    },
+    "model": "ice_golem",
+    "rig": "humanoid",
+    "archetype": "tank",
+    "kind": "construct",
+    "attack": "throw",
+    "hp": 135,
+    "speed": 1.1,
+    "damage": 15,
+    "height": 2.4,
+    "score": 250,
+    "projectile": "ice"
+  },
+  {
+    "id": "storm_spirit",
+    "name": {
+      "id": "Roh Badai",
+      "en": "Storm Spirit"
+    },
+    "model": "storm",
+    "rig": "humanoid",
+    "archetype": "flyer",
+    "kind": "spirit",
+    "attack": "beam",
+    "hp": 48,
+    "speed": 3.4,
+    "damage": 13,
+    "height": 1.6,
+    "score": 220,
+    "hover": 1.6
+  },
+  {
+    "id": "expedition_robot",
+    "name": {
+      "id": "Robot Ekspedisi",
+      "en": "Expedition Robot"
+    },
+    "model": "expedition_robot",
+    "rig": "humanoid",
+    "archetype": "grunt",
+    "kind": "machine",
+    "attack": "gun",
+    "hp": 70,
+    "speed": 1.9,
+    "damage": 12,
+    "height": 1.8,
+    "score": 190,
+    "armed": true
+  },
+  {
+    "id": "fantasy_beast",
+    "name": {
+      "id": "Fauna Fantasi",
+      "en": "Fantasy Beast"
+    },
+    "model": "beast",
+    "rig": "quad",
+    "archetype": "rusher",
+    "kind": "beast",
+    "attack": "melee",
+    "hp": 66,
+    "speed": 4.4,
+    "damage": 14,
+    "height": 1.2,
+    "score": 200
+  },
+  {
+    "id": "elite_robot",
+    "name": {
+      "id": "Robot Elite",
+      "en": "Elite Robot"
+    },
+    "model": "elite_robot",
+    "rig": "humanoid",
+    "archetype": "flanker",
+    "kind": "machine",
+    "attack": "gun",
+    "hp": 78,
+    "speed": 2.7,
+    "damage": 13,
+    "height": 1.9,
+    "score": 250,
+    "armed": true
+  },
+  {
+    "id": "hologram",
+    "name": {
+      "id": "Hologram Karyawan",
+      "en": "Staff Hologram"
+    },
+    "model": "hologram",
+    "rig": "humanoid",
+    "archetype": "trickster",
+    "kind": "machine",
+    "attack": "beam",
+    "hp": 40,
+    "speed": 2.6,
+    "damage": 11,
+    "height": 1.8,
+    "score": 190,
+    "hover": 0.2
+  },
+  {
+    "id": "kacau_agent",
+    "name": {
+      "id": "Agen Kacau Abadi",
+      "en": "Kacau Abadi Agent"
+    },
+    "model": "agent",
+    "rig": "humanoid",
+    "archetype": "sniper",
+    "kind": "human",
+    "attack": "gun",
+    "hp": 56,
+    "speed": 2.2,
+    "damage": 13,
+    "height": 1.8,
+    "score": 210,
+    "armed": true
+  }
+]

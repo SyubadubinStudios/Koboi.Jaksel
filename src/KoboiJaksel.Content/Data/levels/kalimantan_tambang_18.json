@@ -1,0 +1,286 @@
+{
+  "id": "kalimantan_tambang_18",
+  "number": 18,
+  "name": {
+    "id": "Kota Tambang Terlarang",
+    "en": "The Forbidden Mining Town"
+  },
+  "chapter": 6,
+  "brief": {
+    "id": "Kota ini tidak ada di peta mana pun. Izinnya sah sampai tahun 3024.",
+    "en": "This town appears on no map. Its permit is valid until the year 3024."
+  },
+  "environment": "kalimantan_tambang_18",
+  "railPath": "kalimantan_tambang_18",
+  "difficulty": "hard",
+  "music": "industrial",
+  "horror": 0,
+  "collectible": {
+    "id": "batu_hitam",
+    "name": {
+      "id": "Batu Hitam",
+      "en": "Black Stone"
+    },
+    "spawn": "roof_right",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "tambang"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "mining_robot",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "drill_machine",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "drill_machine",
+          "spawn": "center_near",
+          "delay": 1.1
+        }
+      ]
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "drill_machine",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "drill_machine",
+          "spawn": "right_near"
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_left",
+          "delay": 1.1
+        },
+        {
+          "type": "mining_robot",
+          "spawn": "right_mid",
+          "delay": 2.2
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "car_left"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "crate",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "quake"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "poacher_drone",
+          "spawn": "air_center"
+        },
+        {
+          "type": "drill_machine",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_left",
+          "delay": 1.1
+        },
+        {
+          "type": "drill_machine",
+          "spawn": "left_near",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 26,
+      "type": "branch",
+      "line": "branch",
+      "options": [
+        {
+          "id": "left",
+          "label": "left",
+          "rail": "kalimantan_tambang_18_left"
+        },
+        {
+          "id": "right",
+          "label": "right",
+          "rail": "kalimantan_tambang_18_right"
+        }
+      ]
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "drill_machine",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "drill_machine",
+          "spawn": "right_near"
+        },
+        {
+          "type": "mining_robot",
+          "spawn": "car_left",
+          "delay": 1.1
+        },
+        {
+          "type": "mining_robot",
+          "spawn": "right_mid",
+          "delay": 2.2
+        },
+        {
+          "type": "mining_robot",
+          "spawn": "center_far",
+          "delay": 3.3
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        },
+        {
+          "type": "crate",
+          "spawn": "sidewalk_left"
+        }
+      ],
+      "branch": "left"
+    },
+    {
+      "time": 33.2,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "mining_robot",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "drill_machine",
+          "spawn": "right_near"
+        },
+        {
+          "type": "mining_robot",
+          "spawn": "left_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "drill_machine",
+          "spawn": "center_near",
+          "delay": 2.2
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_center",
+          "delay": 3.3
+        },
+        {
+          "type": "drill_machine",
+          "spawn": "sidewalk_right",
+          "delay": 4.4
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "car_right"
+        },
+        {
+          "type": "crate",
+          "spawn": "sidewalk_left"
+        }
+      ],
+      "branch": "right",
+      "pickups": [
+        {
+          "type": "coin",
+          "spawn": "civ_left"
+        },
+        {
+          "type": "coffee",
+          "spawn": "civ_right"
+        }
+      ]
+    },
+    {
+      "time": 40.4,
+      "type": "duel",
+      "enemy": "mining_robot",
+      "line": "duel"
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "mining_robot",
+          "spawn": "car_right"
+        },
+        {
+          "type": "mining_robot",
+          "spawn": "center_far"
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_left",
+          "delay": 1.1
+        },
+        {
+          "type": "poacher_drone",
+          "spawn": "air_center",
+          "delay": 2.2
+        },
+        {
+          "type": "mining_robot",
+          "spawn": "car_left",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 54.8,
+      "type": "boss",
+      "bossId": "excavator_titan"
+    }
+  ]
+}

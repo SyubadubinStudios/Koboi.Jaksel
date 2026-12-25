@@ -1,0 +1,274 @@
+{
+  "id": "nusantara_glitch_30",
+  "number": 30,
+  "name": {
+    "id": "The Ultimate Nusantara Glitch",
+    "en": "The Ultimate Nusantara Glitch"
+  },
+  "chapter": 10,
+  "brief": {
+    "id": "Seluruh Nusantara terlipat menjadi satu arena. Pemiliknya menunggu di tengah, dan ia sudah menyiapkan kontrak.",
+    "en": "All of Nusantara has folded into a single arena. Its owner waits in the middle, contract in hand."
+  },
+  "environment": "nusantara_glitch_30",
+  "railPath": "nusantara_glitch_30",
+  "difficulty": "expert",
+  "music": "final",
+  "horror": 0.4,
+  "collectible": {
+    "id": "topi_koboi",
+    "name": {
+      "id": "Topi Koboi Pertama",
+      "en": "The First Cowboy Hat"
+    },
+    "spawn": "roof_left",
+    "time": 38
+  },
+  "encounters": [
+    {
+      "time": 1.2,
+      "type": "dialogue",
+      "line": "final"
+    },
+    {
+      "time": 4.4,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_left"
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "kacau_agent",
+          "spawn": "car_right",
+          "delay": 1.1
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "right_mid",
+          "delay": 2.2
+        }
+      ]
+    },
+    {
+      "time": 8.36,
+      "type": "environment_event",
+      "event": "glitch"
+    },
+    {
+      "time": 11.6,
+      "type": "enemy_wave",
+      "maxActive": 3,
+      "enemies": [
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_center"
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "kacau_agent",
+          "spawn": "sidewalk_left",
+          "delay": 1.1
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_right",
+          "delay": 2.2
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "right_mid",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 15.56,
+      "type": "environment_event",
+      "event": "bus_crash"
+    },
+    {
+      "time": 18.8,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "elite_robot",
+          "spawn": "car_left"
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "left_far"
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "right_far",
+          "delay": 1.1
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_center",
+          "delay": 2.2
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "roof_right",
+          "delay": 3.3
+        }
+      ]
+    },
+    {
+      "time": 22.76,
+      "type": "scare",
+      "event": "false_end"
+    },
+    {
+      "time": 26,
+      "type": "enemy_wave",
+      "maxActive": 4,
+      "enemies": [
+        {
+          "type": "pocong",
+          "spawn": "ghost_left"
+        },
+        {
+          "type": "pocong",
+          "spawn": "sidewalk_left"
+        },
+        {
+          "type": "ondel_ondel",
+          "spawn": "right_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_right",
+          "delay": 2.2
+        },
+        {
+          "type": "pocong",
+          "spawn": "left_near",
+          "delay": 3.3
+        }
+      ],
+      "props": [
+        {
+          "type": "gas_melon",
+          "spawn": "car_left"
+        },
+        {
+          "type": "gas_melon",
+          "spawn": "right_mid"
+        },
+        {
+          "type": "crate",
+          "spawn": "sidewalk_left"
+        }
+      ]
+    },
+    {
+      "time": 29.96,
+      "type": "environment_event",
+      "event": "statue_fall"
+    },
+    {
+      "time": 33.2,
+      "type": "duel",
+      "enemy": "kacau_agent",
+      "line": "duel"
+    },
+    {
+      "time": 40.4,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "ondel_ondel",
+          "spawn": "car_left"
+        },
+        {
+          "type": "ondel_ondel",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "kacau_agent",
+          "spawn": "right_mid",
+          "delay": 1.1
+        },
+        {
+          "type": "pocong",
+          "spawn": "ground_right",
+          "delay": 2.2
+        },
+        {
+          "type": "kacau_agent",
+          "spawn": "sidewalk_right",
+          "delay": 3.3
+        },
+        {
+          "type": "pocong",
+          "spawn": "center_near",
+          "delay": 4.4
+        }
+      ]
+    },
+    {
+      "time": 44.36,
+      "type": "environment_event",
+      "event": "glitch"
+    },
+    {
+      "time": 47.6,
+      "type": "enemy_wave",
+      "maxActive": 5,
+      "enemies": [
+        {
+          "type": "ondel_ondel",
+          "spawn": "car_right"
+        },
+        {
+          "type": "ondel_ondel",
+          "spawn": "left_mid"
+        },
+        {
+          "type": "dimension_entity",
+          "spawn": "ghost_right",
+          "delay": 1.1
+        },
+        {
+          "type": "elite_robot",
+          "spawn": "roof_left",
+          "delay": 2.2
+        },
+        {
+          "type": "kacau_agent",
+          "spawn": "left_far",
+          "delay": 3.3
+        },
+        {
+          "type": "kacau_agent",
+          "spawn": "sidewalk_left",
+          "delay": 4.4
+        },
+        {
+          "type": "pocong",
+          "spawn": "ghost_center",
+          "delay": 5.5
+        }
+      ]
+    },
+    {
+      "time": 54.8,
+      "type": "boss",
+      "bossId": "ceo_kacau_abadi"
+    }
+  ]
+}

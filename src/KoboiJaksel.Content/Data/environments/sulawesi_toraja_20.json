@@ -1,0 +1,99 @@
+{
+  "id": "sulawesi_toraja_20",
+  "layout": "open",
+  "sky": {
+    "top": "#35504e",
+    "horizon": "#9fbdaa",
+    "glow": "#e9f0cf",
+    "sun": [
+      0.4,
+      0.6,
+      -0.6
+    ],
+    "sunColor": "#e2f2d0",
+    "sunPower": 1.8,
+    "ambient": 1
+  },
+  "fog": {
+    "color": "#86a898",
+    "near": 8,
+    "far": 72
+  },
+  "ground": {
+    "type": "grass",
+    "color": "#50603c",
+    "accent": "#8a7a50",
+    "wet": 0.3,
+    "width": 16
+  },
+  "shoulder": {
+    "color": "#46583a",
+    "type": "grass"
+  },
+  "weather": "mist",
+  "cover": "mossy_rock",
+  "scatter": [
+    {
+      "kit": "tongkonan",
+      "every": 25,
+      "offset": 21,
+      "jitter": 1
+    },
+    {
+      "kit": "bamboo",
+      "every": 6,
+      "offset": 14,
+      "jitter": 2.5
+    },
+    {
+      "kit": "mossy_rock",
+      "every": 9,
+      "offset": 11.5,
+      "jitter": 2,
+      "scale": [
+        0.7,
+        1.8
+      ]
+    },
+    {
+      "kit": "fern",
+      "every": 4,
+      "offset": 9.8,
+      "jitter": 1.4
+    },
+    {
+      "kit": "hill",
+      "every": 40,
+      "offset": 72,
+      "jitter": 14,
+      "scale": [
+        1,
+        1.9
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "tongkonan",
+      "at": 0.96,
+      "offset": [
+        -16,
+        0,
+        30
+      ],
+      "scale": 1.6
+    }
+  ],
+  "lamps": {
+    "color": "#ffd9a0",
+    "every": 22,
+    "offset": 9,
+    "height": 2.4,
+    "power": 8
+  },
+  "grade": {
+    "tint": "#f2f8e4",
+    "contrast": 1.08,
+    "saturation": 1.02
+  }
+}

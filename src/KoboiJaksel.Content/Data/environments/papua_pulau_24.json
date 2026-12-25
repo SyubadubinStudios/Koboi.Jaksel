@@ -1,0 +1,105 @@
+{
+  "id": "papua_pulau_24",
+  "layout": "open",
+  "sky": {
+    "top": "#3f7fc4",
+    "horizon": "#f5d9a8",
+    "glow": "#fff0c2",
+    "sun": [
+      0.6,
+      0.5,
+      -0.4
+    ],
+    "sunColor": "#ffe6b8",
+    "sunPower": 2.8,
+    "ambient": 1.1
+  },
+  "fog": {
+    "color": "#d8cda8",
+    "near": 28,
+    "far": 190
+  },
+  "ground": {
+    "type": "sand",
+    "color": "#c8b080",
+    "accent": "#7ab08a",
+    "wet": 0.3,
+    "width": 17
+  },
+  "shoulder": {
+    "color": "#7a9a5a",
+    "type": "grass"
+  },
+  "weather": "none",
+  "cover": "rock",
+  "scatter": [
+    {
+      "kit": "ruin_pillar",
+      "every": 9,
+      "offset": 10.5,
+      "jitter": 1
+    },
+    {
+      "kit": "palm",
+      "every": 8,
+      "offset": 17,
+      "jitter": 4
+    },
+    {
+      "kit": "fern",
+      "every": 4,
+      "offset": 10,
+      "jitter": 1.6
+    },
+    {
+      "kit": "radar",
+      "every": 52,
+      "offset": 21
+    },
+    {
+      "kit": "mossy_rock",
+      "every": 12,
+      "offset": 14,
+      "jitter": 3,
+      "scale": [
+        0.8,
+        2.2
+      ]
+    },
+    {
+      "kit": "float_rock",
+      "every": 26,
+      "offset": 34,
+      "jitter": 8,
+      "y": 9,
+      "scale": [
+        1.4,
+        3
+      ]
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "radar",
+      "at": 0.93,
+      "offset": [
+        18,
+        0,
+        32
+      ],
+      "scale": 1.7
+    }
+  ],
+  "lamps": {
+    "color": "#a0ffe0",
+    "every": 22,
+    "offset": 9.5,
+    "height": 1.8,
+    "power": 7
+  },
+  "grade": {
+    "tint": "#fffae8",
+    "contrast": 1.06,
+    "saturation": 1.14
+  }
+}

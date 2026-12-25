@@ -1,0 +1,112 @@
+{
+  "id": "bali_kuta_13",
+  "layout": "open",
+  "sky": {
+    "top": "#23305f",
+    "horizon": "#f08a4b",
+    "glow": "#ffd27a",
+    "sun": [
+      -0.6,
+      0.22,
+      -0.7
+    ],
+    "sunColor": "#ffb27a",
+    "sunPower": 2.4,
+    "ambient": 0.95
+  },
+  "fog": {
+    "color": "#b8705a",
+    "near": 24,
+    "far": 170
+  },
+  "ground": {
+    "type": "sand",
+    "color": "#d9b27c",
+    "accent": "#f0d8a4",
+    "wet": 0.3,
+    "width": 18
+  },
+  "shoulder": {
+    "color": "#cfa66e",
+    "type": "sand"
+  },
+  "weather": "none",
+  "cover": "boat",
+  "scatter": [
+    {
+      "kit": "palm",
+      "every": 9,
+      "offset": 15,
+      "jitter": 3,
+      "scale": [
+        0.9,
+        1.4
+      ]
+    },
+    {
+      "kit": "parasol",
+      "every": 7,
+      "offset": 10.4,
+      "jitter": 1
+    },
+    {
+      "kit": "jukung",
+      "every": 20,
+      "offset": 12,
+      "side": "right",
+      "turn": 0.4
+    },
+    {
+      "kit": "penjor",
+      "every": 16,
+      "offset": 9.2
+    },
+    {
+      "kit": "warung",
+      "every": 26,
+      "offset": 21,
+      "side": "left"
+    },
+    {
+      "kit": "rock",
+      "every": 19,
+      "offset": 22,
+      "side": "right",
+      "jitter": 4
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "candi_bentar",
+      "at": 0.1,
+      "offset": [
+        0,
+        0,
+        18
+      ],
+      "scale": 1.4
+    },
+    {
+      "kit": "shipwreck",
+      "at": 0.92,
+      "offset": [
+        24,
+        0,
+        34
+      ],
+      "scale": 1.4
+    }
+  ],
+  "lamps": {
+    "color": "#ffd48a",
+    "every": 16,
+    "offset": 9,
+    "height": 2.4,
+    "power": 9
+  },
+  "grade": {
+    "tint": "#fff0da",
+    "contrast": 1.06,
+    "saturation": 1.18
+  }
+}

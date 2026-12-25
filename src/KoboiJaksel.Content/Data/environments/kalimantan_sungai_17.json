@@ -1,0 +1,82 @@
+{
+  "id": "kalimantan_sungai_17",
+  "layout": "water",
+  "sky": {
+    "top": "#35504e",
+    "horizon": "#9fbdaa",
+    "glow": "#e9f0cf",
+    "sun": [
+      0.4,
+      0.6,
+      -0.6
+    ],
+    "sunColor": "#e2f2d0",
+    "sunPower": 1.8,
+    "ambient": 1
+  },
+  "fog": {
+    "color": "#86a898",
+    "near": 8,
+    "far": 72
+  },
+  "ground": {
+    "type": "water",
+    "color": "#4a5a3a",
+    "accent": "#a8b878",
+    "wet": 1,
+    "width": 16
+  },
+  "weather": "rain",
+  "cover": "boat",
+  "scatter": [
+    {
+      "kit": "mangrove",
+      "every": 5,
+      "offset": 13,
+      "jitter": 2,
+      "scale": [
+        0.9,
+        1.6
+      ]
+    },
+    {
+      "kit": "jungle_tree",
+      "every": 8,
+      "offset": 25,
+      "jitter": 5,
+      "scale": [
+        1.2,
+        2.2
+      ]
+    },
+    {
+      "kit": "stilt_house",
+      "every": 31,
+      "offset": 18
+    },
+    {
+      "kit": "boat",
+      "every": 23,
+      "offset": 10,
+      "turn": 0.5
+    },
+    {
+      "kit": "log_pile",
+      "every": 27,
+      "offset": 9.6
+    }
+  ],
+  "landmarks": [],
+  "lamps": {
+    "color": "#ffe0a0",
+    "every": 24,
+    "offset": 10,
+    "height": 2,
+    "power": 7
+  },
+  "grade": {
+    "tint": "#f0f6dc",
+    "contrast": 1.1,
+    "saturation": 1.02
+  }
+}

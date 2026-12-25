@@ -1,0 +1,15 @@
+@inherits ScreenBase
+<div class="heroes" role="radiogroup" aria-label="@T("Karakter", "Character")">
+  @foreach (var c in G.Content.Characters)
+  {
+    var open = G.Progress.CharacterOpen(G.P, c);
+    <button role="radio" aria-checked="@(c.Id == Value ? "true" : "false")" class="hero @(c.Id == Value ? "on" : null)" disabled="@(!open)" @onclick="() => Pick(c)" title="@(open ? T(c.SpecialText) : T($"Terbuka setelah level {c.Unlock}", $"Unlocks after level {c.Unlock}"))">
+      <img src="@Asset($"img/{c.Id}.webp")" alt="" /><b>@(char.ToUpperInvariant(c.Id[0]) + c.Id[1..])</b>
+    </button>
+  }
+</div>
+@code {
+    [Parameter, EditorRequired] public string Value { get; set; } = "";
+    [Parameter] public EventCallback<string> ValueChanged { get; set; }
+    private Task Pick(CharacterDef c) => ValueChanged.InvokeAsync(c.Id);
+}

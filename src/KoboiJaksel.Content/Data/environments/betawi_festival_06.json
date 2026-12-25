@@ -1,0 +1,112 @@
+{
+  "id": "betawi_festival_06",
+  "layout": "street",
+  "sky": {
+    "top": "#0c1034",
+    "horizon": "#5b2a55",
+    "glow": "#ffb03a",
+    "sun": [
+      0.3,
+      0.7,
+      -0.6
+    ],
+    "sunColor": "#b9a6ff",
+    "sunPower": 1,
+    "ambient": 0.8,
+    "stars": true,
+    "moon": true
+  },
+  "fog": {
+    "color": "#33204b",
+    "near": 16,
+    "far": 110
+  },
+  "ground": {
+    "type": "asphalt",
+    "color": "#3a3238",
+    "accent": "#e8b83a",
+    "wet": 0.45,
+    "width": 17
+  },
+  "weather": "confetti",
+  "cover": "crate_stack",
+  "scatter": [
+    {
+      "kit": "ruko",
+      "every": 13,
+      "offset": 18,
+      "jitter": 1
+    },
+    {
+      "kit": "stall",
+      "every": 11,
+      "offset": 11,
+      "jitter": 0.6
+    },
+    {
+      "kit": "umbul",
+      "every": 6,
+      "offset": 8.6
+    },
+    {
+      "kit": "lampion_pole",
+      "every": 12,
+      "offset": 9
+    },
+    {
+      "kit": "warung",
+      "every": 24,
+      "offset": 13.5
+    },
+    {
+      "kit": "tree",
+      "every": 20,
+      "offset": 25,
+      "jitter": 4
+    }
+  ],
+  "landmarks": [
+    {
+      "kit": "ondel_statue",
+      "at": 0.12,
+      "offset": [
+        -8.4,
+        0,
+        18
+      ],
+      "scale": 1.3
+    },
+    {
+      "kit": "ondel_statue",
+      "at": 0.12,
+      "offset": [
+        8.4,
+        0,
+        18
+      ],
+      "scale": 1.3
+    },
+    {
+      "kit": "gapura",
+      "at": 0.92,
+      "offset": [
+        0,
+        0,
+        12
+      ],
+      "scale": 1.5
+    }
+  ],
+  "lamps": {
+    "color": "#ff9d5c",
+    "every": 11,
+    "offset": 8.8,
+    "height": 4.6,
+    "power": 15
+  },
+  "grade": {
+    "tint": "#fff0e2",
+    "contrast": 1.1,
+    "saturation": 1.22
+  }
+}
