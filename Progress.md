@@ -33,10 +33,10 @@ Tiga suite pertama juga lulus di GitHub Actions pada Windows, Ubuntu, dan macOS 
 | Web, Chrome di / on Windows 11 | Ya, WebGPU dan WebGL2 / Yes, WebGPU and WebGL2 |
 | WPF, Windows 11 | Ya, Debug dan Release / Yes, Debug and Release |
 | Photino, Windows 11 | Ya, Debug dan Release / Yes, Debug and Release |
-| Installer Windows | Ya, dipasang, dijalankan, dan dicopot di Windows 11 dan di GitHub Actions / Yes, installed, started and removed on Windows 11 and on GitHub Actions |
+| Installer Windows | Ya, dipasang, level 1 dimainkan bot sampai tamat, dan dicopot di Windows 11; juga dicoba di GitHub Actions / Yes, installed, level 1 finished by a bot, and removed on Windows 11; also tried on GitHub Actions |
 | Paket / packages `.deb` x64 dan / and arm64 | Ya, dipasang di Ubuntu 24.04 (GitHub Actions); level 1 berjalan dengan render perangkat lunak. Belum di PC Linux sungguhan / Yes, installed on Ubuntu 24.04 (GitHub Actions); level 1 runs with software rendering. Not yet on a real Linux PC |
 | macOS Intel | Sebagian. Aplikasi terbuka, tetapi mesin uji GitHub tidak bisa menjalankan WebGL apa pun di WebKit, jadi permainannya belum pernah terlihat / Partly. The app opens, but GitHub's test machine cannot run any WebGL in WebKit, so the game itself has not been seen |
-| macOS Apple silicon | Belum, tidak ada mesin uji yang tersedia / No, no test machine was available |
+| macOS Apple silicon | Sebagian. Terpasang, grafis menyala, dan menu tampil di mesin virtual macOS 15 (GitHub Actions). Belum ada level yang dimainkan / Partly. Installs, graphics start and the menu shows on a macOS 15 virtual machine (GitHub Actions). No level has been played yet |
 | Firefox, Safari, ponsel asli / real phones | Belum / No. Tata letak ponsel dicek lewat emulasi / Phone layout checked by emulation |
 | Gamepad dan light gun asli / real gamepads and light guns | Belum / No |
 

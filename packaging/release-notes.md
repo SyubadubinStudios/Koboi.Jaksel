@@ -15,7 +15,7 @@ Dibuat oleh / made by **Ariana Mischa Fadhila** & **Raihanna Feyza Jasmine**, Sy
 Windows: *More info* → *Run anyway*. macOS: buka sekali, lalu / open it once, then *System Settings* → *Privacy & Security* → *Open Anyway*. `SHA256SUMS.txt` berisi sidik jari berkas / has the file checksums.
 
 **Yang perlu diketahui / Good to know**
-- Versi macOS belum pernah dimainkan di Mac sungguhan; laporkan masalah di *Issues*. / The macOS versions have not been played on a real Mac yet; please report problems under *Issues*.
+- Versi macOS baru diuji sampai menu dan belum dicoba di Mac sungguhan; laporkan masalah di *Issues*. / The macOS versions have only been tested as far as the menu, not on a real Mac; please report problems under *Issues*.
 - Tinjauan budaya oleh konsultan lokal belum dilakukan. / Cultural review by local consultants has not happened yet.
 - Tingkat kesulitan baru diseimbangkan dengan bot. / Difficulty has only been balanced with a bot.
 - Dialog memakai suara sintetis. / Dialogue uses synthetic speech.

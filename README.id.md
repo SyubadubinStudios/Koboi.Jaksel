@@ -33,7 +33,7 @@ Game tembak orang pertama di atas rel kamera (gaya light gun) di Indonesia yang 
 | Ubuntu 24.04, Debian 13, dan yang lebih baru | [.deb x64](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/koboi-jaksel_1.0.0_amd64.deb), [.deb arm64](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/koboi-jaksel_1.0.0_arm64.deb) |
 | Linux lain dengan `libwebkit2gtk-4.1` | [.tar.gz x64](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/KoboiJaksel-1.0.0-linux-x64.tar.gz), [.tar.gz arm64](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/KoboiJaksel-1.0.0-linux-arm64.tar.gz) |
 
-Versi macOS belum pernah dimainkan di Mac sungguhan. [Progress.md](Progress.md) mencatat apa saja yang sudah diuji dan di mana.
+Versi macOS baru diuji sampai menu dan belum dicoba di Mac sungguhan. [Progress.md](Progress.md) mencatat apa saja yang sudah diuji dan di mana.
 
 Semua versi dan checksum ada di [halaman rilis](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases). Di Windows game terpasang tanpa hak administrator, dan data permainanmu tetap ada setelah game dicopot.
 
