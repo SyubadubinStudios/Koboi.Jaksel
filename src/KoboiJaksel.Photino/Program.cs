@@ -24,7 +24,7 @@ internal static class Program
         builder.Services.AddSingleton<IProfileStore>(store).AddSingleton<ILeaderboard>(store).AddSingleton<ILevelStore>(store);
 
         app = builder.Build();
-        var window = app.MainWindow.SetTitle("Koboi Jaksel").SetUseOsDefaultSize(false).SetSize(1280, 760).Center().SetMediaAutoplayEnabled(true).SetContextMenuEnabled(false);
+        var window = app.MainWindow.SetLogVerbosity(0).SetTitle("Koboi Jaksel").SetUseOsDefaultSize(false).SetSize(1280, 760).Center().SetMediaAutoplayEnabled(true).SetContextMenuEnabled(false);
         // Linux window managers want a png; there the desktop entry provides the icon instead.
         var icon = Path.Combine(AppContext.BaseDirectory, "favicon.ico");
         if (OperatingSystem.IsWindows() && File.Exists(icon)) window.SetIconFile(icon);

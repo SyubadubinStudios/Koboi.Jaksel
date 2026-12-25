@@ -209,11 +209,11 @@ def ondel(m, face="#d8202c", dress="#1f9a5a", sash="#ffd23a", crown=("#ff4fa0", 
     with m.at(s=(1.1, 1, 0.95)):
         m.tube([(0, y, 0) for y in (0.12, 0.35, 0.65, 0.95, 1.15, 1.32, 1.45, 1.5)], [0.36, 0.35, 0.31, 0.27, 0.27, 0.27, 0.2, 0.08], dress, seg=20,
                bones=[{"shin_L": .5, "shin_R": .5}, {"thigh_L": .5, "thigh_R": .5}, {"hips": 1}, {"hips": 1}, {"spine": 1}, {"chest": 1}, {"chest": 1}, {"chest": 1}])
-        for i, c in enumerate(("#ffd23a", "#d8202c", "#ffd23a", sash)):
-            # The bands bend with the cloth below them, or the skirt would poke through when it moves.
-            y, r, t = ((0.36, 0.35, 0.02), (0.43, 0.341, 0.26), (0.5, 0.331, 0.5), (0.95, 0.272, 1))[i]
-            ring = [(math.cos(k / 28 * math.tau) * (r + 0.004), y, math.sin(k / 28 * math.tau) * (r + 0.004)) for k in range(28)]
-            m.tube(ring, 0.03 if i == 3 else 0.015, c, closed=True, bones=[{"thigh_L": (1 - t) / 2, "thigh_R": (1 - t) / 2, "hips": t} if t < 1 else {"hips": 1}] * 28)
+        # The bands follow the same bones as the cloth below them, or the skirt would poke through when it moves.
+        for y, r, size, c, hips, shin in ((0.36, 0.352, 0.02, "#ffd23a", 0.2, 0.08), (0.43, 0.343, 0.02, "#d8202c", 0.38, 0.02), (0.5, 0.334, 0.02, "#ffd23a", 0.48, 0), (0.95, 0.276, 0.03, sash, 1, 0)):
+            legs = (1 - hips - shin) / 2
+            bones = {b: w for b, w in (("hips", hips), ("thigh_L", legs), ("thigh_R", legs), ("shin_L", shin / 2), ("shin_R", shin / 2)) if w > 0}
+            m.tube([(math.cos(a) * r, y, math.sin(a) * r) for a in (n / 28 * math.tau for n in range(28))], size, c, closed=True, bones=[bones] * 28)
     with m.on("chest"):
         for _, x in SIDES:
             m.tube([(x * 0.04, 1.47, 0), (x * 0.18, 1.46, 0), (x * 0.29, 1.43, 0)], [0.08, 0.1, 0.105], dress)

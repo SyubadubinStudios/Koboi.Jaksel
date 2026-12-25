@@ -6,23 +6,26 @@ Kondisi terkini ada di [Progress.md](Progress.md). / Current state is in [Progre
 
 Isi lengkap dokumen desain dalam versi yang bisa dimainkan: 30 level, 30 boss, semua mode, empat host, server, bengkel level. / The full scope of the design document in playable form: 30 levels, 30 bosses, every mode, four hosts, the server and the level workshop.
 
-## Sebelum rilis publik / Before a public release
+## Setelah rilis 1.0.0 / After the 1.0.0 release
+
+Versi 1.0.0 dibagikan supaya bisa dicoba. Butir berikut perlu selesai sebelum dipromosikan luas. / Version 1.0.0 is out so people can try it. These items should be finished before promoting it widely.
 
 | | Bahasa Indonesia | English |
 |---|---|---|
 | 1 | Tinjauan budaya oleh konsultan lokal, mulai dari prioritas 1 di [daftar ini](docs/id/tinjauan-budaya.md) | Cultural review by local consultants, starting with priority 1 on [this list](docs/en/culture-review.md) |
 | 2 | Uji main dengan orang sungguhan. Tingkat kesulitan baru diseimbangkan dengan bot | Playtests with real people. Difficulty has only been balanced with a bot |
-| 3 | Uji di macOS dan Linux, serta di kartu grafis AMD dan NVIDIA | Test on macOS and Linux, and on AMD and NVIDIA graphics |
+| 3 | Mainkan di Mac dan PC Linux sungguhan, serta di kartu grafis AMD dan NVIDIA. Sejauh ini baru dibuka di mesin virtual | Play on real Mac and Linux computers, and on AMD and NVIDIA graphics. So far it has only been opened on virtual machines |
 | 4 | Ukur performa terhadap target 60 dan 120 FPS dengan prosedur tetap | Measure performance against the 60 and 120 FPS targets with a fixed procedure |
 | 5 | Uji light gun Sinden dan Gun4IR yang asli | Test with real Sinden and Gun4IR light guns |
-| 6 | Pilih lisensi, tanda tangani installer Windows dan macOS | Choose a licence, sign the Windows and macOS installers |
+| 6 | Tanda tangani installer Windows dan macOS; perlu sertifikat berbayar | Sign the Windows and macOS installers; this needs paid certificates |
 
 ## 1.1, rasa dan suara / feel and sound
 
 - Pengisi suara Indonesia untuk dialog. / Indonesian voice actors for the dialogue.
 - Rekaman gamelan, suling, dan kendang untuk menggantikan sebagian suara sintetis. / Recorded gamelan, suling and kendang in place of some synthetic sounds.
 - Animasi khusus untuk pembuka dan kekalahan tiap boss. / Unique intro and defeat animations per boss.
-- Tekstur dan detail model lebih halus untuk preset tinggi. / Finer textures and model detail for the high preset.
+- Bangunan dan properti kota yang lebih detail; karakter, senjata, kendaraan, dan pohon sudah dihaluskan. / More detail on buildings and street props; characters, weapons, vehicles and trees have already been refined.
+- Percepat preset tinggi dan ultra di grafis terintegrasi. / Speed up the high and ultra presets on integrated graphics.
 
 ## 1.2, online
 

@@ -8,6 +8,8 @@ cp -R "$mount/Koboi Jaksel.app" /Applications/
 hdiutil detach "$mount" -quiet
 codesign --verify --strict "/Applications/Koboi Jaksel.app"
 "/Applications/Koboi Jaksel.app/Contents/MacOS/KoboiJaksel.Desktop" > "$out/log.txt" 2>&1 & pid=$!
+# Says whether this machine has a GPU at all; without Metal the game can only show its explanation screen.
+system_profiler SPDisplaysDataType > "$out/gpu.txt"
 sleep 25
 screencapture -x "$out/menu.png" || echo "no screen to capture"
 if ! kill -0 $pid; then echo "the game stopped"; cat "$out/log.txt"; exit 1; fi

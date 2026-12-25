@@ -24,7 +24,24 @@ Game tembak orang pertama di atas rel kamera (gaya light gun) di Indonesia yang 
 - **Bengkel level**: buat level di dalam game, langsung coba, lalu ekspor sebagai JSON.
 - Seluruh game tersedia dalam Bahasa Indonesia dan Inggris.
 
-## Menjalankan
+## Unduh
+
+| Sistem | Installer |
+|---|---|
+| Windows 10 (1809 ke atas) dan 11, x64 | [setup.exe](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/KoboiJaksel-1.0.0-windows-x64-setup.exe) |
+| macOS 14 ke atas | [.dmg Apple silicon](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/KoboiJaksel-1.0.0-macos-arm64.dmg), [.dmg Intel](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/KoboiJaksel-1.0.0-macos-x64.dmg) |
+| Ubuntu 24.04, Debian 13, dan yang lebih baru | [.deb x64](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/koboi-jaksel_1.0.0_amd64.deb), [.deb arm64](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/koboi-jaksel_1.0.0_arm64.deb) |
+| Linux lain dengan `libwebkit2gtk-4.1` | [.tar.gz x64](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/KoboiJaksel-1.0.0-linux-x64.tar.gz), [.tar.gz arm64](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/KoboiJaksel-1.0.0-linux-arm64.tar.gz) |
+
+Semua versi dan checksum ada di [halaman rilis](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases). Di Windows game terpasang tanpa hak administrator, dan data permainanmu tetap ada setelah game dicopot.
+
+Installer belum ditandatangani dengan sertifikat berbayar, jadi sistem akan memberi peringatan saat pertama kali dibuka:
+
+- **Windows**: pilih *More info*, lalu *Run anyway*.
+- **macOS**: seret game ke Applications dan buka sekali. Lalu masuk ke *System Settings*, *Privacy & Security*, dan pilih *Open Anyway*.
+- **Linux**: `sudo apt install ./koboi-jaksel_1.0.0_amd64.deb`, lalu buka *Koboi Jaksel* dari menu. Versi `.tar.gz` tidak perlu dipasang: ekstrak dan jalankan `koboi-jaksel/KoboiJaksel.Desktop`.
+
+## Menjalankan dari kode sumber
 
 Perlu [.NET 10 SDK](https://dotnet.microsoft.com/download) dan [Node.js 22.12 atau lebih baru](https://nodejs.org). Build pertama memasang paket npm renderer secara otomatis.
 
@@ -66,4 +83,6 @@ Light gun Sinden dan Gun4IR bekerja sebagai mouse. Kalibrasinya ada di Pengatura
 | Model, gambar, dan suara | [aset.md](docs/id/aset.md) | [assets.md](docs/en/assets.md) |
 | Tinjauan budaya | [tinjauan-budaya.md](docs/id/tinjauan-budaya.md) | [culture-review.md](docs/en/culture-review.md) |
 
-Peta jalan: [PLAN.md](PLAN.md). Kondisi terkini dan apa saja yang sudah diuji: [Progress.md](Progress.md). Desain awal: [solution-design.md](solution-design.md). Lisensi pihak ketiga: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Peta jalan: [PLAN.md](PLAN.md). Kondisi terkini dan apa saja yang sudah diuji: [Progress.md](Progress.md). Desain awal: [solution-design.md](solution-design.md).
+
+Berlisensi [MIT](LICENSE). Lisensi pihak ketiga: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).

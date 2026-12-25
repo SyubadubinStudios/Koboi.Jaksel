@@ -35,11 +35,12 @@ html, body { margin: 0; height: 100%; background: var(--ink); overflow: hidden; 
 .error { color: #ffb3c9; font-weight: 700; }
 .panel { background: var(--ink-2); border-radius: 6px; padding: 26px 28px; }
 .sheet { position: absolute; inset: 0; display: grid; place-items: center; background: #0b0b26b8; z-index: 5; }
-.sheet .panel { width: min(420px, 92vw); display: grid; gap: 14px; }
+.sheet .panel { width: min(420px, 92vw); max-height: 92vh; overflow: auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
 .sheet .panel h2 { font: 400 40px/1.1 var(--paint); color: var(--yellow); }
 .sheet .panel button:not(.go) { padding: 9px 4px; font-weight: 700; color: var(--sky); }
 .sheet .panel button:not(.go):hover { color: #fff; }
-.sheet pre { white-space: pre-wrap; font: 12px/1.4 var(--mono); color: var(--sky); margin: 0; }
+.sheet summary { cursor: pointer; color: var(--sky); }
+.sheet pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12px/1.4 var(--mono); color: var(--sky); margin: 8px 0 0; }
 
 /* ---- menu: the banner */
 .menu { background: var(--ink) 60% 30% / cover no-repeat; display: flex; flex-direction: column; justify-content: space-between; overflow: auto; }

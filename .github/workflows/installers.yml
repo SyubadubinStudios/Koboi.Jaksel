@@ -21,7 +21,8 @@ jobs:
       matrix:
         include:
           - { name: windows-x64, os: windows-latest }
-          - { name: macos-arm64, os: macos-15, arch: arm64 }
+          # Built on Intel as well: GitHub is often short of Apple silicon machines. The job below tries it on one.
+          - { name: macos-arm64, os: macos-15-intel, arch: arm64 }
           - { name: macos-x64, os: macos-15-intel, arch: x64 }
           # The older Ubuntu, so the package also installs on systems that are not brand new.
           - { name: linux-x64, os: ubuntu-24.04, arch: x64 }
@@ -59,7 +60,7 @@ jobs:
         if: runner.os == 'macOS'
         run: bash packaging/macos/build.sh ${{ matrix.arch }} "$VERSION"
       - name: Try the macOS app
-        if: runner.os == 'macOS'
+        if: matrix.name == 'macos-x64'
         run: bash packaging/macos/smoke.sh artifacts/installers/*.dmg artifacts/smoke
 
       - name: Build for Linux
@@ -86,6 +87,26 @@ jobs:
           path: artifacts/installers/*
           compression-level: 0
           if-no-files-found: error
+
+  try-macos-arm64:
+    needs: build
+    runs-on: macos-15
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v8
+        with:
+          name: installer-macos-arm64
+          path: files
+      - run: bash packaging/macos/smoke.sh files/*.dmg smoke
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: smoke-macos-arm64
+          path: |
+            smoke/*.png
+            smoke/*.txt
+          if-no-files-found: ignore
 
   release:
     if: github.ref_type == 'tag'

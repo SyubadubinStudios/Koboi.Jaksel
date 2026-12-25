@@ -159,7 +159,19 @@ class Model:
                 f.normal_flip()
             for l in f.loops:
                 l[self.col] = c
+        # The game draws front faces only, so a closed part must never be inside out.
+        if all(len(e.link_faces) == 2 for f in faces for e in f.edges) and self._volume(faces) < 0:
+            for f in faces:
+                f.normal_flip()
         return verts
+
+    @staticmethod
+    def _volume(faces):
+        o, total = faces[0].verts[0].co if faces else None, 0.0
+        for f in faces:
+            v = [x.co - o for x in f.verts]
+            total += sum(v[0].dot(v[i].cross(v[i + 1])) for i in range(1, len(v) - 1))
+        return total
 
     def _new(self, fn, color, mat, smooth, feature=0.0):
         nv, nf = len(self.bm.verts), len(self.bm.faces)

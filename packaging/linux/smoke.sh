@@ -11,9 +11,10 @@ sleep 2
 koboi-jaksel > "$out/log.txt" 2>&1 & pid=$!
 sleep 20
 import -window root "$out/menu.png"
-xdotool key Return; sleep 4
+# "Mulai cerita", then "Mulai" on the ticket. There is no window manager here, so keys would go nowhere.
+xdotool mousemove 370 236 click 1; sleep 5
 import -window root "$out/map.png"
-xdotool key Return; sleep 25
+xdotool mousemove 227 579 click 1; sleep 45
 import -window root "$out/mission.png"
 if ! kill -0 $pid; then echo "the game stopped"; cat "$out/log.txt"; exit 1; fi
 kill $pid

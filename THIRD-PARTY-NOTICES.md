@@ -13,4 +13,4 @@
 
 Development only: Vite (MIT), Vitest (MIT), TypeScript (Apache-2.0), Playwright (Apache-2.0), xUnit (Apache-2.0).
 
-The repository itself has no licence file yet; that choice belongs to Syubadubin Studios. / Repositori ini sendiri belum punya berkas lisensi; keputusannya ada di Syubadubin Studios.
+Koboi Jaksel itself is under the [MIT licence](LICENSE). / Koboi Jaksel sendiri berlisensi [MIT](LICENSE).

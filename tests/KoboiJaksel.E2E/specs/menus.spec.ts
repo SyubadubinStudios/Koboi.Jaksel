@@ -37,6 +37,20 @@ test('credits name the makers and the studio', async ({ page }) => {
   for (const name of ['Ariana Mischa Fadhila', 'Raihanna Feyza Jasmine', 'Syubadubin Studios']) await expect(page.locator('.roll')).toContainText(name);
 });
 
+test('a computer without graphics support gets a readable explanation', async ({ page, problems }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'gpu', { value: undefined });
+    HTMLCanvasElement.prototype.getContext = () => null;
+  });
+  await page.goto('/');
+  const panel = page.locator('.sheet .panel');
+  await expect(panel).toContainText('Grafis tidak bisa dijalankan', { timeout: 30_000 });
+  await panel.locator('summary').click();
+  await expect(panel.locator('pre')).toBeVisible();
+  expect(await panel.evaluate((n) => n.scrollWidth <= n.clientWidth)).toBe(true);
+  problems.length = 0; // The renderer reports its failure on the console, which is right here.
+});
+
 test('no screen scrolls sideways on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await open(page);

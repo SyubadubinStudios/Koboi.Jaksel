@@ -27,6 +27,8 @@ npx playwright test menus -g "keyboard"            # one test
 npx playwright test --project docs                 # regenerates docs/img
 ```
 
+Installers: `packaging/<windows|macos|linux>/build.*`, each with a `smoke` script. Pushing a tag `vX.Y.Z` runs `.github/workflows/installers.yml`, which builds, tries and publishes them as a GitHub Release; update `Directory.Build.props`, `packaging/release-notes.md` and the download links in both READMEs first. `ci.yml` runs the C# and vitest suites on three systems; Playwright needs a GPU and stays local.
+
 Warnings are errors, with the recommended analyzers on. Package versions live in `Directory.Packages.props`. A running server locks its DLLs, so stop it before building.
 
 ## Architecture
@@ -60,7 +62,7 @@ From `KoboiJaksel.txt`:
 - Keep the roadmap in `PLAN.md` and development tracking in `Progress.md`. Update both language versions of a document together (`docs/en`, `docs/id`, the two READMEs).
 - Both the documentation and an in-app scrolling credit must state that the game was made by Ariana Mischa Fadhila and Raihanna Feyza Jasmine of Syubadubin Studios.
 - Use the `frontend-design` skill (in `.claude/skills/`) for UI/UX work.
-- Models come from scripts in `tools/AssetPipeline/blender`, which also run headless; prefer that when the user's open Blender scene has unsaved work.
+- Models come from scripts in `tools/AssetPipeline/blender` (`kjlib.py` primitives, `smooth.py` fuses soft parts), which also run headless; prefer that when the user's open Blender scene has unsaved work.
 - Use the Blender MCP for modelling, sculpting, rigging and animation, and the Rodin MCP (GPT Image Flare) for images and 2D art. Both are configured in `.mcp.json`; the Rodin entry is an absolute path to a local executable, so it only works on a machine that has it there.
 
 Content rules from the design document:

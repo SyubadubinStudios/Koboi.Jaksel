@@ -24,7 +24,24 @@ A first-person, on-rails light-gun shooter set in an Indonesia where traffic jam
 - **Level workshop**: build a level in the game, play it at once, export it as JSON.
 - Indonesian and English throughout.
 
-## Run it
+## Download
+
+| System | Installer |
+|---|---|
+| Windows 10 (1809 or newer) and 11, x64 | [setup.exe](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/KoboiJaksel-1.0.0-windows-x64-setup.exe) |
+| macOS 14 or newer | [Apple silicon .dmg](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/KoboiJaksel-1.0.0-macos-arm64.dmg), [Intel .dmg](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/KoboiJaksel-1.0.0-macos-x64.dmg) |
+| Ubuntu 24.04, Debian 13 and newer | [x64 .deb](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/koboi-jaksel_1.0.0_amd64.deb), [arm64 .deb](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/koboi-jaksel_1.0.0_arm64.deb) |
+| Other Linux with `libwebkit2gtk-4.1` | [x64 .tar.gz](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/KoboiJaksel-1.0.0-linux-x64.tar.gz), [arm64 .tar.gz](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/KoboiJaksel-1.0.0-linux-arm64.tar.gz) |
+
+All versions and checksums are on the [releases page](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases). The game installs without administrator rights on Windows, and removing it keeps your save.
+
+The installers are not signed with a paid certificate, so the system warns you the first time:
+
+- **Windows**: choose *More info*, then *Run anyway*.
+- **macOS**: drag the game to Applications and open it once. Then go to *System Settings*, *Privacy & Security* and choose *Open Anyway*.
+- **Linux**: `sudo apt install ./koboi-jaksel_1.0.0_amd64.deb`, then start *Koboi Jaksel* from the menu. The `.tar.gz` needs no installation: unpack it and run `koboi-jaksel/KoboiJaksel.Desktop`.
+
+## Run it from source
 
 You need the [.NET 10 SDK](https://dotnet.microsoft.com/download) and [Node.js 22.12 or newer](https://nodejs.org). The first build installs the renderer's npm packages by itself.
 
@@ -66,4 +83,6 @@ Sinden and Gun4IR light guns work as a mouse. Calibrate them under Settings.
 | Models, images and sound | [assets.md](docs/en/assets.md) | [aset.md](docs/id/aset.md) |
 | Cultural review | [culture-review.md](docs/en/culture-review.md) | [tinjauan-budaya.md](docs/id/tinjauan-budaya.md) |
 
-Roadmap: [PLAN.md](PLAN.md). Current state and what has been tested: [Progress.md](Progress.md). Original design: [solution-design.md](solution-design.md). Third-party licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Roadmap: [PLAN.md](PLAN.md). Current state and what has been tested: [Progress.md](Progress.md). Original design: [solution-design.md](solution-design.md).
+
+Licensed under the [MIT licence](LICENSE). Third-party licences: [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
