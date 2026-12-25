@@ -27,6 +27,9 @@ html, body { margin: 0; height: 100%; background: var(--ink); overflow: hidden; 
 .kj .go:hover:not(:disabled) { background: #ff4b91; }
 .kj .go:active:not(:disabled) { transform: translateY(3px); box-shadow: 0 1px 0 #a30f49; }
 .kj select, .kj input:not([type=checkbox]):not([type=range]):not([type=file]) { background: var(--ink); border: 2px solid var(--ink-3); border-radius: 3px; padding: 7px 10px 6px; min-width: 0; max-width: 100%; }
+/* Drawn by us: WebKit on Linux and macOS would otherwise paint its own light box under our light text. */
+.kj select { appearance: none; -webkit-appearance: none; padding-right: 32px; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%23a9b4ff' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 11px center / 12px 8px; }
+.kj option { background: var(--ink); color: var(--cloth); }
 .kj select:hover, .kj input:hover { border-color: var(--sky); }
 .kj input[type=range] { accent-color: var(--pink); width: 100%; }
 .kj input[type=checkbox] { accent-color: var(--pink); width: 20px; height: 20px; margin: 0; flex: none; }

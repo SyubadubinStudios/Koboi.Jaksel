@@ -18,8 +18,8 @@ cp "$root/packaging/macos/KoboiJaksel.icns" "$root/LICENSE" "$root/THIRD-PARTY-N
 sed "s/@VERSION@/$version/g" "$root/packaging/macos/Info.plist" > "$app/Contents/Info.plist"
 
 # Ad-hoc signature: Apple silicon refuses to run unsigned code. This is not notarisation, so macOS still warns once.
-find "$code" -type f ! -name KoboiJaksel.Desktop -print0 | xargs -0 codesign --force --sign -
-codesign --force --sign - "$app"
+find "$code" -type f ! -name KoboiJaksel.Desktop -print0 | xargs -0 codesign --force --timestamp=none --sign -
+codesign --force --timestamp=none --sign - "$app"
 codesign --verify --strict --verbose "$app"
 
 ln -s /Applications "$stage/Applications"
