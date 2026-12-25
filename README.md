@@ -33,6 +33,8 @@ A first-person, on-rails light-gun shooter set in an Indonesia where traffic jam
 | Ubuntu 24.04, Debian 13 and newer | [x64 .deb](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/koboi-jaksel_1.0.0_amd64.deb), [arm64 .deb](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/koboi-jaksel_1.0.0_arm64.deb) |
 | Other Linux with `libwebkit2gtk-4.1` | [x64 .tar.gz](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/KoboiJaksel-1.0.0-linux-x64.tar.gz), [arm64 .tar.gz](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases/download/v1.0.0/KoboiJaksel-1.0.0-linux-arm64.tar.gz) |
 
+The macOS versions have not been played on a real Mac yet. [Progress.md](Progress.md) lists what has been tested where.
+
 All versions and checksums are on the [releases page](https://github.com/SyubadubinStudios/Koboi.Jaksel/releases). The game installs without administrator rights on Windows, and removing it keeps your save.
 
 The installers are not signed with a paid certificate, so the system warns you the first time:

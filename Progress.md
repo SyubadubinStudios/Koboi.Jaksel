@@ -1,6 +1,6 @@
 # Progress
 
-Terakhir diperbarui / last updated: 2026-12-25. Rencana berikutnya / what comes next: [PLAN.md](PLAN.md).
+Terakhir diperbarui / last updated: 2026-12-26. Rencana berikutnya / what comes next: [PLAN.md](PLAN.md).
 
 ## Status
 
@@ -26,20 +26,32 @@ Terakhir diperbarui / last updated: 2026-12-25. Rencana berikutnya / what comes 
 | `src/KoboiJaksel.Renderer` (vitest) | 95 lulus / passed; semua 30 level dimainkan bot sampai tamat / a bot finishes all 30 levels |
 | `tests/KoboiJaksel.E2E` (Chrome) | 11 lulus / passed |
 
+Tiga suite pertama juga lulus di GitHub Actions pada Windows, Ubuntu, dan macOS (Intel). / The first three suites also pass on GitHub Actions on Windows, Ubuntu and macOS (Intel).
+
 | Platform | Diuji / Tested |
 |---|---|
 | Web, Chrome di / on Windows 11 | Ya, WebGPU dan WebGL2 / Yes, WebGPU and WebGL2 |
 | WPF, Windows 11 | Ya, Debug dan Release / Yes, Debug and Release |
 | Photino, Windows 11 | Ya, Debug dan Release / Yes, Debug and Release |
-| Photino, Linux x64 dan / and macOS arm64 | Hanya dipaketkan, belum dijalankan / Packaged only, never run |
+| Installer Windows | Ya, dipasang, dijalankan, dan dicopot di Windows 11 dan di GitHub Actions / Yes, installed, started and removed on Windows 11 and on GitHub Actions |
+| Paket / packages `.deb` x64 dan / and arm64 | Ya, dipasang di Ubuntu 24.04 (GitHub Actions); level 1 berjalan dengan render perangkat lunak. Belum di PC Linux sungguhan / Yes, installed on Ubuntu 24.04 (GitHub Actions); level 1 runs with software rendering. Not yet on a real Linux PC |
+| macOS Intel | Sebagian. Aplikasi terbuka, tetapi mesin uji GitHub tidak bisa menjalankan WebGL apa pun di WebKit, jadi permainannya belum pernah terlihat / Partly. The app opens, but GitHub's test machine cannot run any WebGL in WebKit, so the game itself has not been seen |
+| macOS Apple silicon | Belum, tidak ada mesin uji yang tersedia / No, no test machine was available |
 | Firefox, Safari, ponsel asli / real phones | Belum / No. Tata letak ponsel dicek lewat emulasi / Phone layout checked by emulation |
 | Gamepad dan light gun asli / real gamepads and light guns | Belum / No |
 
 ## Performa / Performance
 
-Target desain (60 dan 120 FPS) **belum diukur secara resmi**. Yang terlihat saat pengembangan di laptop Intel UHD 620, 1280×720, preset medium: sekitar 50 sampai 60 FPS dengan resolusi internal turun otomatis ke 65 sampai 100%. Lewat WebGL2, beberapa detik pertama turun ke 10 sampai 19 FPS selama shader disiapkan.
+Target desain (60 dan 120 FPS) **belum diukur secara resmi**. Angka di bawah hanya gambaran dari satu laptop (Intel UHD 620, WebGPU, resolusi dinamis dimatikan) selama beberapa detik di dua level.
 
-The design targets (60 and 120 FPS) **have not been formally measured**. Seen during development on an Intel UHD 620 laptop at 1280×720, medium preset: about 50 to 60 FPS, with internal resolution dropping automatically to between 65 and 100%. On WebGL2 the first seconds run at 10 to 19 FPS while shaders are prepared.
+The design targets (60 and 120 FPS) **have not been formally measured**. The figures below only give an idea from one laptop (Intel UHD 620, WebGPU, dynamic resolution off), over a few seconds in two levels.
+
+| Preset | Resolusi / Resolution | Sudirman | Kuburan / Graveyard |
+|---|---|---|---|
+| Medium | 1088×612 | 52 FPS | 43 FPS |
+| High | 1280×720 | 26 FPS | 40 FPS |
+
+Dalam permainan biasa resolusi internal turun otomatis untuk menjaga kelancaran. Lewat WebGL2, beberapa detik pertama lebih lambat selama shader disiapkan. / In normal play the internal resolution drops automatically to stay smooth. On WebGL2 the first seconds are slower while shaders are prepared.
 
 ## Keterbatasan yang diketahui / Known limits
 
