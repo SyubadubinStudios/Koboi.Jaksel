@@ -1,16 +1,18 @@
-import { Box3, Color, DirectionalLight, Group, HemisphereLight, type Light, Mesh, PerspectiveCamera, Scene, Vector3 } from 'three';
+import { Box3, Color, DirectionalLight, Group, HemisphereLight, type Light, Mesh, PerspectiveCamera, Scene, type Texture, Vector3 } from 'three';
 import type { WebGPURenderer } from 'three/webgpu';
 import type { Assets } from '../engine/Assets';
 import { QUALITY } from '../engine/Quality';
 import { U, lightColor } from '../shaders/globals';
 import { Materials } from '../shaders/materials';
+import { studioReflection } from '../shaders/sky';
 import { ActorView } from './ActorView';
 
 /** Turntable for the shop and the enemy album: one model on a transparent background. */
 export class PreviewScene {
   readonly scene = new Scene();
   readonly camera = new PerspectiveCamera(32, 1, 0.01, 60);
-  private readonly mats = new Materials(QUALITY.medium);
+  private readonly mats = new Materials(QUALITY.high);
+  private readonly envTex: Texture;
   private readonly stage = new Group();
   private actor: ActorView | null = null;
   /** Resting angle; the stage swings around it so the readable side is always in view. */
@@ -22,11 +24,14 @@ export class PreviewScene {
   private readonly lights: { light: Light; power: number }[];
 
   constructor(private readonly renderer: WebGPURenderer, private readonly assets: Assets) {
-    const key = new DirectionalLight('#fff2dc', 3.4), rim = new DirectionalLight('#ff4fa0', 2.6), fill = new DirectionalLight('#6aa0ff', 1.2);
+    const key = new DirectionalLight('#fff4e4', 3.2), rim = new DirectionalLight('#ffd6e8', 1.8), fill = new DirectionalLight('#8cb8ff', 1.3);
     key.position.set(3, 5, 5); rim.position.set(-4, 3, -5); fill.position.set(-5, 1, 4);
-    this.lights = [key, rim, fill, new HemisphereLight('#8fa0ff', '#301a30', 1.5)].map((light) => ({ light, power: light.intensity }));
+    this.lights = [key, rim, fill, new HemisphereLight('#b8c8e8', '#2a2632', 1.2)].map((light) => ({ light, power: light.intensity }));
     this.scene.add(...this.lights.map((l) => l.light), this.stage);
-    U.rim.value.set(new Color('#ff6ab8')); U.rimPower.value = 0.6; U.lamp.value = 1; U.wet.value = 0; U.glitch.value = 0;
+    this.envTex = studioReflection() as Texture;
+    this.scene.environment = this.envTex;
+    this.scene.environmentIntensity = 0.9;
+    U.rim.value.set(new Color('#d0d8ff')); U.rimPower.value = 0.35; U.lamp.value = 1; U.wet.value = 0; U.glitch.value = 0;
     for (const c of lightColor) c.setScalar(0);
   }
 
@@ -34,11 +39,12 @@ export class PreviewScene {
     const token = ++this.token;
     // Undiscovered entries appear as an outline: no key light, glow off, only the rim.
     this.lights.forEach(({ light, power }, i) => (light.intensity = silhouette ? (i === 1 ? power * 0.5 : 0) : power));
+    this.scene.environmentIntensity = silhouette ? 0 : 0.9;
     U.lamp.value = silhouette ? 0 : 1;
     await this.assets.load();
     if (kind === 'weapon' || kind === 'item') {
       const kit = this.assets.kit(model), g = new Group(), c = kit.box.getCenter(new Vector3()), size = kit.box.getSize(new Vector3()).length();
-      for (const p of kit.parts) { const m = new Mesh(p.geometry, this.mats.weapon[p.slot]); m.position.copy(c).negate(); g.add(m); }
+      for (const p of kit.parts) { const m = new Mesh(p.geometry, this.mats.forWeapon(p.slot, p.pbr)); m.position.copy(c).negate(); g.add(m); }
       if (token !== this.token) return;
       this.clear(); this.stage.add(g); this.frame(0, size * 1.45, 0.08); this.facing = 1.2; this.swing = 0.75; this.time = 0;
       return;
@@ -67,5 +73,5 @@ export class PreviewScene {
   }
   update(dt: number): void { this.time += dt; this.stage.rotation.y = this.facing + Math.sin(this.time * 0.7) * this.swing; this.actor?.mixer.update(dt); }
   render(): void { this.renderer.render(this.scene, this.camera); }
-  dispose(): void { this.token++; this.clear(); this.mats.dispose(); }
+  dispose(): void { this.token++; this.clear(); this.scene.environment = null; this.envTex.dispose(); this.mats.dispose(); }
 }

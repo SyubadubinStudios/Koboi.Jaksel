@@ -227,7 +227,7 @@ export class MissionScene {
     const cam = this.sim.rail.frame();
     this.sim.director.choice?.forEach((o, i) => {
       const g = new Group();
-      for (const p of this.assets.kit('branch_sign').parts) g.add(new Mesh(p.geometry, this.mats.world[p.slot]));
+      for (const p of this.assets.kit('branch_sign').parts) g.add(new Mesh(p.geometry, this.mats.forWorld(p.slot, p.pbr)));
       g.position.set(o.pos.x, o.pos.y - 2.4, o.pos.z); g.rotation.y = cam.yaw; g.scale.set(i === 0 ? -1 : 1, 1, 1);
       this.signs.add(g);
     });

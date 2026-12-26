@@ -65,7 +65,7 @@ export class World {
     this.root.add(this.sun, this.sun.target, fill, fill.target, hemi);
     scene.fog = new Fog(env.fog.color, env.fog.near, env.fog.far);
     (scene as unknown as { fogNode: Node }).fogNode = sceneFog();
-    if (q.pbr) { const tex = skyReflection(env, this.sunDir); scene.environment = tex as Texture; scene.environmentIntensity = 0.5 * env.sky.ambient; this.owned.push(tex); }
+    if (q.pbr || q.name === 'medium') { const tex = skyReflection(env, this.sunDir); scene.environment = tex as Texture; scene.environmentIntensity = (q.pbr ? 0.65 : 0.55) * env.sky.ambient; this.owned.push(tex); }
 
     const main = rails[config.level.railPath]!;
     const flat = Math.abs(main.point(0).y - main.point(1).y) < 0.2 && Math.abs(main.point(0.5).y - main.point(0).y) < 0.2;
@@ -134,8 +134,8 @@ export class World {
     for (const s of this.sections.values()) for (const [k, list] of s.kits) count.set(k, Math.max(count.get(k) ?? 0, list.length));
     for (const [name, n] of count) {
       const kit = this.assets.kit(name), cap = Math.min(n, 240);
-      this.batches.set(name, kit.parts.map(({ geometry, slot }) => {
-        const m = new InstancedMesh(geometry, this.mats.world[slot], cap);
+      this.batches.set(name, kit.parts.map(({ geometry, slot, pbr }) => {
+        const m = new InstancedMesh(geometry, this.mats.forWorld(slot, pbr), cap);
         m.instanceMatrix.setUsage(DynamicDrawUsage);
         m.count = 0; m.frustumCulled = false; m.castShadow = this.q.shadows === 2 && slot !== 'glow' && slot !== 'facade'; m.receiveShadow = this.q.shadows > 0 && slot !== 'glow';
         if ((slot === 'body' || slot === 'metal') && [...this.sections.values()].some((s) => s.kits.get(name)?.some((k) => k.tint))) m.instanceColor = new InstancedBufferAttribute(new Float32Array(cap * 3).fill(1), 3);

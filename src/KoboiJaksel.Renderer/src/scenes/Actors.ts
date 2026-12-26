@@ -166,7 +166,7 @@ export class Actors {
     if (!g) {
       g = new Group();
       g.userData['kit'] = kit;
-      for (const p of this.assets.kit(kit).parts) { const m = new Mesh(p.geometry, this.mats.world[p.slot]); m.castShadow = this.shadows && p.slot !== 'glow'; g.add(m); }
+      for (const p of this.assets.kit(kit).parts) { const m = new Mesh(p.geometry, this.mats.forWorld(p.slot, p.pbr)); m.castShadow = this.shadows && p.slot !== 'glow'; g.add(m); }
     }
     g.scale.setScalar(1); g.rotation.set(0, 0, 0);
     this.items.set(uid, g);

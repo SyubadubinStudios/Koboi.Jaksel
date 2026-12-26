@@ -44,7 +44,7 @@ export class SetPieces {
 
   private spawn(kit: string, scale: number): Group {
     const g = new Group();
-    for (const p of this.assets.kit(kit).parts) { const m = new Mesh(p.geometry, this.mats.world[p.slot]); m.castShadow = true; g.add(m); }
+    for (const p of this.assets.kit(kit).parts) { const m = new Mesh(p.geometry, this.mats.forWorld(p.slot, p.pbr)); m.castShadow = true; g.add(m); }
     g.scale.setScalar(scale);
     this.bounds.setFromObject(g).expandByScalar(1.4);
     this.bounds.min.divideScalar(scale); this.bounds.max.divideScalar(scale);

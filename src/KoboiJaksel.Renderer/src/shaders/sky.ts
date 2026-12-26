@@ -68,3 +68,30 @@ export function skyReflection(env: EnvironmentDef, sunDir: Vector3): DataTexture
   tex.mapping = EquirectangularReflectionMapping; tex.magFilter = tex.minFilter = LinearFilter; tex.needsUpdate = true;
   return tex;
 }
+
+/** Studio softbox HDR panorama for Armory and Album previews, giving brushed steel, glass and skin realistic reflections. */
+export function studioReflection(): DataTexture {
+  const w = 64, h = 32, data = new Float32Array(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const el = (0.5 - (y + 0.5) / h) * Math.PI, az = ((x + 0.5) / w) * Math.PI * 2 - Math.PI;
+    const dx = Math.cos(el) * Math.cos(az), dy = Math.sin(el), dz = Math.cos(el) * Math.sin(az);
+    const up = Math.max(0, dy * 0.5 + 0.5);
+    let r = 0.14 + up * 0.28, g = 0.15 + up * 0.3, b = 0.19 + up * 0.34;
+    // Key softbox (warm white, upper right front)
+    const k = Math.max(0, dx * 0.55 + dy * 0.62 + dz * 0.56);
+    if (k > 0.72) { const s = ((k - 0.72) / 0.28) ** 2 * 3.8; r += s * 1.05; g += s * 0.98; b += s * 0.88; }
+    // Cool fill softbox (left side)
+    const f = Math.max(0, -dx * 0.78 + dy * 0.35 + dz * 0.52);
+    if (f > 0.7) { const s = ((f - 0.7) / 0.3) ** 2 * 2.1; r += s * 0.72; g += s * 0.86; b += s * 1.1; }
+    // Crisp rim strip behind
+    const rim = Math.max(0, -dx * 0.25 + dy * 0.4 - dz * 0.88);
+    if (rim > 0.76) { const s = ((rim - 0.76) / 0.24) ** 2 * 2.8; r += s * 1.05; g += s * 0.82; b += s * 0.95; }
+    // Ground bounce
+    if (dy < 0) { const gnd = Math.min(1, -dy * 2.5); r *= 1 - gnd * 0.55; g *= 1 - gnd * 0.55; b *= 1 - gnd * 0.5; }
+    const o = (y * w + x) * 4;
+    data[o] = r; data[o + 1] = g; data[o + 2] = b; data[o + 3] = 1;
+  }
+  const tex = new DataTexture(data, w, h, RGBAFormat, FloatType);
+  tex.mapping = EquirectangularReflectionMapping; tex.magFilter = tex.minFilter = LinearFilter; tex.needsUpdate = true;
+  return tex;
+}

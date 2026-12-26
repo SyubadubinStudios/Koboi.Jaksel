@@ -20,7 +20,7 @@ export class WeaponView {
 
   constructor(assets: Assets, mats: Materials, player: PlayerSim, private readonly side: 1 | -1, private readonly dual: boolean) {
     const finish = new Color(player.config.finish ?? '#ffffff');
-    const build = (name: string): Group => { const g = new Group(); for (const p of assets.kit(name).parts) { const m = new Mesh(p.geometry, mats.weapon[p.slot]); m.frustumCulled = false; m.renderOrder = 2; m.userData['finish'] = finish; g.add(m); } return g; };
+    const build = (name: string): Group => { const g = new Group(); for (const p of assets.kit(name).parts) { const m = new Mesh(p.geometry, mats.forWeapon(p.slot, p.pbr)); m.frustumCulled = false; m.renderOrder = 2; m.userData['finish'] = finish; g.add(m); } return g; };
     this.hand.add(build('hand'));
     this.root.add(this.hand);
     for (const w of player.weapons) {

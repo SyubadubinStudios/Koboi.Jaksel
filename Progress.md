@@ -7,7 +7,7 @@ Terakhir diperbarui / last updated: 2026-12-26. Rencana berikutnya / what comes 
 | Bagian / Area | Status | Catatan / Notes |
 |---|---|---|
 | Simulasi, tembakan, combo, boss 3 fase / Simulation, gunplay, combo, three-phase bosses | Selesai / Done | |
-| 30 level, 30 boss, 51 musuh, 12 senjata, 4 karakter / 30 levels, 30 bosses, 51 enemies, 12 weapons, 4 characters | Selesai / Done | Kartun 3D dengan pencahayaan modern, bukan fotorealistis. Karakter, senjata, kendaraan, dan pohon sudah dihaluskan; bangunan masih sederhana / 3D cartoon with modern lighting, not photorealistic. Characters, weapons, vehicles and trees refined; buildings are still simple |
+| 30 level, 30 boss, 51 musuh, 12 senjata, 4 karakter / 30 levels, 30 bosses, 51 enemies, 12 weapons, 4 characters | Selesai / Done | Seluruh 240 model 3D (13 senjata + tangan, 32 item & proyektil, 55 musuh & sipil, 32 boss, 108 kit lingkungan) dibuat ulang dengan geometri halus Catmull-Clark Subsurf & bevel multi-segmen serta tekstur Cycles PBR penuh (Albedo, Normal, ORM, Emissive) di-render lewat TSL WebGPU/WebGL2 / All 240 3D models (13 weapons + hand, 32 items & projectiles, 55 enemies & civilians, 32 bosses, 108 environment kits) rebuilt with smooth Catmull-Clark Subsurf & multi-segment bevel geometry and full baked Cycles PBR textures (Albedo, Normal, ORM, Emissive) rendered via TSL WebGPU/WebGL2 |
 | Arcade, tantangan, harian, ding-dong / Arcade, challenges, daily, cabinet | Selesai / Done | |
 | Co-op satu layar dan online / Co-op, local and online | Selesai / Done | Online diuji dengan 2 pemain / Online tested with 2 players |
 | Bengkel level / Level workshop | Selesai / Done | Memakai rel dan lingkungan yang ada / Reuses existing rails and environments |

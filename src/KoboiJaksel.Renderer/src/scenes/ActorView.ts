@@ -14,8 +14,8 @@ export class ActorView {
   constructor(readonly name: string, readonly rig: 'humanoid' | 'quad', model: Object3D, assets: Assets, mats: Materials, shadows: boolean) {
     this.root.add(model);
     this.mixer = new AnimationMixer(model);
-    for (const { mesh, slot } of Assets.skins(model)) {
-      mesh.material = mats.actor[slot];
+    for (const { mesh, slot, pbr } of Assets.skins(model)) {
+      mesh.material = mats.forActor(slot, pbr);
       mesh.userData['look'] = this.look;
       mesh.castShadow = shadows; mesh.receiveShadow = false; mesh.frustumCulled = false;
     }

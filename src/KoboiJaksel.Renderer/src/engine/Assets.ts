@@ -1,16 +1,60 @@
-import { type AnimationClip, Box3, type BufferGeometry, type KeyframeTrack, Mesh, type Object3D, SkinnedMesh, Vector3 } from 'three';
+import { type AnimationClip, Box3, type BufferGeometry, Color, type KeyframeTrack, Mesh, MeshStandardMaterial, type Object3D, SkinnedMesh, type Texture, Vector3 } from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { clone as cloneSkeleton } from 'three/addons/utils/SkeletonUtils.js';
 import type { Slot } from '../shaders/materials';
 
-export interface KitPart { geometry: BufferGeometry; slot: Slot; }
+/** Extracted PBR textures & factors from a textured GLB material. Undefined for legacy vertex-color meshes. */
+export interface PbrSource {
+  id: number;
+  map: Texture | null;
+  normalMap: Texture | null;
+  roughnessMap: Texture | null;
+  metalnessMap: Texture | null;
+  aoMap: Texture | null;
+  emissiveMap: Texture | null;
+  color: Color;
+  emissive: Color;
+  emissiveIntensity: number;
+  roughness: number;
+  metalness: number;
+  normalScale: number;
+  hasVertexColor: boolean;
+}
+
+export interface KitPart { geometry: BufferGeometry; slot: Slot; pbr?: PbrSource; }
 export interface Kit { parts: KitPart[]; box: Box3; radius: number; height: number; }
 const FACADES = new Set(['tower_a', 'tower_b']);
+let nextPbrId = 1;
+const pbrIds = new WeakMap<object, number>();
 
-const slotOf = (m: Mesh, kit = ''): Slot => {
+function extractPbr(m: Mesh): PbrSource | undefined {
+  const mat = Array.isArray(m.material) ? m.material[0] : m.material;
+  if (!(mat instanceof MeshStandardMaterial)) return undefined;
+  if (!mat.map && !mat.normalMap && !mat.roughnessMap && !mat.metalnessMap && !mat.emissiveMap) return undefined;
+  let id = pbrIds.get(mat);
+  if (!id) { id = nextPbrId++; pbrIds.set(mat, id); }
+  return {
+    id,
+    map: mat.map ?? null,
+    normalMap: mat.normalMap ?? null,
+    roughnessMap: mat.roughnessMap ?? null,
+    metalnessMap: mat.metalnessMap ?? null,
+    aoMap: mat.aoMap ?? null,
+    emissiveMap: mat.emissiveMap ?? null,
+    color: mat.color.clone(),
+    emissive: mat.emissive.clone(),
+    emissiveIntensity: mat.emissiveIntensity ?? 1,
+    roughness: mat.roughness,
+    metalness: mat.metalness,
+    normalScale: mat.normalScale ? mat.normalScale.x : 1,
+    hasVertexColor: !!m.geometry.getAttribute('color'),
+  };
+}
+
+const slotOf = (m: Mesh, kit = '', hasPbr = false): Slot => {
   const name = (Array.isArray(m.material) ? m.material[0]! : m.material).name;
   const s = (['metal', 'glow', 'window'] as const).find((k) => name.startsWith(k)) ?? 'body';
-  return s === 'window' && FACADES.has(kit) ? 'facade' : s;
+  return !hasPbr && s === 'window' && FACADES.has(kit) ? 'facade' : s;
 };
 
 /** Loads and caches GLB files. Materials in the files only name a slot; the game supplies its own shaders. */
@@ -48,7 +92,8 @@ export class Assets {
       const geometry = c.geometry as BufferGeometry;
       if (!geometry.boundingBox) geometry.computeBoundingBox();
       box.union(geometry.boundingBox!);
-      parts.push({ geometry, slot: slotOf(c, o.name) });
+      const pbr = extractPbr(c);
+      parts.push({ geometry, slot: slotOf(c, o.name, !!pbr), pbr });
     });
     const s = box.getSize(new Vector3());
     this.kits.set(o.name, { parts, box, radius: Math.hypot(s.x, s.z) / 2, height: box.max.y });
@@ -93,9 +138,14 @@ export class Assets {
     return out;
   }
 
-  static skins(o: Object3D): { mesh: Mesh; slot: Slot }[] {
-    const list: { mesh: Mesh; slot: Slot }[] = [];
-    o.traverse((c) => { if (c instanceof Mesh && (c instanceof SkinnedMesh || c.geometry)) list.push({ mesh: c, slot: slotOf(c) }); });
+  static skins(o: Object3D): { mesh: Mesh; slot: Slot; pbr?: PbrSource }[] {
+    const list: { mesh: Mesh; slot: Slot; pbr?: PbrSource }[] = [];
+    o.traverse((c) => {
+      if (c instanceof Mesh && (c instanceof SkinnedMesh || c.geometry)) {
+        const pbr = extractPbr(c);
+        list.push({ mesh: c, slot: slotOf(c, '', !!pbr), pbr });
+      }
+    });
     return list;
   }
 }
